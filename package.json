@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node build-redirects.mjs",
+    "build:staging": "npm run build -- --staging",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -15,6 +16,7 @@
     "@mixmark-io/domino": "2.2.0",
     "csv-parse": "7.0.3",
     "github-slugger": "2.0.0",
-    "turndown": "7.2.5"
+    "turndown": "7.2.5",
+    "wrangler": "4.177.0"
   }
 }
