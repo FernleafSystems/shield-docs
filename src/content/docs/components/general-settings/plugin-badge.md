@@ -25,7 +25,7 @@ There are 2 main reasons for using this plugin badge:
 
 ## Is This SPAM?
 
-No. This plugin is completely 100% free and the option to enable the badge is disabled by default.
+<span>No.</span> This plugin is completely 100% free and the option to enable the badge is disabled by default.
 
 For this badge to appear, you will have had to have manually enabled it under the Configure > Shield > General > **Plugin Badge**.
 

@@ -20,7 +20,7 @@ The file and data must have the following properties:
 -   Any line in the file that, when taken as a whole, isn't a valid IP address or range, will be ignored.
 -   The folder into which the file must be uploaded is inside the Shield Security plugin folder,
     
-    \- namely: /wp-simple-firewall/**flags**/
+    <span>-</span> namely: /wp-simple-firewall/**flags**/
     
 -   The file must be named either:
     -   **ip\_import\_black.txt** - for importing IPs directly into the blacklist

@@ -21,19 +21,19 @@ Access to Scan Exclusions option
     
       
     
-    a) [Plugin/Theme](/components/scans/plugin-and-theme-scanner/) files scan) [WP Core](/components/scans/core-file-scanner/) files scan
+    <span>a)</span> [Plugin/Theme](/components/scans/plugin-and-theme-scanner/) files scan) [WP Core](/components/scans/core-file-scanner/) files scan
     
-    c) [Unrecognised](/components/scans/unrecognised-file-scanner/) files scan 
+    <span>c)</span> [Unrecognised](/components/scans/unrecognised-file-scanner/) files scan 
     
-    d) [Malware](/components/scans/malware-scanner/) files scan
+    <span>d)</span> [Malware](/components/scans/malware-scanner/) files scan
     
 -   You cannot exclude files or folder paths of the
     
       
     
-    a) Vulnerable plugins flagged by the plugin [Vulnerability](/components/scans/vulnerability-scanner/) scanner
+    <span>a)</span> Vulnerable plugins flagged by the plugin [Vulnerability](/components/scans/vulnerability-scanner/) scanner
     
-    b) Abandoned plugins flagged by the [Abandoned Plugin](/components/scans/abandoned-plugins/) scanner
+    <span>b)</span> Abandoned plugins flagged by the [Abandoned Plugin](/components/scans/abandoned-plugins/) scanner
     
 
 <a id="How-To-Whitelist-File-Or-Folder-Paths-QW_Vd"></a>

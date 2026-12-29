@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.pagescms/
+.tanstack/
+.wrangler/
+.dev.vars*
+.env*
+.data/
+*.sqlite*
+*.db*
+*.pem
+*.key

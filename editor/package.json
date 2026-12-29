@@ -1,0 +1,27 @@
+{
+  "name": "shield-docs-editor",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "migrate:local": "pagescms migrate --local",
+    "build": "pagescms build",
+    "preview": "wrangler dev --local --ip 127.0.0.1",
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "setup:github-app": "pagescms-setup-github-app"
+  },
+  "dependencies": {
+    "pagescms": "3.12.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "overrides": {
+    "@tiptap/extension-bubble-menu": "3.31.3",
+    "@tiptap/extension-floating-menu": "3.31.3"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

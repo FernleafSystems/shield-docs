@@ -24,7 +24,7 @@ _web.config_
 _php\_mail.log_  
 _mail.log_  
 _wp-content/uploads/bb-plugin/cache/_  
-<em>wp-content/uploads/cache/wpml/twig/</em>
+_wp-content/uploads/cache/wpml/twig/_
 
 You can list each file you want to exclude from the scan on a separate line.
 

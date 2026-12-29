@@ -1,0 +1,33 @@
+media:
+  input: public/downloads
+  output: /downloads
+  extensions: [png, jpg, jpeg, gif, webp]
+  rename: random
+
+content:
+  - name: docs
+    label: Documentation
+    type: collection
+    path: src/content/docs
+    subfolders: true
+    operations: false
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: body
+        label: Page content
+        type: rich-text
+        options:
+          switcher: false
+          html:
+            keep: ['a[id]', strong, em, br, span]
+
+settings:
+  config: false
+  content:
+    merge: true

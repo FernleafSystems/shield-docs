@@ -40,7 +40,7 @@ Here is an additional example (the same CSP security headers directives set)
 
 Web Console displays the following blocking error:
 
-<em>"Content Security Policy: The page’s settings blocked the loading of a resource at `http://0.gravatar.com/avatar/fd24ef1test?s=26&b=mm&r=g` (“default-src `https://testsite.com` data: 'unsafe-inline' 'unsafe-eval'”)."</em>
+_"Content Security Policy: The page’s settings blocked the loading of a resource at `http://0.gravatar.com/avatar/fd24ef1test?s=26&b=mm&r=g` (“default-src `https://testsite.com` data: 'unsafe-inline' 'unsafe-eval'”)."_
 
 **Blocking error explanation**:
 
