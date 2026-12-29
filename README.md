@@ -1,10 +1,10 @@
 # Shield Security documentation
 
-This is a small working section of the WordPress plugin documentation. The [migration map](migration/README.md) covers the wider Help Scout library. Only the pages in `src/content/docs/` are included here. No redirects or deployment are configured.
+The Shield Security documentation includes 358 articles, 34 topic overviews and a homepage. The Markdown in `src/content/docs/` is the source of truth for page content. See the [migration guide](migration/README.md) for the Help Scout mapping and import workflow. No redirects or deployment are configured.
 
 ## Run locally
 
-Use Node.js 24 LTS with its bundled npm. The pilot was built with Node 24.23.0 and npm 11.21.3. From the repository root, run the following commands.
+Use Node.js 24 LTS with its bundled npm. From the repository root, run the following commands.
 
 ```sh
 npm ci
@@ -24,10 +24,10 @@ Keep direct dependencies pinned to exact versions and commit the matching `packa
 
 ## Edit a page
 
-1. Find the article in [routes.csv](migration/routes.csv) by `kind=article` and numeric `id`. Use its `markdown` path and `label`. During later imports, **skip existing files and review changes in place**. This preserves the pilot articles without a second inventory. Several source rows can share one topic overview at `index.md`.
+1. Find the article in [routes.csv](migration/routes.csv) by `kind=article` and numeric `id`. Use its `markdown` path and `label`. Review later revisions against the existing Markdown and merge changes by hand. Several source rows can share one topic overview at `index.md`.
 2. Write ordinary Markdown. Use the frontmatter `title` as the page heading and sidebar label, and `description` for a short summary. Start sections at `##`. Link to the site's root-relative paths with a final slash, for example [the backup guide](src/content/docs/guides/import-export/back-up-settings.md) uses `/guides/import-export/staging-to-live/`.
 3. Add each new article to its topic overview and the stock sidebar in `astro.config.mjs`. Use the slug without leading or trailing slashes. Keep the three levels of section, topic and page. Keep file paths stable when renaming a page.
-4. Put approved images in `src/assets/` and link them with a relative Markdown path and descriptive alt text. Check both the visible image and metadata before adding it. The backup guide uses the public export screenshot from [article 394](https://help.getshieldsecurity.com/article/394-how-to-import-options-from-staging-to-live-site). Everything in `public/` ships unchanged.
+4. Put approved images in `src/assets/` and link them with a relative Markdown path and descriptive alt text. Check both the visible image and metadata before adding it. Consult the [screenshot checklist](migration/replacement-screenshots.md) before replacing an omitted image. Keep excluded originals out of the repository. Everything in `public/` ships unchanged.
 
 ## Review before sharing
 
