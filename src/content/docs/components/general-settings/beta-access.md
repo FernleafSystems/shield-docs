@@ -1,6 +1,7 @@
 ---
-title: Beta access test
+title: "Beta access"
 ---
+
 Enabling the Shield Beta Access option allows you to gain access to beta versions of the Shield Security plugin.
 
 A beta version of Shield:
