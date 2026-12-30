@@ -1,24 +1,10 @@
 {
-  "name": "pagescms-local",
-  "main": "pagescms/server-entry",
+  "name": "shield-docs-editor-test-be0aae-7c2d",
   "compatibility_date": "2026-08-20",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
-  "vars": {
-    "PAGESCMS_REQUIRE_ACCESS_POLICY": "true"
-  },
-  "d1_databases": [
-    {
-      "binding": "DATABASE",
-      "database_name": "pagescms-local",
-      "migrations_dir": "node_modules/pagescms/drizzle",
-      "migrations_table": "__pagescms_core_d1_migrations"
-    }
-  ],
   "env": {
     "staging": {
       "name": "shield-docs-editor-test-be0aae-7c2d",
+      "main": "pagescms/server-entry",
       "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
       "workers_dev": true,
       "preview_urls": false,

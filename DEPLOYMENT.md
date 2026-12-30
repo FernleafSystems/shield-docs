@@ -28,7 +28,7 @@ Verify the intended Cloudflare account. For manual commands, set `CLOUDFLARE_ACC
 
 Activation is on hold. Connecting can deploy immediately. Before connecting, confirm that `main` contains the reviewed build inputs and Wrangler configuration, `.github/workflows/docs-staging.yml` is absent and no earlier deployment automation is queued or running.
 
-Verify that the selected Worker and `env.staging.name` on `main` both match `shield-docs-stg-fbbbd993-5d47` in the private record. Confirm workers.dev only, previews off and no routes. With the old configuration, even `--env staging` can fall back to top-level settings. Cloudflare can override the configured name.
+Verify that the selected Worker, [top-level `name`](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/#workers-name-requirement) and `env.staging.name` on `main` all match `shield-docs-stg-fbbbd993-5d47` in the private record. Confirm workers.dev only, previews off and no routes. With the old configuration, even `--env staging` can fall back to top-level settings. Cloudflare can override the configured name.
 
 In [Workers Builds settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), connect `FernleafSystems/shield-docs` with these settings. Install from the root lockfile including dev dependencies.
 
@@ -79,7 +79,7 @@ Keep a private record outside the repository of the Worker identity, account and
 
 ## Publish production
 
-Production requires separate approval. Rebuild the same reviewed commit from a clean checkout. Never upload the staging build.
+Production requires separate approval. Rebuild the same reviewed commit from a clean checkout. Never upload the staging build. Omitting `--name` targets staging and risks publishing an indexable production build there.
 
 ```sh
 npm ci

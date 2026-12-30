@@ -12,7 +12,7 @@
 
 ## Run locally
 
-Use Node.js 24 and npm in `editor/` with CI, Cloudflare overrides and app secrets unset. The default [Wrangler config](wrangler.jsonc) uses disposable local D1. No cloud login or GitHub App is needed.
+Use Node.js 24 and npm in `editor/` with CI, Cloudflare overrides and app secrets unset. Pages CMS uses [wrangler.local.jsonc](wrangler.local.jsonc) for local builds and migrations with disposable `pagescms-local` D1. The [Workers Builds config](wrangler.jsonc) has an entry point only in `env.staging`. No cloud login or GitHub App is needed.
 
 ```sh
 npm ci
@@ -34,7 +34,7 @@ Check `/api/health` and the GitHub button at `/sign-in`. Stop before OAuth. Ctrl
 
 **Activation is on hold. Connecting can deploy immediately.** Before connecting, pause edits. Confirm `main` contains the reviewed editor inputs below, `.github/workflows/editor-staging.yml` is absent and all earlier deployment jobs have drained. Review all changes reaching `main` because watch paths do not limit permissions.
 
-1. Match the Cloudflare account, Worker identity and sole `DATABASE` D1 name and ID to the private record. Check the active version against that record before first activation. Match `env.staging.compatibility_flags` to the existing Worker. Check `env.staging.name` against the selected Worker **shield-docs-editor-test-be0aae-7c2d**. Wrangler can override the name in CI. Confirm the existing workers.dev endpoint only, previews off and no routes or custom domains. Never create or adopt resources.
+1. Match the Cloudflare account, Worker identity and sole `DATABASE` D1 name and ID to the private record. Check the active version against that record before first activation. Match `env.staging.compatibility_flags` to the existing Worker. Check both the [top-level `name`](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/#workers-name-requirement) and `env.staging.name` against the selected Worker **shield-docs-editor-test-be0aae-7c2d**. Wrangler can override the name in CI. Confirm the existing workers.dev endpoint only, previews off and no routes or custom domains. Never create or adopt resources.
 2. Verify D1 and settings backups, schema compatibility and owner access. Before connecting, confirm every entry in [`env.staging.secrets.required`](wrangler.jsonc) is an encrypted Worker secret. Plaintext variables do not satisfy this requirement. Preserve the stable auth and encryption keys and all six GitHub App values. Match `BETTER_AUTH_URL`, the [App](https://pagescms.org/docs/self-hosting/github-app/) callback `/api/auth/callback/github` and webhook `/api/webhook/github` to the editor origin. Stop on conflicting policy settings, missing evidence, drift or any provisioning prompt.
 3. In [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), connect only `FernleafSystems/shield-docs` using the approved least-privilege deployment token. Leave runtime settings on the Worker. Keep logs and build output private.
 
@@ -69,6 +69,6 @@ At first activation, confirm the same Worker, D1 binding, policy and owner setti
 
 Before [upgrades](https://pagescms.org/docs/self-hosting/upgrading/), review the lockfile, Wrangler flags and core and plugin migrations. For schema changes, pause builds and edits **before merging**, drain jobs and repeat the identity checks. Back up D1 and settings, record a [Time Travel bookmark](https://developers.cloudflare.com/d1/reference/time-travel/) and plan recovery including later writes.
 
-Only with separate owner approval, use a clean private copy of the reviewed editor with the verified D1 name and ID on its sole top-level `DATABASE` binding in place of `pagescms-local`. Preserve migration settings. Verify the account, set `CLOUDFLARE_ACCOUNT_ID` for that session, leave `CLOUDFLARE_ENV` unset and run `npm ci` then `npx pagescms migrate --remote` in the approved release order.
+Only with separate owner approval, use a clean private copy of the reviewed editor with the verified D1 name and ID on the `DATABASE` binding in `wrangler.local.jsonc` in place of `pagescms-local`. Preserve migration settings. Verify the account, set `CLOUDFLARE_ACCOUNT_ID` for that session, leave `CLOUDFLARE_ENV` unset and run `npm ci` then `npx pagescms migrate --remote` in the approved release order.
 
 For owner-approved [rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/), pause builds and edits, drain jobs and repeat identity checks. Restore a known-good version of the same Worker compatible with current D1, secrets and policy. Worker rollback leaves D1 and Git content unchanged. Fix or revert `main` and repeat verification before resuming.

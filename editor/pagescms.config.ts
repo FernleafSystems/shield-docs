@@ -4,11 +4,11 @@ import { defineConfig, definePlugin } from 'pagescms'
 
 // Pages CMS accepts a private Wrangler input path. Leave Vite's deployment output intact.
 const { WORKERS_CI, WORKERS_CI_BRANCH, WRANGLER_CI_OVERRIDE_NAME, CLOUDFLARE_ENV, EDITOR_D1_ID } = process.env
-if (WORKERS_CI || CLOUDFLARE_ENV === 'staging') {
+if (WORKERS_CI || WRANGLER_CI_OVERRIDE_NAME || CLOUDFLARE_ENV) {
   const config = JSON.parse(readFileSync('wrangler.jsonc', 'utf8'))
   const staging = config.env.staging
   if (WORKERS_CI !== '1' || WORKERS_CI_BRANCH !== 'main' || CLOUDFLARE_ENV !== 'staging' ||
-      (WRANGLER_CI_OVERRIDE_NAME && WRANGLER_CI_OVERRIDE_NAME !== staging.name)) {
+      staging.name !== config.name || (WRANGLER_CI_OVERRIDE_NAME && WRANGLER_CI_OVERRIDE_NAME !== staging.name)) {
     throw new Error('Expected the staging editor Worker on main in Workers Builds.')
   }
   if (!EDITOR_D1_ID || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(EDITOR_D1_ID)) {
@@ -23,6 +23,8 @@ if (WORKERS_CI || CLOUDFLARE_ENV === 'staging') {
   const path = resolve('.wrangler/wrangler.json')
   writeFileSync(path, JSON.stringify(config), { mode: 0o600 })
   process.env.CLOUDFLARE_VITE_WRANGLER_CONFIG_PATH = path
+} else {
+  process.env.CLOUDFLARE_VITE_WRANGLER_CONFIG_PATH = resolve('wrangler.local.jsonc')
 }
 
 export default defineConfig({

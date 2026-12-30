@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shield-docs-stg-fbbbd993-5d47",
   "compatibility_date": "2026-12-01",
   "send_metrics": false,
   "assets": {
