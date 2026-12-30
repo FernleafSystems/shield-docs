@@ -2,7 +2,7 @@
 
 [Pages CMS](https://pagescms.org/docs/self-hosting/cloudflare/) runs on a separate Worker with one D1 database for accounts, collaborator access and cache. GitHub holds the content and [editing configuration](../.pages.yml). Astro and Pagefind work independently.
 
-**Each save commits directly to the selected branch.** All branches of a public repo are public. Review the content and branch first. Automatic deployment is disabled here. Publishing the docs requires a separately approved [manual deployment](../DEPLOYMENT.md).
+**Each save commits directly to the selected branch.** All branches of a public repo are public. Review the content and branch first. Use a review branch. Once [docs staging](../DEPLOYMENT.md) is enabled, docs changes reaching main publish automatically. The editor Worker has a separate release process.
 
 ## Tracked `editor/` is LOCAL ONLY
 
@@ -27,7 +27,7 @@ Check `/api/health` and the GitHub button at `/sign-in`. Stop before OAuth. Ctrl
 
 ## Before any remote action
 
-Public docs staging approval covers only the static site. Editor infrastructure and releases, GitHub App registration and installation, and domain/DNS changes each need separate explicit approval. Apply the [account and identity safeguards](../DEPLOYMENT.md#before-any-remote-operation) to the editor. Never use the static site's commands or targets here.
+Public docs staging approval covers only the static site. Editor infrastructure and releases, GitHub App registration and installation, and domain/DNS changes each need separate explicit approval. Apply the [account and identity safeguards](../DEPLOYMENT.md#before-manual-remote-operations) to the editor. Never use the static site's commands or targets here.
 
 - Use a fresh interactive shell. Clear inherited app secrets (including `GITHUB_APP_*`, `BETTER_AUTH_*` and `CRYPTO_KEY`) and Cloudflare environment or config overrides. Verify the intended Cloudflare account independently, set `CLOUDFLARE_ACCOUNT_ID` explicitly for this session only and confirm it matches the authenticated account before each operation.
 - **Before creating anything**, prove the exact Worker name and D1 name are unused in that account and the hostname is free in the intended zone. Check existing custom domains, DNS records and Worker routes, including wildcards. Recheck availability immediately before each creation. Never take over an existing resource.

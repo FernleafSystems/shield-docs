@@ -46,9 +46,9 @@ You need an invitation and a review branch link from a maintainer. You can edit 
 
 1. Follow the [editor setup and access guide](editor/README.md). Create a fresh branch from `main`, open the `shield-docs` project on that branch in Pages CMS and share its link and branch name with the invited agent.
 2. Open a pull request to `main` covering the page and any uploads. The first save can reformat existing content. Review the full diff and resolve unexpected changes to shared files before merging.
-3. [Build and preview locally](#run-locally). Check the rendered page, formatting, anchors, click-to-enlarge links and search as described [below](#review-before-sharing). After approval, merge and [deploy separately](DEPLOYMENT.md) from reviewed `main`. Saving and merging do not publish the site.
+3. [Build and preview locally](#run-locally). Check the rendered page, formatting, anchors, click-to-enlarge links and search as described [below](#review-before-sharing). After approval, merge to `main` and [verify the staging deployment](DEPLOYMENT.md). Review branch saves never deploy. Once enabled, docs changes on main publish automatically to staging.
 
-To discard unmerged work, close any pull request and delete the review branch, even for an upload alone. After merge, use **Revert** on the merged pull request in GitHub or prepare a reversal manually. Verify the new pull request undoes both the page change and any uploads, then review, merge, rebuild and redeploy.
+To discard unmerged work, close any pull request and delete the review branch, even for an upload alone. After merge, use **Revert** on the merged pull request in GitHub or prepare a reversal manually. Verify the new pull request undoes both the page change and any uploads, then review, merge and verify the restored staging site.
 
 ## Maintain pages and navigation
 
