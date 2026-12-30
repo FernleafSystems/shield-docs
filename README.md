@@ -24,6 +24,8 @@ Keep direct dependencies pinned to exact versions and commit the matching `packa
 
 ## Edit an existing page in Pages CMS
 
+**[Editor staging](editor/README.md) is owner-only.** The invitation and sharing instructions below apply only to a future approved collaborator setup.
+
 ### Support agents
 
 You need an invitation and a review branch link from a maintainer. You can edit without GitHub repository access, Git commands or Markdown.
