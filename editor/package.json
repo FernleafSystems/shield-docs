@@ -13,6 +13,10 @@
     "setup:github-app": "pagescms-setup-github-app"
   },
   "dependencies": {
+    "@octokit/auth-app": "8.3.1",
+    "@octokit/request": "10.0.19",
+    "diff": "9.0.0",
+    "js-yaml": "5.5.0",
     "pagescms": "3.12.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

@@ -2,7 +2,14 @@
 
 [Pages CMS](https://pagescms.org/docs/self-hosting/cloudflare/) runs on a separate Worker with one D1 database for accounts, collaborator access and cache. GitHub holds the content and [editing configuration](../.pages.yml). Astro and Pagefind work independently.
 
-**Each save commits directly to the selected branch.** All branches of a public repo are public. Review the content and branch first. Automatic deployment is disabled here. Publishing the docs requires a separately approved [manual deployment](../DEPLOYMENT.md).
+[Edit and review shared drafts](../README.md#edit-an-existing-page-in-pages-cms) in the self-hosted editor. Saves and uploads are public immediately on `drafts`. Publishing accepts the whole batch into `main`. The website still requires a separately approved [manual deployment](../DEPLOYMENT.md).
+
+## Shared drafts and owner access
+
+- Before editing, ensure `FernleafSystems/shield-docs` has a persistent `drafts` branch with the reviewed [configuration](../.pages.yml). Create it from `main` once if missing. If it already exists, review its pending work before using it. The GitHub App needs Contents read/write and branch rules that allow it to update `drafts` and fast-forward `main`.
+- Keep `PAGESCMS_REQUIRE_ACCESS_POLICY` set to `"true"` in the Worker config. Pages CMS 3.12.0 then refuses to start without an access policy. The publishing plugin limits edits to existing articles and new images on `drafts`. The native collection and media settings disable page creation, renaming and deletion and restrict uploads to randomly named PNG, JPEG, GIF or WebP files.
+- In the private `APP_ENV` file, set both `ADMIN_EMAILS` and `DOCS_PUBLISHERS` to the owner's verified Pages CMS sign-in email only. The former grants instance administration. Only repository users whose verified email appears in the comma-separated `DOCS_PUBLISHERS` list can sync or publish. An empty or missing list grants nobody access to those actions. A future invited collaborator could publish without Admin or GitHub access if explicitly listed.
+- Keep access owner-only during setup. Sign-in defaults to open. At first sign-in, set **Admin → Sign-in access** to the owner's exact email only, revoke any other existing sessions and leave collaborators uninvited. Neither environment list restricts sign-in.
 
 ## Tracked `editor/` is LOCAL ONLY
 
@@ -36,7 +43,7 @@ Public docs staging approval covers only the static site. Editor infrastructure 
 
 ## First setup on Workers Paid
 
-1. Copy only the reviewed editor configs, package manifest and lockfile into a clean private directory outside Git. Run `npm ci` there. Keep credentials and environment files outside both projects and away from builds and untrusted branches. Never put secrets on command lines or in the public repository.
+1. Copy the reviewed `pagescms.config.ts`, `wrangler.jsonc`, `package.json`, `package-lock.json` and entire `publishing/` directory from `editor/` into a clean private directory outside Git. Preserve their relative paths. Run `npm ci` there. Keep credentials and environment files outside both projects and away from builds and untrusted branches. Never put secrets on command lines or in the public repository.
 2. In the private `wrangler.jsonc`, use the verified new Worker name. Set `workers_dev: false` and `preview_urls: false` to disable the default endpoint and version previews. Omit routes and custom domains entirely. The external HTTPS origin belongs in authentication settings.
 3. With infrastructure approval, create one editor-only D1 database in the verified account. Confirm its name and ID in the dashboard. Set both `database_name` and `database_id` explicitly on the sole `DATABASE` binding, preserving the migration directory and table. Never proceed with `pagescms-local`, a missing database or an unverified ID.
 4. Set `EDITOR_URL` to the planned external HTTPS origin and `APP_ENV` to a new private file path outside both projects. Preview the [GitHub App](https://pagescms.org/docs/self-hosting/github-app/) manifest offline.
@@ -46,7 +53,7 @@ Public docs staging approval covers only the static site. Editor infrastructure 
    ```
 
 5. Only with GitHub App approval, repeat without `--dry-run` using a local browser. Choose owner-only installation and disable templates. Verify the OAuth callback `/api/auth/callback/github`, setup path `/` and signed webhook `/api/webhook/github` on that origin. Upstream recommends disabling user token expiry. Before installation, remove Actions permission and `workflow_run`. Keep Contents read/write, Metadata and account email read, plus `push`, `delete`, `repository` and `installation_target`. Leave Administration and repository creation off. Install only on **FernleafSystems/shield-docs**.
-6. Verify the complete [settings](https://pagescms.org/docs/self-hosting/environment-variables/) in the trusted `APP_ENV` file. Include `BETTER_AUTH_URL` matching `EDITOR_URL`, all six `GITHUB_APP_*` values and independent, stable `BETTER_AUTH_SECRET` and `CRYPTO_KEY`. Add approved email and admin settings here. Back up the settings securely.
+6. Verify the complete [settings](https://pagescms.org/docs/self-hosting/environment-variables/) in the trusted `APP_ENV` file. Include `BETTER_AUTH_URL` matching `EDITOR_URL`, all six `GITHUB_APP_*` values and independent, stable `BETTER_AUTH_SECRET` and `CRYPTO_KEY`. Include the [owner settings](#shared-drafts-and-owner-access). Back up the settings securely.
 
 ## Release from the private copy only
 
@@ -59,10 +66,6 @@ Run `npm run build` then `npx wrangler deploy --dry-run --strict --experimental-
 3. Record and verify the deployed Worker ID, version and D1 binding. **Domain and DNS changes require separate explicit approval.** For first attachment, recheck hostname availability, then attach the domain to the verified new Worker in the dashboard only. Review DNS changes before confirming. Stop on any conflict or takeover prompt. On later releases, verify the existing attachment.
 4. Verify health, GitHub sign-in, project access and webhook delivery. Better Auth 1.7.25 can omit `User-Agent` on Workers during GitHub code exchange and refresh. Check live sign-in before rollout and follow [upstream troubleshooting](https://pagescms.org/docs/self-hosting/cloudflare/#troubleshoot-github-sign-in) if affected. npm ignores the documented pnpm patch.
 5. Verify the settings backup before cleanup. Remove only your own temporary plaintext and build copies.
-
-## Support access
-
-For approved email codes, add `RESEND_API_KEY` and `RESEND_FROM_EMAIL` to the trusted `APP_ENV` file before release. A GitHub writer can then [invite collaborators](https://pagescms.org/docs/guides/collaborators/) by email without granting repository rights. Check the operations each branch exposes. Invitations apply across branches. Optional `ADMIN_EMAILS` in that file grants instance administration. Sign-in defaults to open. If using Admin → Sign-in access, include operators and invitees and revoke unwanted existing sessions.
 
 ## Updates and recovery
 

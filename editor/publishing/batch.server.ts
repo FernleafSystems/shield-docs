@@ -1,0 +1,83 @@
+import { createPatch, OMIT_HEADERS } from 'diff'
+import { load } from 'js-yaml'
+import { article, image } from './access.server.ts'
+import { check, head, revision, type GitHub } from './github.server.ts'
+
+type File = { path: string; sha: string; type: string; mode: string; size: number }
+type Article = { path: string; title: string; patch: string }
+
+async function tree(api: GitHub, commit: string) {
+  const source = await api.json('/git/commits/' + commit)
+  check(source.sha === commit && revision(source.tree?.sha))
+  const data = await api.json('/git/trees/' + source.tree.sha + '?recursive=1')
+  check(data.sha === source.tree.sha && data.truncated === false && Array.isArray(data.tree) && data.tree.length,
+    'GitHub did not return the complete file list. Publishing is blocked.')
+  const files = new Map<string, File>()
+  for (const file of data.tree) {
+    check(typeof file.path === 'string' && file.path && revision(file.sha) && !files.has(file.path))
+    files.set(file.path, file)
+  }
+  return files
+}
+
+async function articleText(api: GitHub, file: File) {
+  const source = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await api.blob(file))
+  check(!source.includes('\0'), 'Cannot review binary content in ' + file.path)
+  return source
+}
+
+export async function review(api: GitHub, main: string, drafts: string) {
+  const articles: Article[] = []
+  const uploads: string[] = []
+  const batch = { main, drafts, articles, uploads, sync: false }
+  if (main === drafts) return batch
+
+  // Compare only establishes ancestry. GitHub caps its file list at 300 and may omit patches.
+  const diff = await api.json('/compare/' + main + '...' + drafts + '?per_page=1')
+  check(diff.base_commit?.sha === main && revision(diff.merge_base_commit?.sha))
+  if (diff.status === 'behind' || diff.status === 'diverged') return { ...batch, sync: true }
+  check(diff.status === 'ahead' && diff.merge_base_commit.sha === main && diff.behind_by === 0 && diff.ahead_by > 0)
+
+  const [before, after] = await Promise.all([tree(api, main), tree(api, drafts)])
+  for (const path of new Set([...before.keys(), ...after.keys()])) {
+    const a = before.get(path), b = after.get(path)
+    // Both permitted roots exist. No directory creation, removal or type changes.
+    if (a && b && a.type === b.type && a.mode === b.mode && (a.type === 'tree' || a.sha === b.sha)) continue
+    const blocked = 'Cannot publish ' + path + '. Only edits to existing articles and new images are allowed.'
+    check(b?.type === 'blob' && b.mode === '100644' && Number.isSafeInteger(b.size) && b.size > 0, blocked)
+    if (article.test(path)) {
+      check(a?.type === 'blob' && a.mode === '100644', blocked)
+      const original = await articleText(api, a)
+      const source = await articleText(api, b)
+      const patch = createPatch(path, original, source, undefined, undefined, { headerOptions: OMIT_HEADERS })
+      check(patch, 'Cannot show the full text changes for ' + path)
+      const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(source)
+      const title = frontmatter && (load(frontmatter[1]) as { title?: string })?.title
+      check(typeof title === 'string' && title.trim(), 'Add a title to ' + path + ' before publishing.')
+      articles.push({ path, title, patch })
+    } else {
+      check(!a && image.test(path), blocked)
+      uploads.push(path)
+    }
+  }
+  return batch
+}
+
+export type Batch = Awaited<ReturnType<typeof review>>
+
+export async function changeBranches(api: GitHub, action: 'sync' | 'publish', main: string, drafts: string) {
+  const batch = await review(api, main, drafts)
+  check(await head(api, 'drafts') === drafts && await head(api, 'main') === main,
+    'Drafts or main changed. Refresh and review again.')
+  if (action === 'sync') {
+    check(batch.sync)
+    // Merge into the current drafts branch, leaving concurrent saves intact.
+    await api.json('/merges', 'POST', { base: 'drafts', head: main })
+    return
+  }
+  check(!batch.sync && (batch.articles.length || batch.uploads.length), 'No publishable batch. Refresh the review.')
+  // Publish this immutable revision only. Independent main commits prevent a fast-forward.
+  const result = await api.json('/git/refs/heads/main', 'PATCH', { sha: drafts, force: false })
+  check(result?.ref === 'refs/heads/main' && result.object?.sha === drafts,
+    'Publication could not be confirmed. Refresh before continuing.')
+}

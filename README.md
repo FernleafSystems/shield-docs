@@ -24,31 +24,26 @@ Keep direct dependencies pinned to exact versions and commit the matching `packa
 
 ## Edit an existing page in Pages CMS
 
-### Support agents
+Only the owner has access for now. Complete [editor setup](editor/README.md#shared-drafts-and-owner-access) once, then use **Edit shared drafts** in the self-hosted CMS. All branches are public. **Save** commits to the shared `drafts` branch. Other branches are read-only in the editor.
 
-You need an invitation and a review branch link from a maintainer. You can edit without GitHub repository access, Git commands or Markdown.
-
-1. Open the link and sign in using the method your maintainer provided. **Check that the branch name matches the one they sent before every upload or save. Never use `main`.** If unsure, stop and ask the maintainer. All branches are public.
-2. Open **Documentation** and follow the section and topic folders to your page. Edit the title, optional description or page content. Start sections at **Heading 2**. Leave existing link targets (anchors) in place. Ask the maintainer about new pages, URL changes or sidebar order.
-3. Follow the screenshot steps below if needed. Check the branch again, click **Save** and tell the maintainer which page and images changed. If you want to discard a change, tell them about any uploads too.
+Open **Documentation** and follow the section and topic folders to an existing page. Edit the title, optional description or page content. Start sections at **Heading 2** and keep existing link targets (anchors). Save as often as needed. Creating, moving and deleting pages and changing navigation are outside the editor.
 
 ### Add or replace a screenshot
 
-**Each upload is committed to the public branch immediately, even if you cancel the page edit.** Check the image and its metadata against the [screenshot checklist](migration/replacement-screenshots.md) first. Ask a maintainer about the three images in `src/assets/` or any image missing from the editor.
+**Uploads are public immediately, even if you cancel the edit.** Check the image and its metadata against the [screenshot checklist](migration/replacement-screenshots.md) first. Images in `src/assets/` are managed outside the CMS.
 
-1. On a blank line, type `/` and choose **Image**. Check the branch, upload a new PNG, JPEG, GIF or WebP, then make sure the new image is selected and click **Select**.
-2. Click the inserted image and choose **ALT** (Image alt text). Describe what the screenshot shows, replacing any filename. Press Enter.
-3. Leave the edit open. Open the same branch link in a second tab. In **Media**, choose **List view** and find the new screenshot by its thumbnail. Note the full random filename, including its extension. If you can't identify it, ask the maintainer.
-4. To let readers click to enlarge, return to the editor, select the new image and choose **Link**. Enter `/downloads/` followed by the new filename, for example `/downloads/a7b3.png`, without `public`. Press Enter.
-5. If replacing a screenshot, remove only the old image from the page. Never replace, rename or delete shared files in **Media**.
+1. On a blank line, type `/` and choose **Image**. Upload a PNG, JPEG, GIF or WebP, select it and click **Select**.
+2. Click the image, choose **ALT** (Image alt text), describe the screenshot and press Enter.
+3. In a second tab on `drafts`, open **Media** in **List view**. Find the thumbnail and copy its full random filename, including the extension.
+4. To let readers click to enlarge, select the image in the editor and choose **Link**. Enter `/downloads/` followed by the filename, for example `/downloads/a7b3.png`. Press Enter.
+5. If replacing a screenshot, remove the old image from the article and save. The CMS only adds files to the library. It cannot replace, rename or delete them.
 
-### Maintainers
+### Review and publish
 
-1. Follow the [editor setup and access guide](editor/README.md). Create a fresh branch from `main`, open the `shield-docs` project on that branch in Pages CMS and share its link and branch name with the invited agent.
-2. Open a pull request to `main` covering the page and any uploads. The first save can reformat existing content. Review the full diff and resolve unexpected changes to shared files before merging.
-3. [Build and preview locally](#run-locally). Check the rendered page, formatting, anchors, click-to-enlarge links and search as described [below](#review-before-sharing). After approval, merge and [deploy separately](DEPLOYMENT.md) from reviewed `main`. Saving and merging do not publish the site.
-
-To discard unmerged work, close any pull request and delete the review branch, even for an upload alone. After merge, use **Revert** on the merged pull request in GitHub or prepare a reversal manually. Verify the new pull request undoes both the page change and any uploads, then review, merge, rebuild and redeploy.
+1. Open **Pending changes** on `drafts`. If prompted, choose **Update drafts from main** and review again. This brings changes into drafts without publishing. Resolve any merge conflict in Git.
+2. Review the net changes since `main`, including any formatting changes from the first save and every new image, even unused uploads. All previews must load. Use **Edit article** to correct or undo text, save and **Refresh**. To remove a mistaken new upload, the owner must fix any references and delete just that file from `public/downloads/` on `drafts` in GitHub, then refresh. Deleting the file leaves its public history intact.
+3. When everything is ready, choose **Publish whole batch to main** and confirm. The entire reviewed revision goes to `main` together. Later saves stay on `drafts`. If the branches changed or the result is unclear, refresh and review before trying again.
+4. GitHub acceptance updates the repository only. [Build and preview](#run-locally) the accepted changes, [check the site](#review-before-sharing) and follow the separate [deployment guide](DEPLOYMENT.md).
 
 ## Maintain pages and navigation
 
@@ -59,7 +54,7 @@ To discard unmerged work, close any pull request and delete the review branch, e
 
 ## Review before sharing
 
-- Use only material cleared for public release. Keep unpublished drafts, raw exports, private notes, customer data, keys and tokens outside the repository, including branches. Give AI tools only approved public material.
+- Use only material cleared for public release. Keep private drafts, raw exports, private notes, customer data, keys and tokens outside the repository, including branches. Give AI tools only approved public material.
 - Older Help Scout articles can be out of date. A human should check UI steps and labels in AI drafts and human edits against the released product. Verify version and plan requirements and overwrite warnings. Omit uncertain instructions and outdated screenshots. Review the diff and untracked files before committing.
 - Build and preview. Follow the article from the sidebar on desktop and the menu on mobile. Reload its deep link directly. Check the heading order, images, cross-links and on-page anchors. Confirm the canonical URL matches the map.
 - Press Ctrl+K (Cmd+K on macOS), search for `automatic network sync`, tab to the result and press Enter. Check that the correct article opens and that search and media requests stay on the local origin.
