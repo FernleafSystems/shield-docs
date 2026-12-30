@@ -1,6 +1,6 @@
 # Deploy Shield documentation
 
-Cloudflare Workers Static Assets serves only `dist/`, including Pagefind and media. Each build generates [native 301 rules](https://developers.cloudflare.com/workers/static-assets/redirects/) from [the route map](migration/routes.csv). Update the CSV for legacy links. Only help-host paths redirect here. Internal destinations stay on the requested host.
+Cloudflare Workers Static Assets serves only `dist/`, including the MiniSearch index and media. Each build generates [native 301 rules](https://developers.cloudflare.com/workers/static-assets/redirects/) from [the route map](migration/routes.csv). Update the CSV for legacy links. Only help-host paths redirect here. Internal destinations stay on the requested host.
 
 ## Prepare staging
 
@@ -47,6 +47,7 @@ public/*
 migration/routes.csv
 astro.config.mjs
 build-redirects.mjs
+build-search.mjs
 package.json
 package-lock.json
 wrangler.jsonc

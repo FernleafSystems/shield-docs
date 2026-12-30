@@ -18,7 +18,9 @@ npm run build
 npm run preview
 ```
 
-The build writes static HTML, optimised media and the Pagefind search index to `dist/`. Use the preview URL for search checks. The development server has no search index. Stop preview with Ctrl+C.
+Both `npm run build` and `npm run build:staging` write static HTML and optimised media to `dist/` and rebuild the MiniSearch index from the rendered pages. New and edited pages are included automatically. Run `npm test` for the search tests. Use the preview URL for search checks. The development server has no search index. Stop preview with Ctrl+C.
+
+Starlight’s search box loads `/search/index.v1.json` on first use. Search favours current guidance over discontinued pages and older releases. Keep release paths in the form `/guides/upgrades/v<major>-<minor>/` with an optional patch number. Version searches prefer an exact guide, then a guide for the same major and minor version.
 
 Keep direct dependencies pinned to exact versions and commit the matching `package-lock.json` when updating them. Leave `node_modules/`, `.astro/` and `dist/` out of Git.
 

@@ -6,11 +6,13 @@
     "dev": "astro dev",
     "build": "astro build && node build-redirects.mjs",
     "build:staging": "npm run build -- --staging",
+    "test": "node --test search.test.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.4",
-    "astro": "7.5.4"
+    "astro": "7.5.4",
+    "minisearch": "7.3.0"
   },
   "devDependencies": {
     "@mixmark-io/domino": "2.2.0",

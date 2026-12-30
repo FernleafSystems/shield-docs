@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'csv-parse/sync';
+import { buildSearch } from './build-search.mjs';
 
 const site = new URL('https://help.getshieldsecurity.com');
 const rows = parse(readFileSync('migration/routes.csv'), { columns: true });
@@ -55,3 +56,5 @@ if (process.argv.includes('--staging')) {
   writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex\n');
 }
 console.log('Generated ' + rules.length + ' static redirects.');
+
+buildSearch('dist', site, rows, redirects);

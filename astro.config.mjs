@@ -7,6 +7,8 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Shield Security',
+      pagefind: false,
+      components: { Search: './src/search/Search.astro' },
       customCss: ['./src/styles/shield.css'],
       sidebar: [
         {
