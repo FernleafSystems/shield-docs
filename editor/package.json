@@ -6,6 +6,7 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "test": "node --experimental-test-module-mocks --test test/publishing.test.mjs",
     "migrate:local": "pagescms migrate --local",
     "build": "pagescms build",
     "preview": "wrangler dev --local --ip 127.0.0.1",

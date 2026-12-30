@@ -16,6 +16,7 @@ Use Node.js 24 and npm in `editor/` with CI, Cloudflare overrides and app secret
 
 ```sh
 npm ci
+npm test
 npm run migrate:local
 npm run build
 npm run deploy:dry-run -- --strict
@@ -43,7 +44,7 @@ Check `/api/health` and the GitHub button at `/sign-in`. Stop before OAuth. Ctrl
 | Root directory | `/editor/` |
 | Install | `NODE_VERSION=24`. Use npm with `editor/package-lock.json` and dev dependencies included. |
 | Only build secret | `EDITOR_D1_ID` copied from the verified existing `DATABASE` binding |
-| Build command | `CLOUDFLARE_ENV=staging npm run build` |
+| Build command | `npm test && CLOUDFLARE_ENV=staging npm run build` |
 | Deploy command | `./node_modules/.bin/wrangler deploy --strict --keep-vars --no-autoconfig --experimental-provision=false` |
 
 Replace the default `*` in [watch paths](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/) with these repository-relative includes. Leave excludes empty.
