@@ -1,32 +1,37 @@
 {
   "name": "shield-docs-editor-test-be0aae-7c2d",
+  "main": "pagescms/server-entry",
   "compatibility_date": "2026-08-20",
-  "env": {
-    "staging": {
-      "name": "shield-docs-editor-test-be0aae-7c2d",
-      "main": "pagescms/server-entry",
-      "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-      "workers_dev": true,
-      "preview_urls": false,
-      "vars": {
-        "PAGESCMS_REQUIRE_ACCESS_POLICY": "true"
-      },
-      "secrets": {
-        "required": [
-          "ADMIN_EMAILS",
-          "DOCS_PUBLISHERS",
-          "BETTER_AUTH_URL",
-          "BETTER_AUTH_SECRET",
-          "CRYPTO_KEY",
-          "GITHUB_APP_ID",
-          "GITHUB_APP_NAME",
-          "GITHUB_APP_CLIENT_ID",
-          "GITHUB_APP_CLIENT_SECRET",
-          "GITHUB_APP_PRIVATE_KEY",
-          "GITHUB_APP_WEBHOOK_SECRET"
-        ]
-      },
-      "d1_databases": [{ "binding": "DATABASE" }]
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "PAGESCMS_REQUIRE_ACCESS_POLICY": "true"
+  },
+  "secrets": {
+    "required": [
+      "ADMIN_EMAILS",
+      "DOCS_PUBLISHERS",
+      "BETTER_AUTH_URL",
+      "BETTER_AUTH_SECRET",
+      "CRYPTO_KEY",
+      "GITHUB_APP_ID",
+      "GITHUB_APP_NAME",
+      "GITHUB_APP_CLIENT_ID",
+      "GITHUB_APP_CLIENT_SECRET",
+      "GITHUB_APP_PRIVATE_KEY",
+      "GITHUB_APP_WEBHOOK_SECRET"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DATABASE",
+      "database_name": "shield-docs-editor-test-db-be0aae-7c2d",
+      "database_id": "cbcedf06-b4ce-48c6-a732-adeb39c5217a",
+      "migrations_dir": "node_modules/pagescms/drizzle",
+      "migrations_table": "__pagescms_core_d1_migrations"
     }
-  }
+  ]
 }
