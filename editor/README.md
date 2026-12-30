@@ -1,21 +1,18 @@
 # Shield docs editor
 
-[Pages CMS](https://pagescms.org/docs/self-hosting/cloudflare/) runs on a separate Worker with one D1 database for accounts, collaborator access and cache. GitHub holds the content and [editing configuration](../.pages.yml). Astro and Pagefind work independently.
-
-[Edit and review shared drafts](../README.md#edit-an-existing-page-in-pages-cms) in the self-hosted editor. Saves and uploads are public immediately on `drafts`. Publishing accepts the whole batch into `main`. The website still requires a separately approved [manual deployment](../DEPLOYMENT.md).
+[Pages CMS 3.12.0](https://pagescms.org/docs/self-hosting/cloudflare/) runs on its own Worker. One D1 database stores accounts, access settings and cache. GitHub holds the articles, uploads and [editing configuration](../.pages.yml). The [static site](../DEPLOYMENT.md) builds and deploys separately.
 
 ## Shared drafts and owner access
 
-- Before editing, ensure `FernleafSystems/shield-docs` has a persistent `drafts` branch with the reviewed [configuration](../.pages.yml). Create it from `main` once if missing. If it already exists, review its pending work before using it. The GitHub App needs Contents read/write and branch rules that allow it to update `drafts` and fast-forward `main`.
-- Keep `PAGESCMS_REQUIRE_ACCESS_POLICY` set to `"true"` in the Worker config. Pages CMS 3.12.0 then refuses to start without an access policy. The publishing plugin limits edits to existing articles and new images on `drafts`. The native collection and media settings disable page creation, renaming and deletion and restrict uploads to randomly named PNG, JPEG, GIF or WebP files.
-- In the private `APP_ENV` file, set both `ADMIN_EMAILS` and `DOCS_PUBLISHERS` to the owner's verified Pages CMS sign-in email only. The former grants instance administration. Only repository users whose verified email appears in the comma-separated `DOCS_PUBLISHERS` list can sync, discard new draft uploads or publish. An empty or missing list grants nobody access to those actions. A future invited collaborator could publish without Admin or GitHub access if explicitly listed.
-- Keep access owner-only during setup. Sign-in defaults to open. At first sign-in, set **Admin → Sign-in access** to the owner's exact email only, revoke any other existing sessions and leave collaborators uninvited. Neither environment list restricts sign-in.
+[Edits and uploads](../README.md#edit-an-existing-page-in-pages-cms) are public immediately on the persistent `drafts` branch. Keep its pending work intact. The existing GitHub App needs Contents read/write on `FernleafSystems/shield-docs` and branch rules allowing draft writes and fast-forward publication of the reviewed batch to `main`.
 
-## Tracked `editor/` is LOCAL ONLY
+- Keep **Admin → Sign-in access** restricted to the owner's exact email. Revoke any other sessions and leave collaborators uninvited. Sign-in defaults to open.
+- Keep `ADMIN_EMAILS` and `DOCS_PUBLISHERS` private on the Worker, both set only to the owner's verified Pages CMS sign-in email. The first grants instance administration. The second permits sync, discard and publish for verified repository users. Neither restricts sign-in.
+- Keep `PAGESCMS_REQUIRE_ACCESS_POLICY="true"` effective with the [publishing plugin](publishing/server.ts). Pages CMS must refuse startup without a policy. The policy limits edits to existing articles and new image uploads on `drafts`.
 
-**Never deploy or run remote migrations from this checkout.**
+## Run locally
 
-Use Node.js 24 LTS and npm in `editor/`. No cloud login or GitHub App is needed.
+Use Node.js 24 and npm in `editor/` with CI, Cloudflare overrides and app secrets unset. The default [Wrangler config](wrangler.jsonc) uses disposable local D1. No cloud login or GitHub App is needed.
 
 ```sh
 npm ci
@@ -24,49 +21,53 @@ npm run build
 npm run deploy:dry-run -- --strict
 ```
 
-Set `LOCAL_ENV` to the absolute path of a private disposable file outside the checkout. Use one `NAME=value` per line with `BETTER_AUTH_URL=http://127.0.0.1:8787`, a random `BETTER_AUTH_SECRET` of at least 32 characters and dummy values for `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET`.
+Set `LOCAL_ENV` to the absolute path of a private file outside the checkout. Use one `NAME=value` per line with `BETTER_AUTH_URL=http://127.0.0.1:8787`, a random `BETTER_AUTH_SECRET` of at least 32 characters and dummy `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_CLIENT_SECRET` values.
 
 ```sh
 npm run preview -- --port 8787 --env-file "$LOCAL_ENV"
 ```
 
-Check `/api/health` and the GitHub button at `/sign-in`. Stop before OAuth. Ctrl+C stops preview and retains local D1 in `.wrangler/state/`. Rebuild before previewing changes. Keep environment files out of the build directory. The build can copy them to `dist/worker/.dev.vars`.
+Check `/api/health` and the GitHub button at `/sign-in`. Stop before OAuth. Ctrl+C retains local D1 in `.wrangler/state/`. Rebuild before previewing changes. Keep environment files outside the project because builds can copy them to `dist/worker/.dev.vars`.
 
-## Before any remote action
+## Workers Builds for the existing editor (pending activation)
 
-Public docs staging approval covers only the static site. Editor infrastructure and releases, GitHub App registration and installation, and domain/DNS changes each need separate explicit approval. Apply the [account and identity safeguards](../DEPLOYMENT.md#before-any-remote-operation) to the editor. Never use the static site's commands or targets here.
+**Activation is on hold. Connecting can deploy immediately.** Before connecting, pause edits. Confirm `main` contains the reviewed editor inputs below, `.github/workflows/editor-staging.yml` is absent and all earlier deployment jobs have drained. Review all changes reaching `main` because watch paths do not limit permissions.
 
-- Use a fresh interactive shell. Clear inherited app secrets (including `GITHUB_APP_*`, `BETTER_AUTH_*` and `CRYPTO_KEY`) and Cloudflare environment or config overrides. Verify the intended Cloudflare account independently, set `CLOUDFLARE_ACCOUNT_ID` explicitly for this session only and confirm it matches the authenticated account before each operation.
-- **Before creating anything**, prove the exact Worker name and D1 name are unused in that account and the hostname is free in the intended zone. Check existing custom domains, DNS records and Worker routes, including wildcards. Recheck availability immediately before each creation. Never take over an existing resource.
-- **As resources are created**, keep a private record of the account, Worker name and ID, deployed version ID, Git revision, D1 name and ID, hostname and GitHub App identity. Update it after each change. For subsequent releases and recovery, match the live resources and current version against that record first.
-- **Stop** on any error, ambiguity, collision, missing evidence, drift, takeover prompt or unexpected request to bind or provision resources. A dry run and `--strict` cannot prove a name is free.
+1. Match the Cloudflare account, Worker identity and sole `DATABASE` D1 name and ID to the private record. Check the active version against that record before first activation. Match `env.staging.compatibility_flags` to the existing Worker. Check `env.staging.name` against the selected Worker **shield-docs-editor-test-be0aae-7c2d**. Wrangler can override the name in CI. Confirm the existing workers.dev endpoint only, previews off and no routes or custom domains. Never create or adopt resources.
+2. Verify D1 and settings backups, schema compatibility and owner access. Before connecting, confirm every entry in [`env.staging.secrets.required`](wrangler.jsonc) is an encrypted Worker secret. Plaintext variables do not satisfy this requirement. Preserve the stable auth and encryption keys and all six GitHub App values. Match `BETTER_AUTH_URL`, the [App](https://pagescms.org/docs/self-hosting/github-app/) callback `/api/auth/callback/github` and webhook `/api/webhook/github` to the editor origin. Stop on conflicting policy settings, missing evidence, drift or any provisioning prompt.
+3. In [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), connect only `FernleafSystems/shield-docs` using the approved least-privilege deployment token. Leave runtime settings on the Worker. Keep logs and build output private.
 
-## First setup on Workers Paid
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` only. Disable all non-production branch builds, including `drafts` and previews. |
+| Root directory | `/editor/` |
+| Install | `NODE_VERSION=24`. Use npm with `editor/package-lock.json` and dev dependencies included. |
+| Only build secret | `EDITOR_D1_ID` copied from the verified existing `DATABASE` binding |
+| Build command | `CLOUDFLARE_ENV=staging npm run build` |
+| Deploy command | `./node_modules/.bin/wrangler deploy --strict --keep-vars --no-autoconfig --experimental-provision=false` |
 
-1. Copy the reviewed `pagescms.config.ts`, `wrangler.jsonc`, `package.json`, `package-lock.json` and entire `publishing/` directory from `editor/` into a clean private directory outside Git. Preserve their relative paths. Run `npm ci` there. Keep credentials and environment files outside both projects and away from builds and untrusted branches. Never put secrets on command lines or in the public repository.
-2. In the private `wrangler.jsonc`, use the verified new Worker name. Set `workers_dev: false` and `preview_urls: false` to disable the default endpoint and version previews. Omit routes and custom domains entirely. The external HTTPS origin belongs in authentication settings.
-3. With infrastructure approval, create one editor-only D1 database in the verified account. Confirm its name and ID in the dashboard. Set both `database_name` and `database_id` explicitly on the sole `DATABASE` binding, preserving the migration directory and table. Never proceed with `pagescms-local`, a missing database or an unverified ID.
-4. Set `EDITOR_URL` to the planned external HTTPS origin and `APP_ENV` to a new private file path outside both projects. Preview the [GitHub App](https://pagescms.org/docs/self-hosting/github-app/) manifest offline.
+Replace the default `*` in [watch paths](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/) with these repository-relative includes. Leave excludes empty.
 
-   ```sh
-   npm run setup:github-app -- --org FernleafSystems --base-url "$EDITOR_URL" --output file --env "$APP_ENV" --dry-run
-   ```
+```text
+editor/package.json
+editor/package-lock.json
+editor/pagescms.config.ts
+editor/wrangler.jsonc
+editor/publishing/*
+```
 
-5. Only with GitHub App approval, repeat without `--dry-run` using a local browser. Choose owner-only installation and disable templates. Verify the OAuth callback `/api/auth/callback/github`, setup path `/` and signed webhook `/api/webhook/github` on that origin. Upstream recommends disabling user token expiry. Before installation, remove Actions permission and `workflow_run`. Keep Contents read/write, Metadata and account email read, plus `push`, `delete`, `repository` and `installation_target`. Leave Administration and repository creation off. Install only on **FernleafSystems/shield-docs**.
-6. Verify the complete [settings](https://pagescms.org/docs/self-hosting/environment-variables/) in the trusted `APP_ENV` file. Include `BETTER_AUTH_URL` matching `EDITOR_URL`, all six `GITHUB_APP_*` values and independent, stable `BETTER_AUTH_SECRET` and `CRYPTO_KEY`. Include the [owner settings](#shared-drafts-and-owner-access). Back up the settings securely.
+Docs, uploads and `.pages.yml` changes alone normally skip the editor. Mixed pushes may build both Workers. An ordinary CMS release of 20 or more commits can rebuild an unchanged editor despite watch paths. Cloudflare can also skip path filtering for empty pushes or changes to 3,000 or more files.
 
-## Release from the private copy only
+[Pages CMS config](pagescms.config.ts) adds the private D1 ID to an ignored Wrangler input. Keep `wrangler.jsonc` valid JSON. [Vite selects staging at build time](https://developers.cloudflare.com/workers/vite-plugin/reference/cloudflare-environments/). Let Wrangler follow `.wrangler/deploy/config.json` to the generated Worker config without `--env` or `--config`. Keep both `--keep-vars` and `--strict`. `--keep-vars` preserves dashboard variables but does not override `--strict`. Reconcile conflicting dashboard settings with the reviewed config before retrying. Keep provisioning disabled. Routine builds never run migrations.
 
-Run `npm run build` then `npx wrangler deploy --dry-run --strict --experimental-provision=false`. Follow `.wrangler/deploy/config.json` to the fresh Vite-generated Worker config under `dist/`. Let Wrangler use that redirect for both deploy commands. Never force `--config` to the source file.
+## Verify and recover
 
-**Immediately before each command below**, repeat the remote checks. Compare the source config used for migration, generated deploy config and dry run against the approved Worker and live editor D1 name and ID. Confirm one `DATABASE` binding, `workers_dev` and `preview_urls` both false and no declared routes or domains. On first deploy, reconfirm the Worker name is still unused.
+Use the Worker's Cloudflare build and deployment history to match each automatic version to its `main` commit. Retry a transient failure only if the commit is still current and intended on `main`.
 
-1. With migration approval, run `npx pagescms migrate --remote`. Confirm only the verified D1 target and check success.
-2. With release approval, run `npx wrangler deploy --strict --experimental-provision=false --secrets-file "$APP_ENV"`. This disables binding provisioning in Wrangler 4.171.0. `--experimental-auto-create=false` alone can still create named resources. Always verify the binding independently.
-3. Record and verify the deployed Worker ID, version and D1 binding. **Domain and DNS changes require separate explicit approval.** For first attachment, recheck hostname availability, then attach the domain to the verified new Worker in the dashboard only. Review DNS changes before confirming. Stop on any conflict or takeover prompt. On later releases, verify the existing attachment.
-4. Verify health, GitHub sign-in, project access and webhook delivery. Better Auth 1.7.25 can omit `User-Agent` on Workers during GitHub code exchange and refresh. Check live sign-in before rollout and follow [upstream troubleshooting](https://pagescms.org/docs/self-hosting/cloudflare/#troubleshoot-github-sign-in) if affected. npm ignores the documented pnpm patch.
-5. Verify the settings backup before cleanup. Remove only your own temporary plaintext and build copies.
+At first activation, confirm the same Worker, D1 binding, policy and owner settings. Check `/api/health`, [GitHub sign-in](https://pagescms.org/docs/self-hosting/cloudflare/#troubleshoot-github-sign-in), draft-only editing, publisher access and webhook delivery before resuming edits. Record the first activation checks privately.
 
-## Updates and recovery
+Before [upgrades](https://pagescms.org/docs/self-hosting/upgrading/), review the lockfile, Wrangler flags and core and plugin migrations. For schema changes, pause builds and edits **before merging**, drain jobs and repeat the identity checks. Back up D1 and settings, record a [Time Travel bookmark](https://developers.cloudflare.com/d1/reference/time-travel/) and plan recovery including later writes.
 
-Check [upgrade notes](https://pagescms.org/docs/self-hosting/upgrading/), pin compatible packages, refresh the lockfile and repeat local checks. Keep Wrangler aligned with the Pages CMS Vite plugin and recheck the deployment flags after upgrades. Pause edits, retain the previous release and secrets, take a private D1 backup and record a [Time Travel bookmark](https://developers.cloudflare.com/d1/reference/time-travel/) before migration. Test recovery. For approved rollback, repeat the remote checks, verify the recorded known-good version belongs to the same Worker and restore it with compatible D1 state, accounting for later writes. Recheck health and access. Revert content separately in Git.
+Only with separate owner approval, use a clean private copy of the reviewed editor with the verified D1 name and ID on its sole top-level `DATABASE` binding in place of `pagescms-local`. Preserve migration settings. Verify the account, set `CLOUDFLARE_ACCOUNT_ID` for that session, leave `CLOUDFLARE_ENV` unset and run `npm ci` then `npx pagescms migrate --remote` in the approved release order.
+
+For owner-approved [rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/), pause builds and edits, drain jobs and repeat identity checks. Restore a known-good version of the same Worker compatible with current D1, secrets and policy. Worker rollback leaves D1 and Git content unchanged. Fix or revert `main` and repeat verification before resuming.
