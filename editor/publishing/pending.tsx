@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { RepositoryPageProps } from 'pagescms/plugins/client'
-import type { Batch } from './batch.server'
+import type { Action, Batch } from './batch.server'
 import { drafts } from './navigation'
 import './pending.css'
 
 type Review = { canPublish: boolean; batch: Batch }
-type Action = 'publish' | 'sync' | 'discard'
 
 export default function Pending({ accountId, repoId, branch }: RepositoryPageProps) {
   if (branch !== 'drafts') return <a href={drafts + '/pending'}>Open pending changes in drafts</a>

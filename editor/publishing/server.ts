@@ -1,13 +1,13 @@
 import type { PluginRoute, ServerPlugin } from 'pagescms/plugins/server'
 import { project, policy } from './access.server.ts'
-import { changeBranches, review } from './batch.server.ts'
+import { changeBranches, review, type Action } from './batch.server.ts'
 import { check, head, installation, ReviewError } from './github.server.ts'
 
 function reply(data: object, status = 200) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } })
 }
 
-function route(path: 'review' | 'publish' | 'sync' | 'discard', publishers: string[]): PluginRoute {
+function route(path: 'review' | Action, publishers: string[]): PluginRoute {
   return {
     path, method: path === 'review' ? 'GET' : 'POST', access: 'repository',
     async handle(request, context) {

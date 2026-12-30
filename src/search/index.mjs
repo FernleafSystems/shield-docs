@@ -106,7 +106,7 @@ function excerptOffset(text, queryTerms, terms) {
 
 // Use whole query words to choose a section. Prefix and fuzzy matches can
 // suggest a page, but don't by themselves identify a reliable anchor.
-export function resultLink({ id, title, description, sections, queryTerms, terms }, phrase) {
+function resultLink({ id, title, description, sections, queryTerms, terms }, phrase) {
   function count(text) {
     const words = new Set(tokenize(text.toLowerCase()));
     return queryTerms.filter((term) => words.has(term)).length;

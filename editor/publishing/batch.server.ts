@@ -103,9 +103,10 @@ export async function review(api: GitHub, main: string, drafts: string) {
 }
 
 export type Batch = Awaited<ReturnType<typeof review>>
+export type Action = 'publish' | 'sync' | 'discard'
 
 export async function changeBranches(
-  api: GitHub, action: 'sync' | 'publish' | 'discard', main: string, drafts: string, upload?: unknown,
+  api: GitHub, action: Action, main: string, drafts: string, upload?: unknown,
 ) {
   const { sync, before, after } = await pendingTrees(api, main, drafts)
   async function checkHeads() {

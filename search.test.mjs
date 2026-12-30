@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import MiniSearch from 'minisearch';
 import { buildSearch, extractPage } from './build-search.mjs';
-import { options, resultLink, searchPages } from './src/search/index.mjs';
+import { options, searchPages } from './src/search/index.mjs';
 
 const site = new URL('https://example.org');
 const page = new URL('/guide/', site);
@@ -29,7 +29,7 @@ test('rendered content survives serialization and links only to matching section
   const index = new MiniSearch(options);
   index.add(extractPage(html, page, 'Former name'));
   const loaded = MiniSearch.loadJSON(JSON.stringify(index), options);
-  const find = (query) => loaded.search(query).map(resultLink);
+  const find = (query) => searchPages(loaded, query).hits;
 
   assert.deepEqual(find('sidebar permalink invisible chrome pagination'), []);
   assert.deepEqual(find('how do I'), []);
@@ -74,7 +74,7 @@ test('public image descriptions stay in their section and separate adjacent word
     <img alt="decoration" role="none">
     <img alt="suppressed" aria-hidden="true">
     <img alt="" src="/filename.png">`), page));
-  const [hit] = index.search('timeout').map(resultLink);
+  const [hit] = searchPages(index, 'timeout').hits;
   assert.equal(hit.href, '/guide/#real--anchor');
   assert.match(hit.excerpt, /Before Display timeout After/);
   assert.deepEqual(index.search('concealed excluded ornamental decoration suppressed filename'), []);
@@ -88,7 +88,7 @@ test('heading images are searchable once in the section body without changing it
   assert.doesNotMatch(data.heads, /Weekly chart/);
   assert.equal(data.body.match(/Weekly chart/g)?.length, 1);
   index.add(data);
-  const [hit] = index.search('weekly chart').map(resultLink);
+  const [hit] = searchPages(index, 'weekly chart').hits;
   assert.equal(hit.href, '/guide/#real--anchor');
   assert.equal(hit.label, 'Configuration › Approve a client');
   assert.match(hit.excerpt, /Weekly chart/);
@@ -105,7 +105,7 @@ test('empty sections retain their link and use only the page description or intr
   ]) {
     const index = new MiniSearch(options);
     index.add(extractPage(source, page));
-    const [hit] = index.search('rules').map(resultLink);
+    const [hit] = searchPages(index, 'rules').hits;
     assert.equal(hit.href, '/guide/#rules');
     assert.equal(hit.label, 'Configuration › Rules');
     assert.equal(hit.excerpt, excerpt);
@@ -116,7 +116,7 @@ test('a whole query word takes precedence over an earlier fuzzy hit or substring
   const index = new MiniSearch(options);
   const text = 'Cartography and charts. ' + 'Other text. '.repeat(30) + 'Open the cart.';
   index.add(extractPage(html.replace('Check &lt;status&gt;', text), page));
-  const [hit] = index.search('cart').map(resultLink);
+  const [hit] = searchPages(index, 'cart').hits;
   assert.match(hit.excerpt, /Open the cart/);
 });
 
