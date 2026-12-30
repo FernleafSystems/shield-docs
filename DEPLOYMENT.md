@@ -55,7 +55,7 @@ wrangler.jsonc
 
 Keep `editor/*` on the separate editor Worker. Editor-only pushes normally skip docs. Mixed pushes can build both. Cloudflare can bypass path filtering for empty pushes, changes to 3,000 or more files or batches of 20 or more commits.
 
-After activation, use the staging Worker's deployment and build history to find the deployed `main` commit. Match its full SHA to `X-Docs-Revision` on a fresh homepage request (`/?check=<unique>`) and check the changed page. Later editor-only commits can move `main` ahead. Local and manual builds omit this header.
+After activation, use the staging Worker's deployment and build history to find the deployed `main` commit. Check the changed page on staging. Later editor-only commits can move `main` ahead.
 
 For a transient failure, retry the failed build in Workers Builds only if its commit is still current on `main` and intended for staging. No new CMS publish is needed.
 

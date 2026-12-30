@@ -52,14 +52,6 @@ for (const [path, destination] of redirects) {
 
 writeFileSync('dist/_redirects', rules.sort().join('\n') + '\n');
 if (process.argv.includes('--staging')) {
-  let headers = '/*\n  X-Robots-Tag: noindex\n';
-  if (process.env.WORKERS_CI === '1') {
-    const revision = process.env.WORKERS_CI_COMMIT_SHA;
-    if (!/^[0-9a-f]{40}$/.test(revision)) {
-      throw new Error('Expected a full Git SHA in WORKERS_CI_COMMIT_SHA');
-    }
-    headers += '/\n  X-Docs-Revision: ' + revision + '\n';
-  }
-  writeFileSync('dist/_headers', headers);
+  writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex\n');
 }
 console.log('Generated ' + rules.length + ' static redirects.');
