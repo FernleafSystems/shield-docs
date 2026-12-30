@@ -52,6 +52,6 @@ for (const [path, destination] of redirects) {
 
 writeFileSync('dist/_redirects', rules.sort().join('\n') + '\n');
 if (process.argv.includes('--staging')) {
-  writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex\n/release.json\n  Cache-Control: no-store\n');
+  writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex\n');
 }
 console.log('Generated ' + rules.length + ' static redirects.');
