@@ -36,14 +36,15 @@ Open **Documentation** and follow the section and topic folders to an existing p
 2. Click the image, choose **ALT** (Image alt text), describe the screenshot and press Enter.
 3. In a second tab on `drafts`, open **Media** in **List view**. Find the thumbnail and copy its full random filename, including the extension.
 4. To let readers click to enlarge, select the image in the editor and choose **Link**. Enter `/downloads/` followed by the filename, for example `/downloads/a7b3.png`. Press Enter.
-5. If replacing a screenshot, remove the old image from the article and save. The CMS only adds files to the library. It cannot replace, rename or delete them.
+5. If replacing a screenshot, remove the old image from the article and save. The Media library allows uploads only. Published images stay in place.
 
 ### Review and publish
 
 1. Open **Pending changes** on `drafts`. If prompted, choose **Update drafts from main** and review again. This brings changes into drafts without publishing. Resolve any merge conflict in Git.
-2. Review the net changes since `main`, including any formatting changes from the first save and every new image, even unused uploads. All previews must load. Use **Edit article** to correct or undo text, save and **Refresh**. To remove a mistaken new upload, the owner must fix any references and delete just that file from `public/downloads/` on `drafts` in GitHub, then refresh. Deleting the file leaves its public history intact.
-3. When everything is ready, choose **Publish whole batch to main** and confirm. The entire reviewed revision goes to `main` together. Later saves stay on `drafts`. If the branches changed or the result is unclear, refresh and review before trying again.
-4. GitHub acceptance updates the repository only. [Build and preview](#run-locally) the accepted changes, [check the site](#review-before-sharing) and follow the separate [deployment guide](DEPLOYMENT.md).
+2. Review the net changes since `main`, including any formatting changes from the first save and every new image, even unused uploads. Use **Edit article** to correct the text and fix any missing images or broken links. Save and **Refresh**.
+3. For a mistaken upload, follow the links under its filename to remove or replace the image and any links in changed articles. Save and **Refresh**. A publisher can then choose **Discard upload** and confirm that filename, even if its preview failed. **The file remains in public history.**
+4. When all remaining previews load and everything is ready, choose **Publish whole batch to main** and confirm. The entire reviewed revision goes to `main` together. Later saves stay on `drafts`. If the branches changed or the result is unclear, refresh and review before trying again.
+5. GitHub acceptance updates the repository only. [Build and preview](#run-locally) the accepted changes, [check the site](#review-before-sharing) and follow the separate [deployment guide](DEPLOYMENT.md).
 
 ## Maintain pages and navigation
 

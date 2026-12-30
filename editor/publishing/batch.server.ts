@@ -4,7 +4,7 @@ import { article, image } from './access.server.ts'
 import { check, head, revision, type GitHub } from './github.server.ts'
 
 type File = { path: string; sha: string; type: string; mode: string; size: number }
-type Article = { path: string; title: string; patch: string }
+type Article = { path: string; title: string; patch: string; uploads: string[]; missing: string[] }
 
 async function tree(api: GitHub, commit: string) {
   const source = await api.json('/git/commits/' + commit)
@@ -27,6 +27,7 @@ async function articleText(api: GitHub, file: File) {
 }
 
 export async function review(api: GitHub, main: string, drafts: string) {
+  const edits: [File, File][] = []
   const articles: Article[] = []
   const uploads: string[] = []
   const batch = { main, drafts, articles, uploads, sync: false }
@@ -47,28 +48,50 @@ export async function review(api: GitHub, main: string, drafts: string) {
     check(b?.type === 'blob' && b.mode === '100644' && Number.isSafeInteger(b.size) && b.size > 0, blocked)
     if (article.test(path)) {
       check(a?.type === 'blob' && a.mode === '100644', blocked)
-      const original = await articleText(api, a)
-      const source = await articleText(api, b)
-      const patch = createPatch(path, original, source, undefined, undefined, { headerOptions: OMIT_HEADERS })
-      check(patch, 'Cannot show the full text changes for ' + path)
-      const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(source)
-      const title = frontmatter && (load(frontmatter[1]) as { title?: string })?.title
-      check(typeof title === 'string' && title.trim(), 'Add a title to ' + path + ' before publishing.')
-      articles.push({ path, title, patch })
+      edits.push([a, b])
     } else {
       check(!a && image.test(path), blocked)
       uploads.push(path)
     }
+  }
+
+  for (const [a, b] of edits) {
+    const path = b.path
+    const original = await articleText(api, a)
+    const source = await articleText(api, b)
+    const patch = createPatch(path, original, source, undefined, undefined, { headerOptions: OMIT_HEADERS })
+    check(patch, 'Cannot show the full text changes for ' + path)
+    const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(source)
+    const title = frontmatter && (load(frontmatter[1]) as { title?: string })?.title
+    check(typeof title === 'string' && title.trim(), 'Add a title to ' + path + ' before publishing.')
+
+    // An editor can save a link after another tab has discarded its upload.
+    const missing = new Set<string>()
+    const destinations = /(?:\]\(\s*<?|\b(?:src|href)=["'])\/downloads\/([\w-]+\.\w+)(?=[?#\s)>"'])/g
+    for (const [, name] of source.matchAll(destinations)) {
+      const file = 'public/downloads/' + name
+      if (image.test(file) && !after.has(file)) missing.add(name)
+    }
+    const mentioned = uploads.filter(upload => source.includes(upload.slice('public/downloads/'.length)))
+    articles.push({ path, title, patch, uploads: mentioned, missing: [...missing] })
   }
   return batch
 }
 
 export type Batch = Awaited<ReturnType<typeof review>>
 
-export async function changeBranches(api: GitHub, action: 'sync' | 'publish', main: string, drafts: string) {
+export async function changeBranches(
+  api: GitHub, action: 'sync' | 'publish' | 'discard', main: string, drafts: string, upload?: unknown,
+) {
   const batch = await review(api, main, drafts)
   check(await head(api, 'drafts') === drafts && await head(api, 'main') === main,
     'Drafts or main changed. Refresh and review again.')
+  if (action === 'discard') {
+    check(typeof upload === 'string' && batch.uploads.includes(upload), 'Choose a new upload from the current review.')
+    check(!batch.articles.some(item => item.uploads.includes(upload)),
+      'Remove or replace the image and its links in the listed articles, save and refresh first.')
+    return api.discardUpload(drafts, upload)
+  }
   if (action === 'sync') {
     check(batch.sync)
     // Merge into the current drafts branch, leaving concurrent saves intact.
@@ -76,6 +99,7 @@ export async function changeBranches(api: GitHub, action: 'sync' | 'publish', ma
     return
   }
   check(!batch.sync && (batch.articles.length || batch.uploads.length), 'No publishable batch. Refresh the review.')
+  check(!batch.articles.some(item => item.missing.length), 'Fix missing images in Pending changes before publishing.')
   // Publish this immutable revision only. Independent main commits prevent a fast-forward.
   const result = await api.json('/git/refs/heads/main', 'PATCH', { sha: drafts, force: false })
   check(result?.ref === 'refs/heads/main' && result.object?.sha === drafts,

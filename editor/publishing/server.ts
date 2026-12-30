@@ -7,7 +7,7 @@ function reply(data: object, status = 200) {
   return Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } })
 }
 
-function route(path: 'review' | 'publish' | 'sync', publishers: string[]): PluginRoute {
+function route(path: 'review' | 'publish' | 'sync' | 'discard', publishers: string[]): PluginRoute {
   return {
     path, method: path === 'review' ? 'GET' : 'POST', access: 'repository',
     async handle(request, context) {
@@ -22,7 +22,7 @@ function route(path: 'review' | 'publish' | 'sync', publishers: string[]): Plugi
         const body = await request.json()
         check(body?.confirm === path && body.main === main && body.drafts === drafts,
           'Drafts or main changed, or confirmation was missing. Refresh and review again.')
-        await changeBranches(api, path, main, drafts)
+        await changeBranches(api, path, main, drafts, body.upload)
         return reply({ accepted: true })
       } catch (error) {
         if (error instanceof ReviewError) return reply({ error: error.message }, 409)
@@ -41,7 +41,7 @@ export default (): ServerPlugin => ({
     const emails = (environment as { DOCS_PUBLISHERS?: unknown }).DOCS_PUBLISHERS
     const publishers = typeof emails === 'string' ? emails.toLowerCase().split(',').map(s => s.trim()).filter(Boolean) : []
     return { policies: [policy], routes: [
-      route('review', publishers), route('publish', publishers), route('sync', publishers),
+      route('review', publishers), route('publish', publishers), route('sync', publishers), route('discard', publishers),
     ] }
   },
 })

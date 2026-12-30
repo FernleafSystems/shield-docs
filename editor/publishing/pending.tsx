@@ -5,7 +5,7 @@ import { drafts } from './navigation'
 import './pending.css'
 
 type Review = { canPublish: boolean; batch: Batch }
-type Action = 'publish' | 'sync'
+type Action = 'publish' | 'sync' | 'discard'
 
 export default function Pending({ accountId, repoId, branch }: RepositoryPageProps) {
   if (branch !== 'drafts') return <a href={drafts + '/pending'}>Open pending changes in drafts</a>
@@ -34,11 +34,16 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
     return data
   }
 
-  async function refresh(action?: Action) {
+  async function refresh(action?: Action, upload?: string) {
     if (working.current) return
-    if (action && !window.confirm(action === 'publish'
-      ? 'Publish this whole batch to main, including everyone’s saved edits and uploads?'
-      : 'Merge main into shared drafts without publishing? Review the batch again afterwards.')) return
+    if (action) {
+      const prompts = {
+        publish: 'Publish this whole batch to main, including everyone’s saved edits and uploads?',
+        sync: 'Merge main into shared drafts without publishing? Review the batch again afterwards.',
+        discard: `Discard only ${upload} from shared drafts? This leaves the file in public history.`,
+      }
+      if (!window.confirm(prompts[action])) return
+    }
     working.current = true
     setBusy(true)
     setError('')
@@ -47,11 +52,13 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
     setPreviews(new Set())
     try {
       if (action && batch) {
-        const result = await send(action, { main: batch.main, drafts: batch.drafts, confirm: action })
+        const result = await send(action, { main: batch.main, drafts: batch.drafts, confirm: action, upload })
         if (!result.accepted) throw new Error('Could not confirm the result. Refresh before trying again.')
-        setMessage(action === 'publish'
-          ? 'GitHub accepted the batch on main. Website deployment is separate. Later saves stay in drafts.'
-          : 'Drafts updated from main. Review the new batch before publishing.')
+        setMessage({
+          publish: 'GitHub accepted the batch on main. Website deployment is separate. Later saves stay in drafts.',
+          sync: 'Drafts updated from main. Review the new batch before publishing.',
+          discard: `Discarded ${upload} from shared drafts. Its public history remains.`,
+        }[action])
       }
       setReview(await send('review'))
     } catch (e) {
@@ -83,18 +90,32 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
           <h2>{item.title}</h2>
           <a href={drafts + '/collection/docs/entry/' + item.path}>Edit article</a>
         </header>
+        {item.missing.length > 0 && <p role="alert">
+          Missing images: {item.missing.join(', ')}. Remove or replace the images and their links, save and refresh before publishing.
+        </p>}
         <p>{item.path}</p>
         <pre>{item.patch.split('\n').map((line, index) =>
           <span key={index} data-change={line[0]}>{line + '\n'}</span>)}</pre>
       </section>)}
-      {batch.uploads.map(path => <section key={path}>
-        <h2>{path.slice('public/downloads/'.length)}</h2>
-        <img src={'https://raw.githubusercontent.com/FernleafSystems/shield-docs/' + batch.drafts + '/' + path}
-          alt={'New upload ' + path}
-          onLoad={() => setPreviews(loaded => new Set(loaded).add(path))}
-          onError={() => setError('An image preview failed. Refresh to review every upload before publishing.')} />
-      </section>)}
-      {review?.canPublish && <button disabled={busy || !batch.uploads.every(path => previews.has(path))}
+      {batch.uploads.map(path => {
+        const mentions = batch.articles.filter(item => item.uploads.includes(path))
+        return <section key={path}>
+          <h2>{path.slice('public/downloads/'.length)}</h2>
+          <img src={'https://raw.githubusercontent.com/FernleafSystems/shield-docs/' + batch.drafts + '/' + path}
+            alt={'New upload ' + path}
+            onLoad={() => setPreviews(loaded => new Set(loaded).add(path))}
+            onError={() => setError('An image preview failed. Refresh to retry. A publisher can still discard a mistaken upload.')} />
+          {mentions.length > 0 ? <>
+            <p>These changed articles mention this filename. Before discarding, remove or replace the image and any links, then save and refresh.</p>
+            {mentions.map(item => <a key={item.path} href={drafts + '/collection/docs/entry/' + item.path}>
+              Edit {item.title}
+            </a>)}
+          </> : review?.canPublish && <button className="refresh" disabled={busy}
+            onClick={() => refresh('discard', path)}>Discard upload</button>}
+        </section>
+      })}
+      {review?.canPublish && <button
+        disabled={busy || batch.articles.some(item => item.missing.length) || !batch.uploads.every(path => previews.has(path))}
         onClick={() => refresh('publish')}>Publish whole batch to main</button>}
     </>)}
   </div>
