@@ -4,7 +4,7 @@ The Shield Security documentation includes 358 articles, 34 topic overviews and 
 
 ## Run locally
 
-Use Node.js 24 LTS with its bundled npm. From the repository root, run the following commands.
+Use the Node.js 24 release in [.node-version](.node-version) with its bundled npm. From the repository root, run the following commands.
 
 ```sh
 npm ci
@@ -44,7 +44,7 @@ Open **Documentation** and follow the section and topic folders to an existing p
 2. Review the net changes since `main`, including any formatting changes from the first save and every new image, even unused uploads. Use **Edit article** to correct the text and fix any missing images or broken links. Save and **Refresh**.
 3. For a mistaken upload, follow the links under its filename to remove or replace the image and any links in changed articles. Save and **Refresh**. A publisher can then choose **Discard upload** and confirm that filename, even if its preview failed. **The file remains in public history.**
 4. When all remaining previews load and everything is ready, choose **Publish whole batch to main** and confirm. The entire reviewed revision goes to `main` together. Later saves stay on `drafts`. If the branches changed or the result is unclear, refresh and review before trying again.
-5. GitHub acceptance updates the repository only. [Build and preview](#run-locally) the accepted changes, [check the site](#review-before-sharing) and follow the separate [deployment guide](DEPLOYMENT.md).
+5. GitHub acceptance confirms the change on `main`. Staging deployment is separate and automation is pending activation. [Build and preview](#run-locally) the accepted changes, [check the site](#review-before-sharing) and follow the separate [deployment guide](DEPLOYMENT.md).
 
 ## Maintain pages and navigation
 
