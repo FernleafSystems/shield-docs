@@ -68,6 +68,7 @@ jobs:
         working-directory: editor
         run: |
           npm ci
+          npm test
           node staging.mjs prepare
           CLOUDFLARE_VITE_WRANGLER_CONFIG_PATH="$PWD/wrangler.staging.json" npm run build
           node staging.mjs check

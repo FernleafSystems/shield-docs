@@ -12,12 +12,14 @@ One [queue](https://docs.github.com/en/actions/how-tos/write-workflows/choose-wh
 
 ### Activate in stages
 
-1. Leave the switch off. Review the workflow and its pinned commits on main. Confirm a matching main push builds successfully with deployment skipped. Verify the real CMS save, upload and publish identities and permissions. Require a review branch for writers who cannot be trusted to release code. Preserve trusted owner access where appropriate. Grant no blanket App bypass. **Wait for draft-only CMS saves and uploads to be demonstrated**, including attempts to select main.
+1. Leave the switch off. Review the workflow and its pinned commits on main. Confirm a matching main push builds successfully with deployment skipped. Verify the real CMS save, upload and publish identities and permissions. Keep untrusted writers off main and restrict the CMS to the permanent drafts branch. Preserve trusted owner access where appropriate. Grant no blanket App bypass. **Wait for draft-only CMS saves and uploads to be demonstrated**, including attempts to select main.
 2. Match the existing account, Worker name, identity and current version against the private staging record. Confirm the expected `workers.dev` endpoint, no routes, bindings or other deployment sources, and permission to disable version previews. Stop on drift. Verify an account-owned token's policy grants Editor on this one existing Worker only. Check scope by inspection without writes to other targets. Never broaden permissions to fix a failed run.
 3. Create the GitHub environment `docs-staging` with selected deployment branches restricted to branch `main` only, no tags. Put `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` only in that environment's secrets. Keep values and the identity record private. Require an environment reviewer during rehearsal.
 4. Drain old runs. Set the **repository** Actions variable `DOCS_STAGING_ENABLED` to `true` only after those checks. Approve a fresh manual run on main and rehearse below. Remove the temporary approval requirement for unattended publishing only after successful rehearsal. Keep the branch restriction. To pause, turn the switch off, inspect queued and waiting runs and let an active upload finish before intervening.
 
 ### Status and retry
+
+Approved publishers use **Pending changes** in [Pages CMS](README.md#edit-an-existing-page-in-pages-cms) to verify or retry a failed release. The checks below are for maintainer recovery.
 
 Use **Actions → Docs staging → Run workflow → main** for recovery, including skipped pushes (GitHub path filters have [diff limits](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax-for-github-actions#git-diff-comparisons)). Start a fresh run. When deployment is enabled, re-running old jobs fails before deployment. No ref or target inputs are accepted.
 
@@ -35,8 +37,10 @@ The payload must contain only `expected_sha`. The workflow checks it against the
 
 ### Rehearse on staging
 
-Use a controlled docs change and a separate Git revert. Confirm editor-only, planning and draft changes skip the workflow, mixed pushes build, consecutive releases finish in order and a real GitHub App merge triggers a main push. Exercise a failed build, a successful retry without a new merge after a transient failure, and rejection of a stale retry. Verify the status after an unrelated editor commit. Check the public workflow API and uncached marker from the editor Worker, including its routing. Record the runs, revisions and versions. Rehearse rollback and Git revert together after two releases.
+Use a controlled docs change and a separate Git revert. Confirm editor-only, planning and draft changes skip the workflow, mixed pushes build, consecutive releases finish in order and a real GitHub App fast-forward triggers a main push. Exercise a failed build, a successful retry without a new merge after a transient failure, and rejection of a stale retry. Verify the status after an unrelated editor commit. Check the public workflow API and uncached marker from the editor Worker, including its routing. Record the runs, revisions and versions. Rehearse rollback and Git revert together after two releases.
 
+- Check the actual job names and conclusions after a failed build and after cancellation, including whether GitHub returns the skipped deployment with an empty or unresolved revision. Confirm a successful build with deployment disabled offers no retry.
+- Rehearse **Update drafts from main** after a workflow-file edit. If GitHub denies the sync, ask a maintainer to merge main into drafts and review again. Do not expand App permissions.
 - Open the homepage and a deep link. Check images, reload, search for `automatic network sync` and open the matching guide.
 - Check both `/article/119-unblock` and `/article/119-unblock/` with a query. Expect one 301 to `/guides/regain-access/clear-an-ip-block-and-prevent-repeats/` on the same host with the query intact, then a 200. An unknown article should return the custom 404.
 - Check `/sitemap.xml` redirects to `/sitemap-index.xml`. Sitemaps and canonical tags use the production help origin on both builds.

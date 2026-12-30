@@ -11,7 +11,7 @@ const worker = 'shield-docs-editor-test-be0aae-7c2d'
 const source = 'wrangler.staging.json'
 const generated = 'dist/worker/wrangler.json'
 const redirect = { configPath: join('../..', generated), auxiliaryWorkers: [] }
-const compatibility = { compatibility_date: '2026-08-20', compatibility_flags: ['nodejs_compat'] }
+const compatibility = { compatibility_date: '2026-08-20', compatibility_flags: ['nodejs_compat', 'global_fetch_strictly_public'] }
 const migrations = {
   binding: 'DATABASE',
   migrations_dir: 'node_modules/pagescms/drizzle',

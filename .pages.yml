@@ -3,6 +3,7 @@ media:
   output: /downloads
   extensions: [png, jpg, jpeg, gif, webp]
   rename: random
+  maxsize: 4MB
 
 content:
   - name: docs
