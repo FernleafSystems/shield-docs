@@ -1,5 +1,5 @@
 ---
-title: WP Umbrella support
+title: WP Umbrella integration
 ---
 Yes.
 
