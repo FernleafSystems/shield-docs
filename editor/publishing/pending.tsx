@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 import type { RepositoryPageProps } from 'pagescms/plugins/client'
 import type { Action, Batch } from './batch.server'
 import { drafts } from './navigation'
@@ -7,11 +9,12 @@ import './pending.css'
 type Review = { canPublish: boolean; batch: Batch }
 
 export default function Pending({ accountId, repoId, branch }: RepositoryPageProps) {
-  if (branch !== 'drafts') return <a href={drafts + '/pending'}>Open pending changes in drafts</a>
+  if (branch !== 'drafts') return <Link to={drafts + '/pending'}>Open pending changes in drafts</Link>
   return <SharedBatch key={accountId} accountId={accountId} repoId={repoId} />
 }
 
 function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId' | 'repoId'>) {
+  const queryClient = useQueryClient()
   const [review, setReview] = useState<Review>()
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -59,7 +62,16 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
           discard: `Discarded ${upload} from shared drafts. Its public history remains.`,
         }[action])
       }
-      setReview(await send('review'))
+      const fresh = await send('review')
+      // Pages CMS loaders reuse even stale queries. Reopen docs against the latest reviewed drafts.
+      const repository = JSON.stringify(['github.com', repoId])
+      for (const kind of ['entries', 'collections']) {
+        queryClient.removeQueries({
+          queryKey: ['pagescms', 'repositories', repository, 'drafts', kind, 'docs'], type: 'inactive',
+          fetchStatus: 'idle',
+        })
+      }
+      setReview(fresh)
     } catch (e) {
       setError(e instanceof Error && !(e instanceof TypeError) ? e.message
         : 'Connection lost. Refresh to check the batch before trying again.')
@@ -87,7 +99,7 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
       {batch.articles.map(item => <section key={item.path}>
         <header>
           <h2>{item.title}</h2>
-          <a href={drafts + '/collection/docs/entry/' + item.path}>Edit article</a>
+          <Link to={drafts + '/collection/docs/entry/' + item.path}>Edit article</Link>
         </header>
         {item.missing.length > 0 && <p role="alert">
           Missing images: {item.missing.join(', ')}. Remove or replace the images and their links, save and refresh before publishing.
@@ -106,9 +118,9 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
             onError={() => setError('An image preview failed. Refresh to retry. A publisher can still discard a mistaken upload.')} />
           {mentions.length > 0 ? <>
             <p>These changed articles mention this filename. Before discarding, remove or replace the image and any links, then save and refresh.</p>
-            {mentions.map(item => <a key={item.path} href={drafts + '/collection/docs/entry/' + item.path}>
+            {mentions.map(item => <Link key={item.path} to={drafts + '/collection/docs/entry/' + item.path}>
               Edit {item.title}
-            </a>)}
+            </Link>)}
           </> : review?.canPublish && <button className="refresh" disabled={busy}
             onClick={() => refresh('discard', path)}>Discard upload</button>}
         </section>
