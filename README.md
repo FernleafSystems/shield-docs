@@ -28,7 +28,7 @@ Keep direct dependencies pinned to exact versions and commit the matching `packa
 
 Only the owner has access for now. Complete [editor setup](editor/README.md#shared-drafts-and-owner-access) once, then use **Edit shared drafts** in the self-hosted CMS. All branches are public. **Save** commits to the shared `drafts` branch. Other branches are read-only in the editor.
 
-Open **Documentation** and follow the section and topic folders. Open a page to edit it or choose **New entry** in the folder where the article belongs. **Add entry** on the Overview saves at the documentation root. Use existing folders only. The CMS shows **New folder**, but folder creation is disabled.
+Open **Documentation** and follow the section and topic folders. Open a page to edit it or choose **New entry** in the folder where the article belongs. For a top-level article, choose **New entry** at the root of **Documentation**. Use existing folders only. The CMS shows **New folder**, but folder creation is disabled.
 
 The first save uses the title for the filename and URL. Changing the title later leaves the URL intact. Add an optional description and page content. Start sections at **Heading 2** and keep existing link targets (anchors). Save as often as needed. Moving or deleting published pages requires Git.
 

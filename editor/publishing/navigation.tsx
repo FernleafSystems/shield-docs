@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import type { RepositoryPageProps } from 'pagescms/plugins/client'
 
-export const drafts = '/github/FernleafSystems/shield-docs/drafts'
+const repository = '/github/FernleafSystems/shield-docs'
+export const drafts = repository + '/drafts'
 
 export default function Navigation({ branch, page }: Partial<RepositoryPageProps> & { page?: string }) {
   const editing = branch === 'drafts'
@@ -10,7 +11,14 @@ export default function Navigation({ branch, page }: Partial<RepositoryPageProps
     {editing ? 'Pending changes' : 'Edit shared drafts'}
   </Link>
   if (page === undefined) return <div style={{ padding: '10px 14px' }}>{link}</div>
-  if (!editing) return <p role="status">This branch is read-only. Choose {link} before adding an entry or uploading media.</p>
-  return <p>Drafts and uploads are public. Saving adds to everyone’s shared batch.
-    {' '}The Overview shortcut adds a top-level article. For a topic, open its folder in Documentation and choose New entry.</p>
+  return <>
+    {/* Pages CMS builds Quick links from the sidebar and offers no per-link setting. */}
+    {page === '/github/$owner/$repo/$branch/' && <style>{`
+      [data-slot="card-content"] > a[href^="${repository}/" i][href$="/collection/docs/new"] { display: none }
+    `}</style>}
+    {editing
+      ? <p>Drafts and uploads are public. Saving adds to everyone’s shared batch.
+        {' '}To add an article, open its folder in Documentation and choose New entry.</p>
+      : <p role="status">This branch is read-only. Choose {link} before adding an entry or uploading media.</p>}
+  </>
 }
