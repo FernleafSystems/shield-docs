@@ -1,0 +1,141 @@
+---
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import Icon from './Icon.astro';
+import type { ComponentProps } from 'astro/types';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const icons: Record<string, ComponentProps<typeof Icon>['name']> = {
+  basics: 'book', shieldpro: 'shield', 'getting-help': 'life', 'regain-access': 'key',
+  'import-export': 'swap', installation: 'download', compatibility: 'stack',
+  troubleshooting: 'sliders', 'scan-results': 'search', 'backups-and-restores': 'rewind',
+  'rule-recipes': 'terminal', templates: 'mail', 'developer-guides': 'terminal', billing: 'file',
+  upgrades: 'up', discontinued: 'rewind', 'general-settings': 'sliders', tools: 'grid',
+  'security-admin': 'key', firewall: 'shield', 'wordpress-apis': 'terminal',
+  'ip-blocking': 'shield', 'bot-detection': 'search', scans: 'search',
+  'login-protection': 'key', '2fa': 'key', 'users-and-sessions': 'grid',
+  'comment-spam': 'chat', 'http-headers': 'terminal', logs: 'file',
+  'custom-rules': 'sliders', integrations: 'stack', reports: 'file', shieldbackups: 'rewind',
+};
+const icon = (href: string) => icons[href.split('/')[2]] || 'file';
+---
+
+<div class="topics">
+  {sidebar.map(section => section.type === 'link' ?
+    <a href={section.href} aria-current={section.isCurrent && 'page'}>{section.label}</a> :
+    <section>
+      <h2>{section.label}</h2>
+      {section.entries.map(topic => {
+        if (topic.type === 'link') return (
+          <a href={topic.href} aria-current={topic.isCurrent && 'page'}>
+            <Icon name={icon(topic.href)} size={16} />{topic.label}
+          </a>
+        );
+        const links = topic.entries.filter(entry => entry.type === 'link');
+        const active = links.some(link => link.isCurrent);
+        return (
+          <details name="topic" open={active}>
+            <summary class:list={{ active }}>
+              <Icon name={icon(links[0].href)} size={16} /><span>{topic.label}</span>
+              <Icon name="right" size={14} />
+            </summary>
+            <div class="branch">
+              {links.map(link => (
+                <a href={link.href} aria-current={link.isCurrent && 'page'} {...link.attrs}>
+                  {link.label}{link.href.startsWith('https:') && <Icon name="out" size={13} />}
+                </a>
+              ))}
+            </div>
+          </details>
+        );
+      })}
+    </section>
+  )}
+  <div class="preferences">
+    <a href="/start-here/getting-help/"><Icon name="life" />Get help</a>
+    <ThemeSelect />
+  </div>
+</div>
+
+<script>
+  const pane = document.querySelector<HTMLElement>('#starlight__sidebar')!;
+  function reveal(row: Element, space: number) {
+    const box = pane.getBoundingClientRect();
+    const item = row.getBoundingClientRect();
+    if (item.top < box.top) pane.scrollTop += item.top - box.top - 14;
+    else if (item.bottom > box.bottom - space) pane.scrollTop += item.bottom - box.bottom + space;
+  }
+  function showCurrent() {
+    const active = pane.querySelector('a[aria-current="page"]');
+    if (active) reveal(active, 16);
+  }
+  document.fonts.ready.then(showCurrent);
+  // Keep the selected link visible when its label wraps at a new viewport size.
+  new ResizeObserver(showCurrent).observe(pane);
+  pane.addEventListener('toggle', () => {
+    if (pane.matches(':popover-open')) showCurrent();
+    else if (document.activeElement === document.body) {
+      document.querySelector<HTMLButtonElement>('[popovertarget="starlight__sidebar"]')?.focus();
+    }
+  });
+  const desktop = matchMedia('(width > 640px)');
+  desktop.addEventListener('change', () => {
+    if (desktop.matches && pane.matches(':popover-open')) pane.hidePopover();
+    showCurrent();
+  });
+  pane.querySelectorAll('details').forEach(topic => {
+    topic.addEventListener('toggle', () => {
+      const summary = topic.querySelector('summary')!;
+      if (topic.open && summary === document.activeElement) reveal(summary, Math.min(205, pane.clientHeight / 2));
+    });
+  });
+</script>
+
+<style>
+  .topics { padding: 20px 9px 25px 12px; }
+  h2 {
+    font: 660 10.5px/1.5 var(--sl-font);
+    letter-spacing: .095em;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin: 3px 10px 8px;
+  }
+  section + section h2 { margin-top: 20px; }
+  a, summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    line-height: 1.45;
+    font-size: 13px;
+    letter-spacing: -.012em;
+    font-weight: 510;
+    color: var(--sub);
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+  summary { gap: 7px; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { flex: 1; min-width: 0; }
+  [open] > summary :global(svg:last-child) { transform: rotate(90deg); }
+  .active { color: var(--ink); font-weight: 660; }
+  a:hover, summary:hover { background: var(--quiet); color: var(--accent); }
+  a[aria-current="page"] { background: var(--selected); color: var(--selected-text); font-weight: 650; }
+  .branch { border-left: 1px solid var(--line); margin: 3px 0 7px 17px; padding-left: 8px; }
+  .branch a { font-size: 12.5px; min-height: 32px; text-wrap: pretty; }
+  .preferences { border-top: 1px solid var(--line); padding: 10px; margin-top: 16px; font-size: 14px; }
+  .preferences a { margin-inline: -10px; }
+  @media (min-width: 960px) {
+    .topics { padding: 26px 13px 26px 19px; }
+    a, summary, .branch a { font-size: 14px; }
+  }
+  @media (640px < width <= 895px) {
+    .topics { padding-inline: 8px 5px; }
+    a, summary { padding-inline: 7px; }
+    .branch { margin-left: 13px; padding-left: 5px; }
+  }
+  @media (max-width: 640px) {
+    a, summary, .branch a { font-size: 14px; min-height: 40px; }
+  }
+</style>

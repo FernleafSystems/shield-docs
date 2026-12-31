@@ -18,3 +18,6 @@ Use a file to copy your Shield settings once. Subsequent changes on staging won'
 3. Confirm that you want to overwrite the live settings, then select **Import Options**. Check the settings you changed against the ones you tested on staging.
 
 To keep selected settings up to date across several sites, [set up automatic network sync](/guides/import-export/network-sync/) instead.
+
+- [Back up settings to a file](/guides/import-export/back-up-settings/)
+- [Set up automatic network sync](/guides/import-export/network-sync/)

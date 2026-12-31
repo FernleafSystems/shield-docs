@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import Search from 'virtual:starlight/components/Search';
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a class="brand" href={siteTitleHref} aria-label="Shield Security Docs">
+  <img src="/shield.svg" width="24" height="29" alt="" />
+  <span>Shield<em>Security</em></span><small>Docs</small>
+</a>
+<Search />
+<a class="help" href="/start-here/getting-help/"><Icon name="life" /> Get help</a>
+
+<style>
+  .brand, .help {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand { font-size: 17px; letter-spacing: -.045em; font-weight: 730; color: var(--ink); }
+  .brand em { font-weight: 450; font-style: normal; }
+  small {
+    font-size: 13px;
+    font-weight: 540;
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+    margin-left: 4px;
+    letter-spacing: -.02em;
+    color: var(--sub);
+  }
+  .help { letter-spacing: normal; font-size: 13px; font-weight: 560; color: var(--sub); min-height: 32px; }
+  .help:hover { color: var(--accent); }
+  @media (width < 700px) { small { display: none; } }
+  @media (max-width: 640px) {
+    .brand { font-size: 16px; }
+    .brand img { width: 20px; height: 24px; }
+    .help { display: none; }
+  }
+</style>

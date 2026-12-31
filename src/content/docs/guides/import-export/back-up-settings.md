@@ -15,8 +15,9 @@ A ShieldPRO settings backup lets you return to a saved configuration. You'll sti
 
 ## Restore a saved configuration
 
-Importing overwrites existing settings and can't be undone. Download the current settings first if you might need them again.
+> Importing overwrites existing settings and can't be undone. Download the current settings first if you might need them again.
 
 On the same tab, choose your saved file under **Import settings**. Check that it's the right file, confirm the overwrite and select **Import Options**.
 
-You can also [copy the settings to a live site](/guides/import-export/staging-to-live/).
+- [Copy settings from staging to live](/guides/import-export/staging-to-live/)
+- [Set up automatic network sync](/guides/import-export/network-sync/)

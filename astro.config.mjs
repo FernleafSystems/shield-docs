@@ -30,7 +30,14 @@ export default defineConfig({
     starlight({
       title: 'Shield Security',
       pagefind: false,
-      components: { Search: './src/search/Search.astro' },
+      components: {
+        Header: './src/components/Header.astro',
+        Search: './src/search/Search.astro',
+        MobileMenuToggle: './src/components/MobileMenuToggle.astro',
+        Sidebar: './src/components/Sidebar.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        TwoColumnContent: './src/components/TwoColumnContent.astro',
+      },
       customCss: ['./src/styles/shield.css'],
       sidebar: withNewArticles([
         {

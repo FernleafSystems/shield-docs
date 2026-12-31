@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
+
+const { sidebar, id } = Astro.locals.starlightRoute;
+const path = Astro.url.pathname;
+const topics = sidebar.flatMap(section => section.type === 'link' ? [] :
+  section.entries.map(topic => {
+    const overview = topic.type === 'group' ? topic.entries[0] : topic;
+    return { section: section.label, label: topic.label, href: overview.type === 'link' ? overview.href : '' };
+  }));
+const topic = topics.find(t => t.href && path.startsWith(t.href));
+const backup = id === 'guides/import-export/back-up-settings';
+const transferGuide = ['guides/import-export/back-up-settings',
+  'guides/import-export/staging-to-live', 'guides/import-export/network-sync'].includes(id);
+const premium = transferGuide || id === 'guides/import-export';
+---
+
+<div class:list={['intro', { backup, 'transfer-guide': transferGuide }]}>
+  {topic && <nav aria-label="Breadcrumb">
+    {topic.section}
+    {path !== topic.href && <><Icon name="right" size={12} /><a href={topic.href}>{topic.label}</a></>}
+    {premium && <span>ShieldPRO</span>}
+  </nav>}
+  {backup && <img src="/settings-backup.svg" width="158" height="132" alt="" />}
+  <PageTitle />
+</div>
+
+<style>
+  .intro { position: relative; }
+  nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 550;
+    color: var(--sub);
+    margin-bottom: 16px;
+  }
+  a { letter-spacing: normal; color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  span {
+    margin-left: auto;
+    color: var(--accent);
+    background: var(--quiet);
+    border-radius: 5px;
+    padding: 2px 7px;
+    font: 630 11px/1.5 var(--sl-font);
+    letter-spacing: -.012em;
+  }
+  img { position: absolute; width: clamp(100px,14vw,155px); height: auto; top: 0; right: -8px; }
+  .intro :global(h1) {
+    font-size: clamp(31px,3.4vw,44px);
+    font-weight: 690;
+    letter-spacing: -.048em;
+    line-height: 1.18;
+    text-wrap: balance;
+    margin: 0;
+    color: var(--ink);
+  }
+  .backup :global(h1) { max-width: calc(100% - clamp(96px,14vw,155px)); }
+  @media (width > 640px) { .backup span { margin-left: 7px; } }
+  @media (max-width: 960px) {
+    .backup :global(h1) { min-height: 67px; display: flex; align-items: center; }
+  }
+  @media (max-width: 350px) { .backup span { margin-left: 0; } }
+  @media (max-width: 640px) {
+    nav { font-size: 12px; }
+    img { width: 81px; top: 34px; right: -5px; }
+    .backup :global(h1) { max-width: calc(100% - 71px); min-height: 65px; font-size: 28px; }
+  }
+</style>

@@ -1,0 +1,129 @@
+---
+import Icon from './Icon.astro';
+---
+
+<template id="enlarge">
+  <button type="button" class="shot"><span><Icon name="expand" size={14} /> Enlarge</span></button>
+</template>
+<dialog aria-label="Image viewer" closedby="any" id="image-viewer">
+  <div class="bar">
+    <span></span>
+    <button type="button" aria-label="Fit image"><Icon name="minus" size={19} /></button>
+    <button type="button" aria-label="Enlarge to inspect"><Icon name="plus" size={19} /></button>
+    <button type="button" aria-label="Close image" autofocus><Icon name="close" size={19} /></button>
+  </div>
+  <div class="pan" tabindex="0"><img alt="" draggable="false" /></div>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#image-viewer')!;
+  const pan = viewer.querySelector<HTMLElement>('.pan')!;
+  const photo = pan.querySelector('img')!;
+  const [fit, zoom, close] = viewer.querySelectorAll('button');
+  const trigger = document.querySelector<HTMLTemplateElement>('#enlarge')!.content.firstElementChild!;
+
+  function enlarge() {
+    pan.classList.add('large');
+    pan.scrollLeft = pan.scrollWidth;
+  }
+  const sizes = new ResizeObserver(entries => {
+    for (const { target, contentRect } of entries) {
+      const image = target as HTMLImageElement;
+      image.parentElement!.classList.toggle('compact', image.naturalWidth < 480 || contentRect.height < 130);
+    }
+  });
+  for (const image of document.querySelectorAll<HTMLImageElement>('.sl-markdown-content img')) {
+    const link = image.closest('a');
+    if (link && (link.href !== image.src || link.textContent?.trim())) continue;
+    const button = trigger.cloneNode(true) as HTMLButtonElement;
+    button.setAttribute('aria-label', 'Enlarge ' + (image.alt || 'image'));
+    (link || image).replaceWith(button);
+    button.prepend(image);
+    if (image.complete) sizes.observe(image);
+    else image.addEventListener('load', () => sizes.observe(image), { once: true });
+    button.addEventListener('click', () => {
+      photo.src = image.currentSrc || image.src;
+      photo.alt = image.alt;
+      photo.style.setProperty('--zoom-limit', (image.naturalWidth || image.width) * 1.5 + 'px');
+      viewer.querySelector('.bar span')!.textContent = image.alt;
+      viewer.showModal();
+      pan.scrollTop = 0;
+      enlarge();
+    });
+  }
+  fit.onclick = () => { pan.classList.remove('large'); pan.scrollTop = 0; };
+  zoom.onclick = enlarge;
+  close.onclick = () => viewer.close();
+  viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+  pan.onpointerdown = e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    pan.setPointerCapture(e.pointerId);
+    const left = pan.scrollLeft + e.clientX;
+    const top = pan.scrollTop + e.clientY;
+    pan.onpointermove = e => pan.scrollTo(left - e.clientX, top - e.clientY);
+  };
+  pan.onlostpointercapture = () => { pan.onpointermove = null; };
+</script>
+
+<style>
+  .shot {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    cursor: zoom-in;
+    background: #f0f0f1;
+  }
+  .shot span {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: #24362e;
+    border-radius: 6px;
+    box-shadow: 0 1px 5px #162d2633;
+    font-size: 11px;
+    font-weight: 580;
+    padding: 6px 9px;
+  }
+  .shot.compact span { position: static; width: fit-content; margin: 6px 8px 6px auto; }
+  .shot:hover span { background: #14342e; color: white; }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    background: #091514ec;
+    color: white;
+    padding: 12px;
+    border: 0;
+  }
+  dialog::backdrop { backdrop-filter: blur(3px); }
+  .bar {
+    width: min(100%,1200px);
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .bar span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar button { flex: none; width: 32px; height: 32px; display: grid; place-items: center; }
+  .pan { overflow: auto; overscroll-behavior: contain; margin: auto; max-width: 100%; }
+  .pan img { display: block; margin: auto; max-width: 100%; max-height: calc(100dvh - 70px); user-select: none; }
+  .large { cursor: grab; }
+  .large:active { cursor: grabbing; }
+  .large img { width: 1170px; max-width: var(--zoom-limit); max-height: none; }
+  @media (max-width: 640px) {
+    dialog[open] { padding: 10px; }
+    .bar { font-size: 12px; }
+  }
+  @media (min-width: 1100px) { .large img { width: 1550px; } }
+</style>
