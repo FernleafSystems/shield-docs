@@ -19,7 +19,7 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [previews, setPreviews] = useState(new Set<string>())
-  const [confirming, setConfirming] = useState<{ action: Action; upload?: string }>()
+  const [confirming, setConfirming] = useState<{ action: Action; file?: string }>()
   const questionId = useId()
   const [busy, setBusy] = useState(false)
   const working = useRef(false)
@@ -38,7 +38,7 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
     return data
   }
 
-  async function refresh(action?: Action, upload?: string) {
+  async function refresh(action?: Action, file?: string) {
     if (working.current) return
     working.current = true
     setBusy(true)
@@ -49,12 +49,12 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
     setPreviews(new Set())
     try {
       if (action && batch) {
-        const result = await send(action, { main: batch.main, drafts: batch.drafts, confirm: action, upload })
+        const result = await send(action, { main: batch.main, drafts: batch.drafts, confirm: action, file })
         if (!result.accepted) throw new Error('Could not confirm the result. Refresh before trying again.')
         setMessage({
           publish: 'GitHub accepted the batch on main. Website deployment is separate. Later saves stay in drafts.',
           sync: 'Drafts updated from main. Review the new batch before publishing.',
-          discard: `Discarded ${upload} from shared drafts. Its public history remains.`,
+          discard: `Discarded ${file} from shared drafts. Its public history remains.`,
         }[action])
       }
       const fresh = await send('review')
@@ -76,25 +76,25 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
     }
   }
 
-  function actionButton(action: Action, label: string, upload?: string) {
-    const active = confirming?.action === action && confirming.upload === upload
+  function actionButton(action: Action, label: string, file?: string) {
+    const active = confirming?.action === action && confirming.file === file
     const disabled = busy || (action === 'publish' && (!batch ||
-      batch.articles.some(item => item.missing.length) || !batch.uploads.every(path => previews.has(path))
+      batch.articles.some(item => item.reserved || item.missing.length) || !batch.uploads.every(path => previews.has(path))
     ))
     const prompts = {
-      publish: 'Publish this whole batch to main, including everyone’s saved edits and uploads?',
+      publish: 'Publish this whole batch to main, including everyone’s saved articles and uploads?',
       sync: 'Merge main into shared drafts without publishing? Review the batch again afterwards.',
-      discard: `Discard only ${upload} from shared drafts? This leaves the file in public history.`,
+      discard: `Discard only ${file} from shared drafts? This leaves the file in public history.`,
     }
     return <>
       {active && <p role="status" id={questionId}>{prompts[action]}</p>}
       <button type="button" className={active || action === 'discard' ? 'refresh' : undefined}
         disabled={disabled || (!!confirming && !active)} aria-describedby={active ? questionId : undefined}
-        onClick={() => setConfirming(active ? undefined : { action, upload })}>
+        onClick={() => setConfirming(active ? undefined : { action, file })}>
         {active ? 'Cancel' : label}
       </button>
       {active && <> <button type="button" disabled={disabled} aria-describedby={questionId}
-        onClick={() => refresh(action, upload)}>Confirm {action}</button></>}
+        onClick={() => refresh(action, file)}>Confirm {action}</button></>}
     </>
   }
 
@@ -110,7 +110,7 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
       <p>Main has changed. A publisher needs to bring those changes into drafts before review.</p>
       {review?.canPublish && actionButton('sync', 'Update drafts from main')}
     </> : count === 0 ? <p>No pending changes.</p> : <>
-      <p>One batch includes everyone’s saved edits and all new images, even unused uploads.</p>
+      <p>One batch includes everyone’s saved articles and all new images, even unused uploads.</p>
       <p>{batch.articles.length} article{batch.articles.length !== 1 && 's'} · {batch.uploads.length} new image{batch.uploads.length !== 1 && 's'}</p>
       {!review?.canPublish && <p>Only an authorised publisher can publish this batch.</p>}
       {batch.articles.map(item => <section key={item.path}>
@@ -121,9 +121,13 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
         {item.missing.length > 0 && <p role="alert">
           Missing images: {item.missing.join(', ')}. Remove or replace the images and their links, save and refresh before publishing.
         </p>}
-        <p>{item.path}</p>
+        <p>{item.added && 'New article · '}{item.path}</p>
+        {item.reserved && <p role="alert">
+          This path is reserved. Save a new entry with a different title or folder, then discard this one.
+        </p>}
         <pre>{item.patch.split('\n').map((line, index) =>
           <span key={index} data-change={line[0]}>{line + '\n'}</span>)}</pre>
+        {item.added && review?.canPublish && actionButton('discard', 'Discard article', item.path)}
       </section>)}
       {batch.uploads.map(path => {
         const mentions = batch.articles.filter(item => item.uploads.includes(path))

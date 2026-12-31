@@ -1,13 +1,13 @@
 # Shield docs editor
 
 - **[Pages CMS 3.12.0](https://pagescms.org/docs/self-hosting/cloudflare/)** handles sign-in, article editing, media uploads and saving changes to GitHub using the [editing configuration](../.pages.yml).
-- **Our [publishing plugin](publishing/server.ts)** limits editing to existing articles and new images on `drafts`. **Pending changes** keeps review separate from saving so a publisher can check all edits and uploads together before [publishing the batch to `main`](../README.md#review-and-publish). Publishers can also sync from `main` or discard a new upload.
+- **Our [publishing plugin](publishing/server.ts)** allows new articles, article edits and new images on `drafts` only. **Pending changes** keeps review separate from saving so a publisher can check all edits and uploads together before [publishing the batch to `main`](../README.md#review-and-publish). Publishers can also sync from `main` or discard a new article or upload before publication.
 - **GitHub** stores the articles, uploads and branch history. The existing GitHub App needs Contents read/write on `FernleafSystems/shield-docs` and branch rules allowing draft writes and fast-forward publication to `main`.
 - **Cloudflare** runs the editor on its own Worker. One D1 database stores accounts, access settings and cache. The [static site](../DEPLOYMENT.md) builds and deploys separately.
 
 ## Shared drafts and owner access
 
-[Edits and uploads](../README.md#edit-an-existing-page-in-pages-cms) are public immediately on the persistent `drafts` branch. Keep its pending work intact.
+[Edits and uploads](../README.md#create-or-edit-a-page-in-pages-cms) are public immediately on the persistent `drafts` branch. Keep its pending work intact.
 
 **Owner only for now.** Sign-in defaults to open. Restrict **Admin → Sign-in access** to the owner's exact email, revoke other sessions and leave collaborators uninvited.
 

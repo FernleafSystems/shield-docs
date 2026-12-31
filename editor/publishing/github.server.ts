@@ -62,14 +62,14 @@ export async function installation(context: PluginRequestContext, contents: 'rea
       })
       return response.status === 204 ? null : response.json()
     },
-    // Native media deletion checks only the file version. Bind the entire reviewed draft here.
-    async discardUpload(drafts: string, path: string) {
+    // Bind the discard to the entire reviewed draft, not just the file version.
+    async discard(drafts: string, path: string) {
       const result = await graphql(
         'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }',
         { input: {
           branch: { repositoryNameWithOwner: 'FernleafSystems/shield-docs', branchName: 'drafts' },
           expectedHeadOid: drafts,
-          message: { headline: 'Discard draft upload ' + path },
+          message: { headline: 'Discard draft file ' + path },
           fileChanges: { deletions: [{ path }] },
         } },
       )

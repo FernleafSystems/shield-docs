@@ -1,5 +1,27 @@
+import { readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+
+function appendArticles(items, directory = '') {
+  const folder = new URL('./src/content/docs/' + directory, import.meta.url);
+  for (const file of readdirSync(folder).sort()) {
+    if (!file.endsWith('.md') || file === 'index.md') continue;
+    const slug = (directory ? directory + '/' : '') + file.slice(0, -3);
+    if (!items.some(item => item === slug || item.slug === slug)) items.push(slug);
+  }
+}
+
+function withNewArticles(sidebar) {
+  for (const section of sidebar) {
+    // Each topic group starts with its Overview. Skip standalone links to archive overviews.
+    const topics = section.items.filter(topic => topic.items);
+    for (const { items } of topics) appendArticles(items, items[0].slug);
+    const [sectionDir] = topics[0].items[0].slug.split('/');
+    appendArticles(section.items, sectionDir);
+  }
+  appendArticles(sidebar);
+  return sidebar;
+}
 
 export default defineConfig({
   site: 'https://help.getshieldsecurity.com',
@@ -10,7 +32,7 @@ export default defineConfig({
       pagefind: false,
       components: { Search: './src/search/Search.astro' },
       customCss: ['./src/styles/shield.css'],
-      sidebar: [
+      sidebar: withNewArticles([
         {
           label: 'Start Here',
           items: [
@@ -536,7 +558,7 @@ export default defineConfig({
             },
           ],
         },
-      ],
+      ]),
     }),
   ],
 });

@@ -10,6 +10,7 @@ export default function Navigation({ branch, page }: Partial<RepositoryPageProps
     {editing ? 'Pending changes' : 'Edit shared drafts'}
   </Link>
   if (page === undefined) return <div style={{ padding: '10px 14px' }}>{link}</div>
-  if (!editing) return <p role="status">This branch is read-only. {link}</p>
-  return <p>Drafts and uploads are public. Saving adds to everyone’s shared batch.</p>
+  if (!editing) return <p role="status">This branch is read-only. Choose {link} before adding an entry or uploading media.</p>
+  return <p>Drafts and uploads are public. Saving adds to everyone’s shared batch.
+    {' '}The Overview shortcut adds a top-level article. For a topic, open its folder in Documentation and choose New entry.</p>
 }

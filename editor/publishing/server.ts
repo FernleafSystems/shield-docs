@@ -22,7 +22,7 @@ function route(path: 'review' | Action, publishers: string[]): PluginRoute {
         const body = await request.json()
         check(body?.confirm === path && body.main === main && body.drafts === drafts,
           'Drafts or main changed, or confirmation was missing. Refresh and review again.')
-        await changeBranches(api, path, main, drafts, body.upload)
+        await changeBranches(api, path, main, drafts, body.file)
         return reply({ accepted: true })
       } catch (error) {
         if (error instanceof ReviewError) return reply({ error: error.message }, 409)

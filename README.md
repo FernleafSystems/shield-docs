@@ -24,11 +24,13 @@ Starlight’s search box loads `/search/index.v1.json` on first use. Search favo
 
 Keep direct dependencies pinned to exact versions and commit the matching `package-lock.json` when updating them. Leave `node_modules/`, `.astro/` and `dist/` out of Git.
 
-## Edit an existing page in Pages CMS
+## Create or edit a page in Pages CMS
 
 Only the owner has access for now. Complete [editor setup](editor/README.md#shared-drafts-and-owner-access) once, then use **Edit shared drafts** in the self-hosted CMS. All branches are public. **Save** commits to the shared `drafts` branch. Other branches are read-only in the editor.
 
-Open **Documentation** and follow the section and topic folders to an existing page. Edit the title, optional description or page content. Start sections at **Heading 2** and keep existing link targets (anchors). Save as often as needed. Creating, moving and deleting pages and changing navigation are outside the editor.
+Open **Documentation** and follow the section and topic folders. Open a page to edit it or choose **New entry** in the folder where the article belongs. **Add entry** on the Overview saves at the documentation root. Use existing folders only. The CMS shows **New folder**, but folder creation is disabled.
+
+The first save uses the title for the filename and URL. Changing the title later leaves the URL intact. Add an optional description and page content. Start sections at **Heading 2** and keep existing link targets (anchors). Save as often as needed. Moving or deleting published pages requires Git.
 
 ### Add or replace a screenshot
 
@@ -44,15 +46,16 @@ Open **Documentation** and follow the section and topic folders to an existing p
 
 1. Open **Pending changes** on `drafts`. If prompted, choose **Update drafts from main** and review again. This brings changes into drafts without publishing. Resolve any merge conflict in Git.
 2. Review the net changes since `main`, including any formatting changes from the first save and every new image, even unused uploads. Use **Edit article** to correct the text and fix any missing images or broken links. Save and **Refresh**.
-3. For a mistaken upload, follow the links under its filename to remove or replace the image and any links in changed articles. Save and **Refresh**. A publisher can then choose **Discard upload** and confirm that filename, even if its preview failed. **The file remains in public history.**
-4. When all remaining previews load and everything is ready, choose **Publish whole batch to main** and confirm. The entire reviewed revision goes to `main` together. Later saves stay on `drafts`. If the branches changed or the result is unclear, refresh and review before trying again.
-5. GitHub acceptance confirms the change on `main`. Staging deployment is separate and automation is pending activation. [Build and preview](#run-locally) the accepted changes, [check the site](#review-before-sharing) and follow the separate [deployment guide](DEPLOYMENT.md).
+3. Check the path of each new article. If misplaced, copy its content to a new entry in the right folder and fix any links. A publisher can choose **Discard article** and confirm the path to remove the unpublished copy from shared drafts. Its public history remains.
+4. For a mistaken upload, follow the links under its filename to remove or replace the image and any links in changed articles. Save and **Refresh**. A publisher can then choose **Discard upload** and confirm that filename, even if its preview failed. **The file remains in public history.**
+5. When all remaining previews load and everything is ready, choose **Publish whole batch to main** and confirm. The entire reviewed revision goes to `main` together. Later saves stay on `drafts`. If the branches changed or the result is unclear, refresh and review before trying again.
+6. GitHub acceptance confirms the change on `main`. Article changes on `main` automatically trigger a separate staging build. [Build and preview](#run-locally) the accepted changes, [check the site](#review-before-sharing) and follow the separate [deployment guide](DEPLOYMENT.md).
 
 ## Maintain pages and navigation
 
 1. Find the article in [routes.csv](migration/routes.csv) by `kind=article` and numeric `id`. Use its `markdown` path and `label`. Review later revisions against the existing Markdown and merge changes by hand. Several source rows can share one topic overview at `index.md`.
 2. Write ordinary Markdown. Use the frontmatter `title` as the page heading and sidebar label, and `description` for a short summary. Start sections at `##`. Link to the site's root-relative paths with a final slash, for example [the backup guide](src/content/docs/guides/import-export/back-up-settings.md) uses `/guides/import-export/staging-to-live/`.
-3. The file path sets the URL. Keep it stable when changing a title. For a move, update the route map, incoming links and redirects. Add new articles to the topic overview and place their slugs in `astro.config.mjs` in sidebar order. Use section, topic and page, without leading or trailing slashes on slugs.
+3. The file path sets the URL. Keep it stable when changing a title. For a move, update the route map, incoming links and redirects. Link new articles from their topic overview. The build appends unlisted articles to the sidebar in their topic, section or the root. Upgrade guides and Discontinued options keep only their overview links. To set a specific order, place the article slug in `astro.config.mjs` without leading or trailing slashes.
 4. Pages CMS stores uploads in `public/downloads/`. For Astro optimisation, put approved images in `src/assets/` and link them with a relative Markdown path and descriptive alt text. Check both the visible image and metadata before adding it. Consult the [screenshot checklist](migration/replacement-screenshots.md) before replacing an omitted image. Keep excluded originals out of the repository. Everything in `public/` ships unchanged.
 
 ## Review before sharing

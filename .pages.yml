@@ -10,7 +10,11 @@ content:
     type: collection
     path: src/content/docs
     subfolders: true
-    operations: false
+    filename: '{primary}.md'
+    operations:
+      create: true
+      rename: false
+      delete: false
     fields:
       - name: title
         label: Title

@@ -78,7 +78,7 @@ function fixture(count = 1) {
       calls.push(sha)
       return blobs.get(sha)
     },
-    async discardUpload(revision, path) {
+    async discard(revision, path) {
       calls.push('discard')
       writes.push({ revision, path })
     },
@@ -101,6 +101,27 @@ test('editors can update articles only in shared drafts and cannot delete them',
   assert.equal(await allowed('entry.delete'), false)
 })
 
+test('creation allows the docs parent and Markdown filename on drafts only', async () => {
+  const request = (operation, path, branch = 'drafts', collection = 'docs') => policy.authorize({
+    operation, principal: { type: 'user' }, target: { repository, branch, collection, path },
+  })
+  const root = 'src/content/docs'
+  for (const path of [root, root + '/intro.md', root + '/guides/import-export', root + '/guides/import-export/new.md']) {
+    assert.equal((await request('entry.create', path)).allowed, true)
+    assert.equal((await request('entry.create', path, 'main')).allowed, false)
+    assert.equal((await request('entry.create', path, 'drafts', 'other')).allowed, false)
+  }
+  for (const path of ['package.json', root + '/new/.gitkeep', root + '/new.html', root + '/../other.md']) {
+    assert.equal((await request('entry.create', path)).allowed, false)
+  }
+  assert.equal((await request('entry.rename', article)).allowed, false)
+  for (const operation of ['collection.read', 'entry.read']) {
+    const { grant } = await request(operation, article, 'main')
+    assert.ok(grant.deniedOperations.includes('entry.create'))
+    assert.ok(grant.deniedOperations.includes('entry.update'))
+  }
+})
+
 test('media writes allow new random uploads only in the shared drafts library', async () => {
   const upload = { filename: 'setup.png', parent: 'public/downloads', rename: 'random', contentType: 'image/png' }
   const allowed = async (branch, binding) => (await policy.authorize({
@@ -121,7 +142,7 @@ test('only verified publishers can change branches, even when other editors can 
     const review = await send('review', {}, user)
     assert.equal((await review.json()).canPublish, false)
     for (const action of ['publish', 'sync', 'discard']) {
-      assert.equal((await send(action, { upload: unused }, user)).status, 403)
+      assert.equal((await send(action, { file: unused }, user)).status, 403)
     }
   }
   assert.deepEqual(writes, [])
@@ -141,10 +162,56 @@ test('review includes the full article change and every upload, then fast-forwar
   assert.deepEqual(writes, [{ path: '/git/refs/heads/main', method: 'PATCH', data: { sha: drafts, force: false } }])
 })
 
+test('review diffs a new article from empty alongside edits and publishes both', async () => {
+  const { send, after, articleFile, batches, writes } = fixture()
+  const path = 'src/content/docs/guides/import-export/new.md'
+  const source = '---\ntitle: New article\n---\n![Extra](/downloads/extra.png)\n'
+  after.push(articleFile(path, source))
+  const { batch } = await (await send('review')).json()
+  const [edit, addition] = batch.articles
+  assert.equal(edit.added, false)
+  assert.equal(addition.added, true)
+  assert.equal(addition.path, path)
+  assert.equal(applyPatch('', addition.patch), source)
+  assert.deepEqual(addition.uploads, [unused])
+  assert.equal(batches[0].length, 3)
+  assert.equal((await send('discard', { file: unused })).status, 409)
+  assert.equal((await send('publish')).status, 200)
+  assert.deepEqual(writes, [{ path: '/git/refs/heads/main', method: 'PATCH', data: { sha: drafts, force: false } }])
+})
+
+test('a publisher can discard only a new article at the reviewed revision, even with a missing image', async () => {
+  const { send, after, articleFile, writes } = fixture()
+  const file = 'src/content/docs/misplaced.md'
+  after.push(articleFile(file, edited.replace('setup.png', 'missing.png')))
+  const { batch } = await (await send('review')).json()
+  assert.deepEqual(batch.articles[1].missing, ['missing.png'])
+  assert.equal((await send('publish')).status, 409)
+  assert.equal((await send('discard', { file: article })).status, 409)
+  assert.equal((await send('discard', { file, drafts: newer })).status, 409)
+  assert.equal((await send('discard', { file, main: newer })).status, 409)
+  assert.equal((await send('discard', { file }, { ...publisher, emailVerified: false })).status, 403)
+  assert.equal((await send('discard', { file })).status, 200)
+  assert.deepEqual(writes, [{ revision: drafts, path: file }])
+})
+
+test('an article shadowing a topic overview can be reviewed and discarded but cannot publish', async () => {
+  const { send, before, after, articleFile, writes } = fixture()
+  const overview = articleFile('src/content/docs/guides/billing/index.md', original)
+  const file = 'src/content/docs/guides/billing.md'
+  before.push(overview)
+  after.push(overview, articleFile(file, edited))
+  const { batch } = await (await send('review')).json()
+  assert.equal(batch.articles[1].reserved, true)
+  assert.equal((await send('publish')).status, 409)
+  assert.equal((await send('discard', { file })).status, 200)
+  assert.deepEqual(writes, [{ revision: drafts, path: file }])
+})
+
 test('25 edits take one blob query per route, with originals only for review', async () => {
   for (const action of ['review', 'publish', 'discard']) {
     const { send, calls, batches, before, after } = fixture(25)
-    const result = await send(action, { upload: unused })
+    const result = await send(action, { file: unused })
     assert.equal(result.status, 200)
     const expected = action === 'review' ? [...before, ...after.slice(0, 25)] : after.slice(0, 25)
     assert.equal(batches.length, 1)
@@ -184,7 +251,7 @@ test('a missing final batch result prevents either write', async () => {
     if (!result.data.repository.file1) delete result.data.repository.file0
   })
   for (const action of ['publish', 'discard']) {
-    assert.equal((await send(action, { upload: unused })).status, 409)
+    assert.equal((await send(action, { file: unused })).status, 409)
   }
   assert.deepEqual(writes, [])
 })
@@ -217,7 +284,7 @@ test('incomplete or inconsistent GraphQL responses block review and both writes'
     const { send, api, writes } = fixture()
     changeResponse(api, change)
     for (const action of ['review', 'publish', 'discard']) {
-      assert.equal((await send(action, { upload: unused })).status, 409, String(change))
+      assert.equal((await send(action, { file: unused })).status, 409, String(change))
     }
     assert.deepEqual(writes, [])
   }
@@ -230,7 +297,7 @@ test('NUL and invalid UTF-8 cannot become valid articles through GraphQL or a ra
     for (const truncated of [false, true]) {
       if (truncated) changeResponse(api, (_, blob) => { blob.isTruncated = true })
       for (const action of ['publish', 'discard']) {
-        assert.ok(!(await send(action, { upload: unused })).ok)
+        assert.ok(!(await send(action, { file: unused })).ok)
       }
     }
     assert.deepEqual(writes, [])
@@ -281,9 +348,9 @@ test('only an unused new screenshot can be discarded from the reviewed drafts re
   before.push(existing)
   after.push(existing)
   for (const upload of [screenshot, existing.path]) {
-    assert.equal((await send('discard', { upload })).status, 409)
+    assert.equal((await send('discard', { file: upload })).status, 409)
   }
-  assert.equal((await send('discard', { upload: unused })).status, 200)
+  assert.equal((await send('discard', { file: unused })).status, 200)
   assert.deepEqual(writes, [{ revision: drafts, path: unused }])
 })
 

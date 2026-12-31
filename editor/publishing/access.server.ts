@@ -4,6 +4,7 @@ export function project(repo?: { owner: string; repo: string } | null) {
   return repo?.owner.toLowerCase() === 'fernleafsystems' && repo.repo.toLowerCase() === 'shield-docs'
 }
 
+const articleFolder = /^src\/content\/docs(?:\/[\w-]+)*$/
 export const article = /^src\/content\/docs\/(?:[\w-]+\/)*[\w-]+\.md$/
 export const image = /^public\/downloads\/[\w-]+\.(png|jpe?g|gif|webp)$/
 
@@ -28,9 +29,13 @@ export const policy: AccessPolicy = {
     const drafts = project(target?.repository) && target?.branch === 'drafts'
     switch (operation) {
       case 'collection.read': case 'entry.read':
-        return drafts ? allow : { allowed: true, grant: { deniedOperations: ['entry.update'] } }
+        return drafts ? allow : { allowed: true, grant: { deniedOperations: ['entry.create', 'entry.update'] } }
       case 'media.read':
         return { allowed: true, grant: { deniedOperations: ['media.replace'] } }
+      case 'entry.create':
+        // Pages CMS checks the parent, then the generated file. Folder writes end in .gitkeep.
+        return drafts && target?.collection === 'docs' &&
+          (articleFolder.test(target.path ?? '') || article.test(target.path ?? '')) ? allow : deny
       case 'entry.update':
         return drafts && target?.collection === 'docs' && article.test(target.path ?? '') ? allow : deny
       case 'media.write':
