@@ -1,14 +1,32 @@
 # Shield docs editor
 
-[Pages CMS 3.12.0](https://pagescms.org/docs/self-hosting/cloudflare/) runs on its own Worker. One D1 database stores accounts, access settings and cache. GitHub holds the articles, uploads and [editing configuration](../.pages.yml). The [static site](../DEPLOYMENT.md) builds and deploys separately.
+- **[Pages CMS 3.12.0](https://pagescms.org/docs/self-hosting/cloudflare/)** handles sign-in, article editing, media uploads and saving changes to GitHub using the [editing configuration](../.pages.yml).
+- **Our [publishing plugin](publishing/server.ts)** limits editing to existing articles and new images on `drafts`. **Pending changes** keeps review separate from saving so a publisher can check all edits and uploads together before [publishing the batch to `main`](../README.md#review-and-publish). Publishers can also sync from `main` or discard a new upload.
+- **GitHub** stores the articles, uploads and branch history. The existing GitHub App needs Contents read/write on `FernleafSystems/shield-docs` and branch rules allowing draft writes and fast-forward publication to `main`.
+- **Cloudflare** runs the editor on its own Worker. One D1 database stores accounts, access settings and cache. The [static site](../DEPLOYMENT.md) builds and deploys separately.
 
 ## Shared drafts and owner access
 
-[Edits and uploads](../README.md#edit-an-existing-page-in-pages-cms) are public immediately on the persistent `drafts` branch. Keep its pending work intact. The existing GitHub App needs Contents read/write on `FernleafSystems/shield-docs` and branch rules allowing draft writes and fast-forward publication of the reviewed batch to `main`.
+[Edits and uploads](../README.md#edit-an-existing-page-in-pages-cms) are public immediately on the persistent `drafts` branch. Keep its pending work intact.
 
-- Keep **Admin → Sign-in access** restricted to the owner's exact email. Revoke any other sessions and leave collaborators uninvited. Sign-in defaults to open.
-- Keep `ADMIN_EMAILS` and `DOCS_PUBLISHERS` private on the Worker, both set only to the owner's verified Pages CMS sign-in email. The first grants instance administration. The second permits sync, discard and publish for verified repository users. Neither restricts sign-in.
-- Keep `PAGESCMS_REQUIRE_ACCESS_POLICY="true"` effective with the [publishing plugin](publishing/server.ts). Pages CMS must refuse startup without a policy. The policy limits edits to existing articles and new image uploads on `drafts`.
+**Owner only for now.** Sign-in defaults to open. Restrict **Admin → Sign-in access** to the owner's exact email, revoke other sessions and leave collaborators uninvited.
+
+For future [collaborators without GitHub](https://pagescms.org/docs/guides/collaborators/), allow their email addresses and set up Google or email-code sign-in. You can add an address already verified in Pages CMS without sending email. Other addresses require an email provider for invitations. Google sign-in alone cannot send them.
+
+Invited editors can save drafts. Publishing requires their verified email in `DOCS_PUBLISHERS`.
+
+## Worker runtime settings
+
+Store all 11 entries in [`secrets.required`](wrangler.jsonc) as encrypted Worker secrets, including identifiers. Leave dashboard build variables and build secrets empty. These are [Pages CMS settings](https://pagescms.org/docs/self-hosting/environment-variables/) except for our plugin's `DOCS_PUBLISHERS`.
+
+| Setting type | What it does |
+| --- | --- |
+| Private email lists | `ADMIN_EMAILS` grants instance administration. Only repository users with a verified address in `DOCS_PUBLISHERS` can sync, discard or publish. Set both to the owner's verified sign-in email only. Neither controls sign-in. |
+| Public identifiers | `BETTER_AUTH_URL` gives the editor origin for sign-in. `GITHUB_APP_NAME` is the App URL slug. `GITHUB_APP_CLIENT_ID` identifies the GitHub sign-in client. `GITHUB_APP_ID` identifies the App for repository access. |
+| Stable secret keys | `BETTER_AUTH_SECRET` protects sessions and tokens. Changing it signs users out. `CRYPTO_KEY` encrypts stored GitHub credentials. Changing it can make them unreadable. |
+| GitHub App secrets | `GITHUB_APP_CLIENT_SECRET` authenticates the sign-in client. `GITHUB_APP_PRIVATE_KEY` lets the App obtain repository access tokens. `GITHUB_APP_WEBHOOK_SECRET` verifies deliveries from GitHub. |
+
+Keep `PAGESCMS_REQUIRE_ACCESS_POLICY="true"` as a separate Wrangler variable. Pages CMS must refuse to start without an access policy.
 
 ## Run locally
 
@@ -35,8 +53,8 @@ Check `/api/health` and the GitHub button at `/sign-in`. Stop before OAuth. Ctrl
 **Activation is on hold. Connecting can deploy immediately.** Before connecting, pause edits. Confirm `main` contains the reviewed editor inputs below, `.github/workflows/editor-staging.yml` is absent and all earlier deployment jobs have drained. Review all changes reaching `main` because watch paths do not limit permissions.
 
 1. Verify the account, active Worker version and sole `DATABASE` binding against the private record. Match the [configured Worker name](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/#workers-name-requirement) and D1 name and ID in [wrangler.jsonc](wrangler.jsonc) to the selected staging Worker **shield-docs-editor-test-be0aae-7c2d** and its database. Confirm the existing workers.dev endpoint only, previews off and no routes or custom domains. Never create or adopt resources.
-2. Verify D1 and settings backups, schema compatibility and owner access. Before connecting, confirm every entry in [`secrets.required`](wrangler.jsonc) is an encrypted Worker secret. Plaintext variables do not satisfy this requirement. Preserve the stable auth and encryption keys and all six GitHub App values. Match `BETTER_AUTH_URL`, the [App](https://pagescms.org/docs/self-hosting/github-app/) callback `/api/auth/callback/github` and webhook `/api/webhook/github` to the editor origin. Stop on conflicting policy settings, missing evidence, drift or any provisioning prompt.
-3. In [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), connect only `FernleafSystems/shield-docs` using the approved least-privilege deployment token. Use the default Node.js 24 build image and npm with `editor/package-lock.json` and dev dependencies. Leave build variables and build secrets empty. Keep runtime secrets on the Worker. Keep logs and build output private.
+2. Verify D1 and settings backups, schema compatibility, owner access and the [Worker runtime settings](#worker-runtime-settings). Reject plaintext substitutes and preserve both stable keys and all six GitHub App values. Match `BETTER_AUTH_URL`, the [App](https://pagescms.org/docs/self-hosting/github-app/) callback `/api/auth/callback/github` and webhook `/api/webhook/github` to the editor origin. Stop on conflicting policy settings, missing evidence, drift or any provisioning prompt.
+3. In [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), connect only `FernleafSystems/shield-docs` using the approved least-privilege deployment token. Use the default Node.js 24 build image and npm with `editor/package-lock.json` and dev dependencies. Keep logs and build output private.
 
 | Setting | Value |
 | --- | --- |
