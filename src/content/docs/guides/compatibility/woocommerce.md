@@ -1,5 +1,5 @@
 ---
-title: WooCommerce password policy
+title: WooCommerce
 ---
 There's a known conflict between the Shield's [Password Policy feature](/components/users-and-sessions/password-policies/) and WooCommerce.
 
