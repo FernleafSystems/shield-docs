@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import type { RepositoryPageProps } from 'pagescms/plugins/client'
@@ -19,6 +19,8 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [previews, setPreviews] = useState(new Set<string>())
+  const [confirming, setConfirming] = useState<{ action: Action; upload?: string }>()
+  const questionId = useId()
   const [busy, setBusy] = useState(false)
   const working = useRef(false)
   const batch = review?.batch
@@ -38,16 +40,9 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
 
   async function refresh(action?: Action, upload?: string) {
     if (working.current) return
-    if (action) {
-      const prompts = {
-        publish: 'Publish this whole batch to main, including everyone’s saved edits and uploads?',
-        sync: 'Merge main into shared drafts without publishing? Review the batch again afterwards.',
-        discard: `Discard only ${upload} from shared drafts? This leaves the file in public history.`,
-      }
-      if (!window.confirm(prompts[action])) return
-    }
     working.current = true
     setBusy(true)
+    setConfirming(undefined)
     setError('')
     setMessage('')
     setReview(undefined)
@@ -81,6 +76,28 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
     }
   }
 
+  function actionButton(action: Action, label: string, upload?: string) {
+    const active = confirming?.action === action && confirming.upload === upload
+    const disabled = busy || (action === 'publish' && (!batch ||
+      batch.articles.some(item => item.missing.length) || !batch.uploads.every(path => previews.has(path))
+    ))
+    const prompts = {
+      publish: 'Publish this whole batch to main, including everyone’s saved edits and uploads?',
+      sync: 'Merge main into shared drafts without publishing? Review the batch again afterwards.',
+      discard: `Discard only ${upload} from shared drafts? This leaves the file in public history.`,
+    }
+    return <>
+      {active && <p role="status" id={questionId}>{prompts[action]}</p>}
+      <button type="button" className={active || action === 'discard' ? 'refresh' : undefined}
+        disabled={disabled || (!!confirming && !active)} aria-describedby={active ? questionId : undefined}
+        onClick={() => setConfirming(active ? undefined : { action, upload })}>
+        {active ? 'Cancel' : label}
+      </button>
+      {active && <> <button type="button" disabled={disabled} aria-describedby={questionId}
+        onClick={() => refresh(action, upload)}>Confirm {action}</button></>}
+    </>
+  }
+
   useEffect(() => { void refresh() }, [])
   return <div className="docs-batch" aria-busy={busy}>
     <header>
@@ -91,7 +108,7 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
     {error && <p role="alert">{error}</p>}
     {batch && (batch.sync ? <>
       <p>Main has changed. A publisher needs to bring those changes into drafts before review.</p>
-      {review?.canPublish && <button disabled={busy} onClick={() => refresh('sync')}>Update drafts from main</button>}
+      {review?.canPublish && actionButton('sync', 'Update drafts from main')}
     </> : count === 0 ? <p>No pending changes.</p> : <>
       <p>One batch includes everyone’s saved edits and all new images, even unused uploads.</p>
       <p>{batch.articles.length} article{batch.articles.length !== 1 && 's'} · {batch.uploads.length} new image{batch.uploads.length !== 1 && 's'}</p>
@@ -121,13 +138,10 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
             {mentions.map(item => <Link key={item.path} to={drafts + '/collection/docs/entry/' + item.path}>
               Edit {item.title}
             </Link>)}
-          </> : review?.canPublish && <button className="refresh" disabled={busy}
-            onClick={() => refresh('discard', path)}>Discard upload</button>}
+          </> : review?.canPublish && actionButton('discard', 'Discard upload', path)}
         </section>
       })}
-      {review?.canPublish && <button
-        disabled={busy || batch.articles.some(item => item.missing.length) || !batch.uploads.every(path => previews.has(path))}
-        onClick={() => refresh('publish')}>Publish whole batch to main</button>}
+      {review?.canPublish && actionButton('publish', 'Publish whole batch to main')}
     </>)}
   </div>
 }
