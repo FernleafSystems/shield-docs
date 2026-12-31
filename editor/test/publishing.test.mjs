@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mock, test } from 'node:test'
 import { applyPatch } from 'diff'
 import * as github from '../publishing/github.server.ts'
@@ -20,9 +21,24 @@ const original = '---\ntitle: Setup\n---\nOld instructions\n'
 const edited = '---\ntitle: Setup\n---\nNew instructions\n![Setup](/downloads/setup.png)\n'
 const file = (path, id) => ({ path, sha: id.repeat(40), mode: '100644', type: 'blob', size: 1 })
 
-function fixture() {
-  const before = [file(article, '1')]
-  const after = [file(article, '2'), file(screenshot, '3'), file(unused, '4')]
+function fixture(count = 1) {
+  const blobs = new Map()
+  function articleFile(path, source) {
+    const bytes = Buffer.from(source)
+    const sha = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
+    blobs.set(sha, bytes)
+    return { path, sha, mode: '100644', type: 'blob', size: bytes.length }
+  }
+  const before = [articleFile(article, original)]
+  const after = [articleFile(article, edited)]
+  for (let i = 1; i < count; i++) {
+    const path = `src/content/docs/page-${i}.md`
+    before.push(articleFile(path, original + i))
+    after.push(articleFile(path, edited + i))
+  }
+  after.push(file(screenshot, '3'), file(unused, '4'))
+  const calls = []
+  const batches = []
   const comparison = { status: 'ahead', base_commit: { sha: main }, merge_base_commit: { sha: main }, behind_by: 0, ahead_by: 2 }
   const heads = { main, drafts }
   const writes = []
@@ -37,6 +53,7 @@ function fixture() {
   }
   const api = {
     async json(path, method = 'GET', data) {
+      calls.push(path)
       if (method !== 'GET') {
         writes.push({ path, method, data })
         return { ref: 'refs/heads/main', object: { sha: drafts } }
@@ -47,10 +64,22 @@ function fixture() {
       }
       return reads[path]
     },
+    async graphql(query, variables) {
+      calls.push('graphql')
+      const ids = Object.values(variables)
+      batches.push(ids)
+      const repository = {}
+      for (const [i, oid] of ids.entries()) {
+        repository['file' + i] = { isTruncated: false, text: blobs.get(oid).toString('utf8') }
+      }
+      return { data: { repository } }
+    },
     async blob({ sha }) {
-      return new TextEncoder().encode(sha === before[0].sha ? original : edited)
+      calls.push(sha)
+      return blobs.get(sha)
     },
     async discardUpload(revision, path) {
+      calls.push('discard')
       writes.push({ revision, path })
     },
   }
@@ -58,7 +87,7 @@ function fixture() {
     const request = { json: async () => ({ confirm: action, main, drafts, ...body }) }
     return routes.find(route => route.path === action).handle(request, { repository, user, api })
   }
-  return { send, api, before, after, heads, comparison, tree, writes }
+  return { send, api, before, after, heads, comparison, tree, writes, calls, batches, articleFile }
 }
 
 test('editors can update articles only in shared drafts and cannot delete them', async () => {
@@ -112,6 +141,109 @@ test('review includes the full article change and every upload, then fast-forwar
   assert.deepEqual(writes, [{ path: '/git/refs/heads/main', method: 'PATCH', data: { sha: drafts, force: false } }])
 })
 
+test('25 edits take one blob query per route, with originals only for review', async () => {
+  for (const action of ['review', 'publish', 'discard']) {
+    const { send, calls, batches, before, after } = fixture(25)
+    const result = await send(action, { upload: unused })
+    assert.equal(result.status, 200)
+    const expected = action === 'review' ? [...before, ...after.slice(0, 25)] : after.slice(0, 25)
+    assert.equal(batches.length, 1)
+    assert.deepEqual(batches[0].sort(), expected.map(f => f.sha).sort())
+    // The fixture replaces installation, excluding its two authentication requests.
+    assert.equal(calls.length, action === 'review' ? 8 : 11)
+  }
+})
+
+test('review splits at 50 unique blobs and preserves article order and exact text', async () => {
+  const { send, before, after, articleFile, batches } = fixture(26)
+  const path = before[25].path
+  const old = '\ufeff' + original.replaceAll('\n', '\r\n')
+  const updated = edited.replaceAll('\n', '\r\n') + 'caf\u00e9 \u{1f30d}'
+  before[25] = articleFile(path, old)
+  after[25] = articleFile(path, updated)
+  before.push(articleFile('src/content/docs/copy.md', old))
+  after.push(articleFile('src/content/docs/copy.md', updated))
+  const { batch } = await (await send('review')).json()
+  assert.deepEqual(batches.map(ids => ids.length), [50, 2])
+  assert.deepEqual(batch.articles.map(a => a.path), before.map(f => f.path))
+  for (const item of batch.articles.slice(-2)) assert.equal(applyPatch(old, item.patch), updated)
+})
+
+function changeResponse(api, change) {
+  const read = api.graphql
+  api.graphql = async (...args) => {
+    const result = await read(...args)
+    change(result, result.data.repository.file0)
+    return result
+  }
+}
+
+test('a missing final batch result prevents either write', async () => {
+  const { send, api, writes } = fixture(51)
+  changeResponse(api, result => {
+    if (!result.data.repository.file1) delete result.data.repository.file0
+  })
+  for (const action of ['publish', 'discard']) {
+    assert.equal((await send(action, { upload: unused })).status, 409)
+  }
+  assert.deepEqual(writes, [])
+})
+
+test('a truncated blob uses only its own immutable raw bytes and verifies them', async () => {
+  const { send, api, calls, before, writes } = fixture()
+  changeResponse(api, (_, blob) => {
+    blob.isTruncated = true
+    blob.text = null
+  })
+  const { batch } = await (await send('review')).json()
+  assert.equal(applyPatch(original, batch.articles[0].patch), edited)
+  assert.deepEqual(calls.slice(-2), ['graphql', before[0].sha])
+  for (const content of [edited.slice(1), edited.replace('New', 'Old')]) {
+    api.blob = async () => Buffer.from(content)
+    assert.equal((await send('publish')).status, 409)
+  }
+  assert.deepEqual(writes, [])
+})
+
+test('incomplete or inconsistent GraphQL responses block review and both writes', async () => {
+  for (const change of [
+    result => { result.errors = [{ message: 'partial result' }] },
+    result => { delete result.data.repository.file0 },
+    (_, blob) => { delete blob.isTruncated },
+    (_, blob) => { blob.text = null },
+    (_, blob) => { blob.text = blob.text.slice(1) },
+    (_, blob) => { blob.text = blob.text.replace('Setup', 'Wrong') },
+  ]) {
+    const { send, api, writes } = fixture()
+    changeResponse(api, change)
+    for (const action of ['review', 'publish', 'discard']) {
+      assert.equal((await send(action, { upload: unused })).status, 409, String(change))
+    }
+    assert.deepEqual(writes, [])
+  }
+})
+
+test('NUL and invalid UTF-8 cannot become valid articles through GraphQL or a raw read', async () => {
+  for (const suffix of [[0], [0xf0, 0x9f, 0x92]]) {
+    const { send, after, articleFile, api, writes } = fixture()
+    after[0] = articleFile(article, Buffer.concat([Buffer.from(edited), Buffer.from(suffix)]))
+    for (const truncated of [false, true]) {
+      if (truncated) changeResponse(api, (_, blob) => { blob.isTruncated = true })
+      for (const action of ['publish', 'discard']) {
+        assert.ok(!(await send(action, { upload: unused })).ok)
+      }
+    }
+    assert.deepEqual(writes, [])
+  }
+})
+
+test('a draft BOM is preserved and still prevents frontmatter validation', async () => {
+  const { send, after, articleFile, writes } = fixture()
+  after[0] = articleFile(article, '\ufeff' + edited)
+  assert.equal((await send('publish')).status, 409)
+  assert.deepEqual(writes, [])
+})
+
 test('publication needs explicit confirmation and both reviewed revisions', async () => {
   const { send, writes } = fixture()
   for (const body of [{ confirm: 'sync' }, { main: newer }, { drafts: newer }]) {
@@ -123,10 +255,10 @@ test('publication needs explicit confirmation and both reviewed revisions', asyn
 for (const branch of ['drafts', 'main']) {
   test('a newer save on ' + branch + ' during validation stops publication', async () => {
     const { send, api, heads, writes } = fixture()
-    const read = api.blob
-    api.blob = file => {
+    const read = api.graphql
+    api.graphql = (...args) => {
       heads[branch] = newer
-      return read(file)
+      return read(...args)
     }
     assert.equal((await send('publish')).status, 409)
     assert.deepEqual(writes, [])

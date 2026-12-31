@@ -1,6 +1,6 @@
 import { createAppAuth } from '@octokit/auth-app'
 import { request } from '@octokit/request'
-import { createPrivateKey } from 'node:crypto'
+import { createHash, createPrivateKey } from 'node:crypto'
 import type { PluginRequestContext } from 'pagescms/plugins/server'
 
 const root = 'https://api.github.com/repos/FernleafSystems/shield-docs'
@@ -45,7 +45,16 @@ export async function installation(context: PluginRequestContext, contents: 'rea
   })
 
   const authorization = { ...headers, Authorization: 'Bearer ' + token }
+  async function graphql(query: string, variables: object) {
+    const response = await read('https://api.github.com/graphql', {
+      method: 'POST', headers: { ...authorization, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, variables }),
+    })
+    return response.json()
+  }
+
   return {
+    graphql,
     async json(path: string, method: 'GET' | 'PATCH' | 'POST' = 'GET', data?: object) {
       const response = await read(root + path, {
         method, headers: { ...authorization, 'Content-Type': 'application/json' },
@@ -55,29 +64,23 @@ export async function installation(context: PluginRequestContext, contents: 'rea
     },
     // Native media deletion checks only the file version. Bind the entire reviewed draft here.
     async discardUpload(drafts: string, path: string) {
-      const response = await read('https://api.github.com/graphql', {
-        method: 'POST', headers: { ...authorization, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          query: 'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }',
-          variables: { input: {
-            branch: { repositoryNameWithOwner: 'FernleafSystems/shield-docs', branchName: 'drafts' },
-            expectedHeadOid: drafts,
-            message: { headline: 'Discard draft upload ' + path },
-            fileChanges: { deletions: [{ path }] },
-          } },
-        }),
-      })
-      const result = await response.json()
+      const result = await graphql(
+        'mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }',
+        { input: {
+          branch: { repositoryNameWithOwner: 'FernleafSystems/shield-docs', branchName: 'drafts' },
+          expectedHeadOid: drafts,
+          message: { headline: 'Discard draft upload ' + path },
+          fileChanges: { deletions: [{ path }] },
+        } },
+      )
       check(!result?.errors && revision(result?.data?.createCommitOnBranch?.commit?.oid),
         'Could not confirm the discard. Refresh and review drafts again.')
     },
-    async blob(file: { sha: string; size: number }) {
+    async blob(file: { sha: string }) {
       const response = await read(root + '/git/blobs/' + file.sha, {
         headers: { ...authorization, Accept: 'application/vnd.github.raw+json' },
       })
-      const bytes = new Uint8Array(await response.arrayBuffer())
-      check(bytes.length === file.size, 'Incomplete file received. Refresh before publishing.')
-      return bytes
+      return new Uint8Array(await response.arrayBuffer())
     },
   }
 }
@@ -89,4 +92,45 @@ export async function head(api: GitHub, branch: 'main' | 'drafts'): Promise<stri
   check(ref.ref === 'refs/heads/' + branch && ref.object?.type === 'commit' && revision(ref.object.sha),
     'Cannot verify the branch. Check that drafts exists and refresh.')
   return ref.object.sha
+}
+
+type ArticleFile = { sha: string; size: number; path: string }
+
+function verifiedText(file: ArticleFile, bytes: Uint8Array) {
+  // GraphQL can transcode text. Even a same-length substitution must not change the reviewed bytes.
+  const oid = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
+  check(bytes.length === file.size && oid === file.sha, 'Incomplete file received. Refresh before publishing.')
+  const source = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
+  check(!source.includes('\0'), 'Cannot review binary content in ' + file.path)
+  return source
+}
+
+export async function articleTexts(api: GitHub, files: ArticleFile[]) {
+  const bySha = new Map<string, ArticleFile>()
+  for (const file of files) {
+    const existing = bySha.get(file.sha)
+    check(!existing || existing.size === file.size)
+    bySha.set(file.sha, file)
+  }
+
+  const texts = new Map<string, string>()
+  const unique = [...bySha.values()]
+  for (let offset = 0; offset < unique.length; offset += 50) {
+    const chunk = unique.slice(offset, offset + 50)
+    const variables = Object.fromEntries(chunk.map((file, i) => [`oid${i}`, file.sha]))
+    const result = await api.graphql(`query(${chunk.map((_, i) => `$oid${i}: GitObjectID!`).join(', ')}) {
+      repository(owner: "FernleafSystems", name: "shield-docs") {
+        ${chunk.map((_, i) => `file${i}: object(oid: $oid${i}) { ... on Blob { isTruncated text } }`).join('\n')}
+      }
+    }`, variables)
+    check(!result?.errors && result?.data?.repository)
+    for (const [i, file] of chunk.entries()) {
+      const blob = result.data.repository[`file${i}`]
+      check(typeof blob?.isTruncated === 'boolean')
+      check(typeof blob.text === 'string' || (blob.isTruncated && blob.text === null))
+      const bytes = blob.isTruncated ? await api.blob(file) : new TextEncoder().encode(blob.text)
+      texts.set(file.sha, verifiedText(file, bytes))
+    }
+  }
+  return texts
 }

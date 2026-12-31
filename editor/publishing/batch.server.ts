@@ -1,7 +1,7 @@
 import { createPatch, OMIT_HEADERS } from 'diff'
 import { load } from 'js-yaml'
 import { article, image } from './access.server.ts'
-import { check, head, revision, type GitHub } from './github.server.ts'
+import { articleTexts, check, head, revision, type GitHub } from './github.server.ts'
 
 type File = { path: string; sha: string; type: string; mode: string; size: number }
 type Article = { path: string; title: string; patch: string; uploads: string[]; missing: string[] }
@@ -18,12 +18,6 @@ async function tree(api: GitHub, commit: string) {
     files.set(file.path, file)
   }
   return files
-}
-
-async function articleText(api: GitHub, file: File) {
-  const source = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(await api.blob(file))
-  check(!source.includes('\0'), 'Cannot review binary content in ' + file.path)
-  return source
 }
 
 async function pendingTrees(api: GitHub, main: string, drafts: string) {
@@ -63,9 +57,8 @@ function publishableFiles(before: Map<string, File>, after: Map<string, File>) {
   return { edits, uploads }
 }
 
-async function draftArticle(api: GitHub, file: File, after: Map<string, File>) {
+function draftArticle(file: File, source: string, after: Map<string, File>) {
   const path = file.path
-  const source = await articleText(api, file)
   const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(source)
   const title = frontmatter && (load(frontmatter[1]) as { title?: string })?.title
   check(typeof title === 'string' && title.trim(), 'Add a title to ' + path + ' before publishing.')
@@ -77,7 +70,7 @@ async function draftArticle(api: GitHub, file: File, after: Map<string, File>) {
     const file = 'public/downloads/' + name
     if (image.test(file) && !after.has(file)) missing.add(name)
   }
-  return { source, title, missing: [...missing] }
+  return { title, missing: [...missing] }
 }
 
 function mentions(source: string, upload: string) {
@@ -90,10 +83,12 @@ export async function review(api: GitHub, main: string, drafts: string) {
   if (!before || !after) return { main, drafts, articles, uploads: [], sync }
 
   const { edits, uploads } = publishableFiles(before, after)
+  const texts = await articleTexts(api, edits.flat())
   for (const [a, b] of edits) {
     const path = b.path
-    const original = await articleText(api, a)
-    const { source, title, missing } = await draftArticle(api, b, after)
+    const original = texts.get(a.sha)!
+    const source = texts.get(b.sha)!
+    const { title, missing } = draftArticle(b, source, after)
     const patch = createPatch(path, original, source, undefined, undefined, { headerOptions: OMIT_HEADERS })
     check(patch, 'Cannot show the full text changes for ' + path)
     const mentioned = uploads.filter(upload => mentions(source, upload))
@@ -126,10 +121,15 @@ export async function changeBranches(
   if (action === 'discard') {
     check(typeof upload === 'string' && image.test(upload) && !before.has(upload) && regularFile(after.get(upload)),
       'Choose a new upload from the current review.')
+    const changed: File[] = []
     for (const file of after.values()) {
       if (!article.test(file.path) || before.get(file.path)?.sha === file.sha) continue
       check(regularFile(file))
-      check(!mentions(await articleText(api, file), upload),
+      changed.push(file)
+    }
+    const texts = await articleTexts(api, changed)
+    for (const source of texts.values()) {
+      check(!mentions(source, upload),
         'Remove or replace the image and its links in the listed articles, save and refresh first.')
     }
     await checkHeads()
@@ -138,8 +138,9 @@ export async function changeBranches(
 
   const { edits, uploads } = publishableFiles(before, after)
   check(edits.length || uploads.length, 'No publishable batch. Refresh the review.')
+  const texts = await articleTexts(api, edits.map(([, file]) => file))
   for (const [, file] of edits) {
-    const { missing } = await draftArticle(api, file, after)
+    const { missing } = draftArticle(file, texts.get(file.sha)!, after)
     check(!missing.length, 'Fix missing images in Pending changes before publishing.')
   }
   await checkHeads()
