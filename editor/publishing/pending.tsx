@@ -68,6 +68,7 @@ function SharedBatch({ accountId, repoId }: Pick<RepositoryPageProps, 'accountId
       for (const kind of ['entries', 'collections']) {
         queryClient.removeQueries({
           queryKey: ['pagescms', 'repositories', repository, 'drafts', kind, 'docs'], type: 'inactive',
+          fetchStatus: 'idle',
         })
       }
       setReview(fresh)
