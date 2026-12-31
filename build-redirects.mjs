@@ -61,6 +61,10 @@ const headers = `/_astro/*.webp
 /search/*
   Access-Control-Allow-Origin: *
 
+/fonts/inter.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
 /search/index.v1.json
   ! Cache-Control
   Cache-Control: public, max-age=86400, must-revalidate

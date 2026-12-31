@@ -30,6 +30,12 @@ export default defineConfig({
     starlight({
       title: 'Shield Security',
       pagefind: false,
+      head: [
+        {
+          tag: 'link',
+          attrs: { rel: 'preload', href: '/fonts/inter.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous' },
+        },
+      ],
       components: {
         Header: './src/components/Header.astro',
         Search: './src/search/Search.astro',
