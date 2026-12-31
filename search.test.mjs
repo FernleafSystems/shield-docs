@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import domino from '@mixmark-io/domino';
 import MiniSearch from 'minisearch';
 import { buildSearch, extractPage } from './build-search.mjs';
 import { options, searchPages } from './src/search/index.mjs';
@@ -50,6 +51,7 @@ test('only canonical pages and verified public article routes are emitted', (t) 
     mkdirSync(join(dir, name));
     writeFileSync(join(dir, name, 'index.html'), html);
   }
+  writeFileSync(join(dir, 'index.html'), html.replace(page.href, site.href).replace('Configuration', 'Home'));
   const article = { kind: 'article', id: '7', source: site.origin + '/article/7-old',
     canonical: page.href, source_title: 'Original' };
   const redirects = new Map([['/article/7-old', '/guide/'], ['/alias/', '/guide/']]);
@@ -57,11 +59,41 @@ test('only canonical pages and verified public article routes are emitted', (t) 
   const read = (name) => JSON.parse(readFileSync(join(dir, 'search', name), 'utf8'));
   assert.deepEqual(read('articles.v1.json'), { 7: '/guide/' });
   const index = MiniSearch.loadJS(read('index.v1.json').index, options);
-  assert.equal(index.documentCount, 1);
+  assert.equal(index.documentCount, 2);
+  assert.equal(read('articles/index.json').title, 'Home');
+  const payload = read('articles/guide/index.json');
+  assert.deepEqual(Object.keys(payload).sort(), ['content', 'title']);
+  assert.equal(payload.title, 'Configuration');
+  const body = domino.createDocument(payload.content).body;
+  assert.equal(body.querySelector('h2#real--anchor').textContent, 'Approve a client');
+  assert.equal(body.querySelector('strong').textContent, 'client');
+  assert.match(body.textContent, /Reset connection/);
+  assert.doesNotMatch(body.textContent, /Sidebar|Configuration|Permalink|Invisible|Chrome|Pagination/);
+  for (const name of ['404', 'alias']) {
+    assert.equal(existsSync(join(dir, 'search/articles', name, 'index.json')), false);
+  }
   assert.equal(index.search('original')[0].id, '/guide/');
   assert.throws(() => buildSearch(dir, site, [{ ...article, id: '9' }], redirects), /Unverified/);
   redirects.delete('/article/7-old');
   assert.throws(() => buildSearch(dir, site, [article], redirects), /Unverified/);
+});
+
+test('article HTML retains linked images and multiline code without Starlight controls', () => {
+  const source = html.replace('Reset connection', `
+    <a href="../guide/#real--anchor"><img src="/downloads/example.png" alt="Example"></a>
+    <div class="expressive-code">
+      <link rel="stylesheet" href="/style.css"><script src="/copy.js"></script>
+      <figure><pre><code><div class="ec-line"><span>&lt;first&gt;</span></div>
+        <div class="ec-line">\n</div><div class="ec-line">  last</div></code></pre>
+        <button>Copy</button></figure>
+    </div>`);
+  const body = domino.createDocument(extractPage(source, page).content).body;
+  const image = body.querySelector('a > img');
+  assert.equal(image.parentNode.getAttribute('href'), '../guide/#real--anchor');
+  assert.equal(image.getAttribute('src'), '/downloads/example.png');
+  assert.equal(image.getAttribute('alt'), 'Example');
+  assert.equal(body.querySelector('pre > code').textContent, '<first>\n\n  last');
+  assert.equal(body.querySelectorAll('link, script, button, .ec-line').length, 0);
 });
 
 test('public image descriptions stay in their section and separate adjacent words', () => {

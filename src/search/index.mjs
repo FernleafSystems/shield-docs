@@ -16,7 +16,7 @@ export const options = {
 };
 
 export async function loadSearch() {
-  const response = await fetch('/search/index.v1.json', { cache: 'no-cache', signal: AbortSignal.timeout(15000) });
+  const response = await fetch('/search/index.v1.json', { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error('Search unavailable');
   const { version, index } = await response.json();
   if (version !== 1) throw new Error('Incompatible search data');

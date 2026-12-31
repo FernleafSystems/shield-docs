@@ -20,7 +20,9 @@ npm run preview
 
 Both `npm run build` and `npm run build:staging` write static HTML and optimised media to `dist/` and rebuild the MiniSearch index from the rendered pages. New and edited pages are included automatically. Run `npm test` for the search tests. Use the preview URL for search checks. The development server has no search index. Stop preview with Ctrl+C.
 
-Starlight’s search box loads `/search/index.v1.json` on first use. Search favours current guidance over discontinued pages and older releases. Keep release paths in the form `/guides/upgrades/v<major>-<minor>/` with an optional patch number. Version searches prefer an exact guide, then a guide for the same major and minor version.
+Starlight’s search box loads `/search/index.v1.json` on first use. Browsers can reuse the index for up to 24 hours. Search favours current guidance over discontinued pages and older releases. Keep release paths in the form `/guides/upgrades/v<major>-<minor>/` with an optional patch number. Version searches prefer an exact guide, then a guide for the same major and minor version.
+
+Markdesk Beacon reads the same index and the legacy article ID map at `/search/articles.v1.json`. Each indexed page also has a JSON file with its `title` and full article HTML in `content`. For example, `/guides/import-export/network-sync/` has `/search/articles/guides/import-export/network-sync/index.json` and the homepage has `/search/articles/index.json`. Resolve links and images against the original page URL.
 
 Keep direct dependencies pinned to exact versions and commit the matching `package-lock.json` when updating them. Leave `node_modules/`, `.astro/` and `dist/` out of Git.
 

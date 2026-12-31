@@ -14,7 +14,7 @@ export function extractPage(html, canonical, legacy = '') {
     throw new Error('Missing content or unexpected canonical URL for ' + canonical.href);
   }
 
-  for (const node of content.querySelectorAll('script, style, svg, button, nav, [hidden], [aria-hidden="true"], [data-pagefind-ignore], .sl-anchor-link, .sr-only')) {
+  for (const node of content.querySelectorAll('script, style, link, svg, button, nav, [hidden], [aria-hidden="true"], [data-pagefind-ignore], .sl-anchor-link, .sr-only')) {
     node.remove();
   }
 
@@ -41,8 +41,19 @@ export function extractPage(html, canonical, legacy = '') {
   visit(content);
   for (const section of sections) section.text = clean(section.text);
 
+  // Expressive Code relies on CSS for line breaks. Keep them in the standalone HTML.
+  for (const block of content.querySelectorAll('.expressive-code')) {
+    const code = block.querySelector('pre > code');
+    const lines = block.querySelectorAll('.ec-line');
+    if (code && lines.length) {
+      code.textContent = Array.from(lines, (line) => line.textContent.replace(/\n$/, '')).join('\n');
+      block.replaceWith(code.parentNode);
+    }
+  }
+
   return {
     id: canonical.pathname,
+    content: content.innerHTML,
     title: clean(title),
     description: clean(doc.querySelector('meta[name="description"]')?.content || ''),
     heads: sections.map((s) => s.heading).join(' '),
@@ -75,9 +86,13 @@ export function buildSearch(dir, site, rows, redirects) {
     .sort((a, b) => order.compare(a[1], b[1])).at(-1)?.[0];
   for (const path of pages) {
     const html = readFileSync(join(dir, path, 'index.html'), 'utf8');
-    const page = extractPage(html, new URL(path, site), titles.get(path));
+    const { content, ...page } = extractPage(html, new URL(path, site), titles.get(path));
     if (path === latest) page.latestRelease = true;
     index.add(page);
+
+    const articleDir = join(dir, 'search/articles', path);
+    mkdirSync(articleDir, { recursive: true });
+    writeFileSync(join(articleDir, 'index.json'), JSON.stringify({ title: page.title, content }));
   }
   for (const path of titles.keys()) {
     if (!index.has(path)) throw new Error('Missing searchable article: ' + path);

@@ -52,9 +52,21 @@ for (const [path, destination] of redirects) {
 }
 
 writeFileSync('dist/_redirects', rules.sort().join('\n') + '\n');
-if (process.argv.includes('--staging')) {
-  writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex\n');
-}
+const headers = `/_astro/*.webp
+  Access-Control-Allow-Origin: *
+
+/downloads/*
+  Access-Control-Allow-Origin: *
+
+/search/*
+  Access-Control-Allow-Origin: *
+
+/search/index.v1.json
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+`;
+const staging = process.argv.includes('--staging') ? '\n/*\n  X-Robots-Tag: noindex\n' : '';
+writeFileSync('dist/_headers', headers + staging);
 console.log('Generated ' + rules.length + ' static redirects.');
 
 buildSearch('dist', site, rows, redirects);

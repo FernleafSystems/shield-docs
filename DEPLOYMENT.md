@@ -75,7 +75,9 @@ Keep a private record outside the repository of the Worker identity, account and
 - Open the homepage and a deep link. Check images, reload, search for `automatic network sync` and open the matching guide.
 - Check both `/article/119-unblock` and `/article/119-unblock/` with a query. Expect one 301 to `/guides/regain-access/clear-an-ip-block-and-prevent-repeats/` on the same host with the query intact, then a 200. An unknown article should return the custom 404.
 - Check `/sitemap.xml` redirects to `/sitemap-index.xml`. Sitemaps and canonical tags use the production help origin on both builds.
+- Fetch a screenshot from `/downloads/` and a WebP image from `/_astro/` with a cross-origin `Origin` header. Expect `Access-Control-Allow-Origin: *` without credentials or the index’s 24-hour cache policy.
 - Inspect page response headers. Expect `X-Robots-Tag: noindex` on staging and no such header in production.
+- Fetch `/search/index.v1.json`, `/search/articles.v1.json` and `/search/articles/guides/import-export/network-sync/index.json` with an `Origin` from another site. Expect JSON with `Access-Control-Allow-Origin: *` and no credentials header. Only the index should return `Cache-Control: public, max-age=86400, must-revalidate` with a single `max-age`. Check the article title and full HTML body.
 
 ## Publish production
 
@@ -87,7 +89,7 @@ npm run build
 npx wrangler deploy --dry-run --strict --config ./wrangler.jsonc --name PRODUCTION_NAME
 ```
 
-Confirm `dist/_headers` is absent. Apply all remote checks above to the distinct production docs Worker before publishing.
+Confirm `dist/_headers` contains the search and image rules and no `X-Robots-Tag`. Apply all remote checks above to the distinct production docs Worker before publishing.
 
 ```sh
 npx wrangler deploy --strict --config ./wrangler.jsonc --name PRODUCTION_NAME
@@ -103,4 +105,4 @@ Repeat the remote checks with `CLOUDFLARE_ACCOUNT_ID` set to the verified accoun
 npx wrangler rollback VERSION_ID --config ./wrangler.jsonc --name WORKER_NAME
 ```
 
-Confirm the [rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) only if the target and version match. Record the restored version and repeat the checks in a fresh browser session. Cached 301s may persist. After a staging rollback, fix or revert the change on `main` before resuming automatic builds. Rehearse on staging after two deployments.
+Confirm the [rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) only if the target and version match. Record the restored version and repeat the checks in a fresh browser session. Cached 301s may persist and browsers can reuse the previous search index for up to 24 hours. After a staging rollback, fix or revert the change on `main` before resuming automatic builds. Rehearse on staging after two deployments.
