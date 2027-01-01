@@ -2,12 +2,14 @@
 title: "Remove a login cooldown"
 ---
 
-If something has gone wrong, for whatever reason, and you can't login because of the login cooldown, you can remove the cooldown by deleting a particular file.
+If you see **Cooldown in effect**, stop submitting the form. The message shows how many seconds were left before your latest attempt. That attempt restarts the timer. Wait the full cooldown period, then try once.
 
-1.  The file to delete is found within the plugin directory. This will likely be ....**wp-content/plugins/wp-simple-firewall/**
-2.  The file name is **mode.login\_throttled**
-3.  Delete this file.
+The default is five seconds. Protected login, registration and password recovery forms share the same timer, so another user's submission can restart it too. If the message keeps returning, contact the site administrator.
 
-[![File manager with the login throttle file selected in the Shield plugin folder](/downloads/85dc58161e3b9b680558.png)](/downloads/85dc58161e3b9b680558.png)
+## If you're an administrator with an active session
 
-For more information about Login Cooldown feature, [read the article here](/components/login-protection/login-cooldown/).
+1. Under **Configure → Login → Bot protection on forms**, check [Login Cooldown Period](/components/login-protection/login-cooldown/). Ask the user to wait that many seconds before trying again.
+2. If you need to pause the cooldown for a test, record the current value. Setting it to **0** and selecting **Save changes** disables the cooldown for everyone.
+3. Restore the previous value and save as soon as the test ends, even if it failed. Check that sign-in works after the full interval.
+
+If no administrator can sign in, [check the other causes of a lockout](/guides/regain-access/regain-access-to-your-site/).

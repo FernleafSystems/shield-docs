@@ -2,59 +2,40 @@
 title: "Reset Shield settings"
 ---
 
-If for whatever reason you want to return the plugin to default settings, you can do this in 2 ways:
+**A reset can erase local Shield data for the whole site.** This includes settings, activity and request logs, IP rules, scan results, sync records and every user's Shield two-factor authentication (2FA) details. Reactivating Shield won't restore them.
 
-1.  Manually - using "reset" method with FTP; or
-2.  automatically with the 'Delete Plugin Settings' option.
+If you're locked out, [recover access first](/guides/regain-access/check-who-can-restore-access/). If you only need to change one setting, edit it in **Configure**. Before you reset, make a restorable backup of the site files and database, save any evidence you need privately and arrange for users to set up 2FA again.
 
-Both of these 2 methods will do the same thing when they’re executed – they’ll return plugin settings to defaults, as if you had just installed it for the first time.
+## What happens when you deactivate or uninstall?
+
+- **Delete Plugin Settings** is off by default. With it off, deactivation stops protection and keeps your settings but clears scan results, File Locker data and Shield's scheduled jobs.
+- With **Delete Plugin Settings** on, deactivating Shield triggers the reset immediately.
+- **Deactivate** leaves the plugin files in place. **Delete** removes them but may leave data in the database. You don't need to delete Shield to reset it.
+
+<a id="How-and-when-to-use-the-automatic-reset-method-with-the--Vgy0f"></a>
+<a id="how-and-when-to-use-the-automatic-reset-method-with-the"></a>
+<a id="Delete-Plugin-Settings-option-ad1la"></a>
+
+## Delete Plugin Settings option
+
+1. As an authorised administrator, open **Configure → Shield → Advanced options**. Enter your Security Admin PIN if prompted. If WordPress shows **Disable MU To Deactivate**, turn off **Run In MU Mode** in these Shield settings and save.
+2. Turn on **Delete Plugin Settings** and save. If you change your mind, turn it off and save **before** deactivating.
+3. In **Plugins → Installed Plugins**, deactivate Shield, then activate it again.
 
 <a id="How-and-when-to-use-the-manual-reset-method-aXkFE"></a>
 
-## **How and when to use the manual "reset" method**
+## How and when to use the manual reset method
 
-A UI will be created for this later, but the purpose of this is to handle scenarios where you enable a setting that locks you out and you have no access into your site.
+Use this method only if you want a full reset and can't access Shield's settings.
 
-You’ll also need to have full administrator rights to this site, and this includes FTP access.
+**Any request that loads Shield can trigger the reset as soon as you create the file, even with Delete Plugin Settings off.**
 
-So, you can use this method when you’re locked out of your site and have FTP access.
-
-To reset plugin setting by default by using this method, please follow these steps:
-
-1.  Connect to your site's web hosting space using FTP or any file manager
-2.  Browse to the plugin's folder: ..../wp-content/plugins/wp-simple-firewall/
-3.  Under the 'wp-simple-firewall' folder there will be folder called '**flags**'
-4.  Create a new file in this directory called: **reset**
-5.  This file should have no extension, not other letters or characters. It isn't reset.php, reset.html, or anything like that - just '**reset**'
-
-6.  Reload your site and settings will have returned to defaults.
-
-> <a id="How-and-when-to-use-the-automatic-reset-method-with-the--Vgy0f"></a>
-> 
-> ## **How and when to use the automatic reset method with the**
-> 
-> <a id="Delete-Plugin-Settings-option-ad1la"></a>
-> 
-> ## **'Delete Plugin Settings' option**
-
-This option is used when you have access to your site and you simply want to delete all previously saved Shield settings to start over and reconfigure the plugin.
-
-It’s important to note that this option will work upon plugin deactivation _only_.
-
-To use this method, you’ll need to be logged into your site, and then
-
-1.  Navigate to the Configure section in the main navigation menu
-2.  Click General > and enable the 'Delete Plugin Settings' option under the General Plugin Configuration.
-
-3.  Go to your Plugins page > Installed Plugins, and click to Deactivate, and then Activate Shield.
-    
-    All settings will revert to default automatically.
-    
+1. Use FTP or your host's file manager to open the active Shield plugin's `flags` directory. Create an empty file named `reset` with no extension. The usual path is `wp-content/plugins/wp-simple-firewall/flags/reset`.
+2. Load WordPress once, then check that the `reset` file is gone. If it remains, remove it before continuing to prevent another reset.
 
 <a id="ShieldPRO-Websites-fdIRi"></a>
+<a id="shieldpro-websites"></a>
 
-## **ShieldPRO Websites**
+## After either reset
 
-If you're running [ShieldPRO](https://getshieldsecurity.com/) on this site, the Pro license will reactivate automatically after a few minutes following the reset. However, you can also do this manually by going to Shield > Dashboard > your ShieldPRO license page and clicking the 'Check License' button/link.
-
-The Pro license will be activated instantly and the Pro features available to you.
+Check that Shield is active and **Delete Plugin Settings** is off. On ShieldPRO sites, [check your licence](/start-here/shieldpro/activate-a-license/) before relying on paid features. Restore your protection settings, IP rules and any previous MU mode. Test sign-in and 2FA in a separate browser session before closing your administrator session. Confirm that users re-enrol in 2FA.

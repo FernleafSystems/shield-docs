@@ -2,24 +2,16 @@
 title: "Fix failed loopback requests"
 ---
 
-If you go to the Scans section and try to run scans, you could get a warning message that scans are currently disabled because the site can't make HTTP requests to itself.
+If Shield says the site can't connect to itself, select **Open Site Health**. You can also open **Tools → Site Health → Status** in WordPress.
 
 <a id="What-does-this-mean-and-what-can-you-do-about-it-kuxoH"></a>
 
 ## What does this mean and what can you do about it?
 
-Each time you load the scans page, it'll try the HTTP request. The HTTP request is against your "home URL".
+A loopback request is a web request your site sends to itself. If the WordPress Site Health loopback test fails, Shield can't start dashboard scans or normal scheduled scans.
 
-Shield has a check in the Scans section that highlights the scans wont work unless a site can make HTTP requests to itself.
+1. Find the loopback test in Site Health. Copy the error and note when it happened.
+2. Ask your host to check the logs for the source IP your site's server used. If a rule such as an IP restriction in `.htaccess` blocks it, ask them to allow only that request without turning off the firewall or certificate checks. If the error mentions TLS or SSL, ask them to check the certificate and TLS settings used for that request.
+3. After the fix, check that the loopback test passes. Return to Shield and [run a manual scan](/components/scans/run-a-manual-scan/).
 
-If you don't know why your site can't make HTTP requests to itself, you may need to discuss this with your host. Check if they have a problem with loopback requests - i.e. your site sending a web request to your own server.
-
-If you also [run the Shield Debug Info page](/components/tools/open-debug-info/) (under the Configure section) and look under the Capabilities, this might also point to an issue. On a normal working site, you'll see that loopback requests is working fine. (see the screenshot below)
-
-[![The Capabilities list reports Yes for Can Loopback Request.](/downloads/fa44c90425f5504ce4b1.png)](/downloads/fa44c90425f5504ce4b1.png)
-
-Another example is .htaccess rule that block access to a site except from certain IP address, in which case you'll need to whitelist **your** server IP. If your web host says that they need the IP address of **our** server to whitelist, please note that:
-
-The error message about not being able to make HTTP requests to itself isn't about **our** servers and IP, it's about **yours**. Shield tries to make an HTTP request to itself - your own site. There's no reason your own server shouldn't be able to make a request to itself. So your host will probably want to know their own server IP, not ours..
-
-Additionally, if you have a CloudFlare origin cert installed, it may happen that those are not viewed as valid by WordPress since they have no CA associated with them. In that case, best is to reach out their support, because you might need to purchase a valid cert and install it.
+If your host runs WordPress cron through WP-CLI, scheduled scans can still run without a loopback request. Under **Choose scans**, check **Last ran** for each scan.

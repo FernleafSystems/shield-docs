@@ -2,17 +2,10 @@
 title: "Update a card and retry payment"
 ---
 
-If your ShieldPRO subscription renewal didn't work, the charge on your card failed, it may be that your payment details just need to be updated.
+1. Sign in to your [ShieldPRO account](https://getshieldsecurity.com/account/) and open [Subscriptions](https://getshieldsecurity.com/account/subscriptions/). Check the renewal payment status for the affected subscription. **Never retry a pending payment.**
+2. If the payment failed, choose the option to update the payment method and save your new card details.
+3. Return to **Subscriptions** and check the payment status again. If it still shows as failed and the balance is due, select the retry option once.
 
-You will need to update your credit card details and then request that the subscription attempt another charge.
+If the payment status is pending or unclear, either option is missing or the payment fails again, [contact Shield support](https://getshieldsecurity.com/support/).
 
-To do this, please follow these steps:
-
-1.  Go to your subscriptions page here:
-    
-    [https://getshieldsecurity.com/account/subscriptions/](https://getshieldsecurity.com/account/subscriptions/)
-    
-2.  Click to update payment method
-3.  Then, return to that page and click to re-attempt renewal payment
-
-If you need to reinstate the PayPal payment, please see [here](/guides/billing/reinstate-paypal-payments/).
+If you previously paid through PayPal, see [help with an existing PayPal subscription](/guides/billing/reinstate-paypal-payments/).

@@ -2,23 +2,17 @@
 title: "Fix a failed Shield update"
 ---
 
-If you're updating Shield to the newest version and it fails (you get error), that means that something has interrupted upgrading process. 
+Note the exact error and time. Check whether the site still loads. If you can't reach the dashboard, skip to the instructions for your host after step 4.
 
-The errors appear to indicate that the Shield plugin installation during the upgrade broke or was interrupted
+Check the Shield version under **Plugins → Installed Plugins**. WordPress may have restored the previous version. If the expected version is active and working, skip to the final checks.
 
-It is the **responsibility of WordPress itself** (and the webhost) to perform and complete a plugin installation or upgrade, and there's no way we can intercede to address this issue.
+**Don't delete or reset Shield to retry an update.** [You could lose local Shield data](/guides/installation/reset-shield-settings/).
 
-Some causes for failed installation and upgrade:
+1. Ask your host to check free space, server errors at the time of the update and whether WordPress can write to `wp-content/plugins/`, `wp-content/plugins/wp-simple-firewall/` and `wp-content/upgrade/`.
+2. Confirm you have a restorable backup of the site files and database. If the previous version still works, retry the update after fixing the cause.
+3. If the retry fails or files are missing or damaged, download a fresh [Shield ZIP from WordPress.org](https://wordpress.org/plugins/wp-simple-firewall/). Go to **Plugins → Add Plugin → Upload Plugin**, choose the ZIP and select **Install Now**.
+4. If WordPress says Shield is already installed, check the plugin name and version before choosing **Replace current with uploaded**.
 
--   Not enough diskspace - check using your hosting control panel that you have enough diskspace
--   Incorrect filesystem permissions - check with your control panel, or with your hosting support, that the filesystem permissions for the Shield plugin directory (/wp-content/plugins/wp-simple-firewall/) are valid and sufficient to allow upgrades through the WordPress dashboard.
+**If the upload fails or you can't reach the dashboard**, ask your host to restore Shield's files from a trusted package or backup without rolling back the database.
 
-One approach is to completely remove the plugin and then reinstall it from WordPress.org. The plugin .zip file can be downloaded directly from here:
-
-[https://wordpress.org/plugins/wp-simple-firewall/](https://wordpress.org/plugins/wp-simple-firewall/)
-
-The good thing about WordPress now is that when it does hit this sort of problem, it doesn't completely break the site allowing you to repair such things. You can safely delete the plugin and re-install it.
-
-We also recommend you to read:
-
--   [“Error Page” after updating plugins in WordPress: What’s happening and how do I get my site back up?](https://getshieldsecurity.com/blog/error-page-after-updating-plugins-wordpress/)
+Afterwards, check that the expected version is active, verify your Shield settings and test sign-in, including 2FA if enabled.

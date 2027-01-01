@@ -2,10 +2,8 @@
 title: "Request an invoice without VAT"
 ---
 
-Due to VAT rules within Europe, we must charge VAT for all digital products unless the purchaser supplies a verifiable VAT number. Shield uses your Geolocation information from your IP address to determine your location for VAT billing purposes.
+Enter your VAT number in the VAT or tax ID field at checkout. If you're unsure whether VAT applies, see [Understand taxes and VAT](/guides/billing/understand-taxes-and-vat/).
 
-In order to have VAT removed from your order, you must supply your VAT number in the checkout form at the time of purchase.
+Before paying, check that the billing name, address and country match the purchaser's details. If you need a VAT-free invoice, check that the order total includes no VAT.
 
-You will see an area to input your VAT details within the form - please use this and the system will automatically remove VAT if you supply a valid VAT number.
-
-Please note that even if you are not "from" the European Union, when you are located within the EU at the time of purchase, VAT will applied to the invoice total. The workaround for this is to wait until you're not in the EU, or use a VPN connection to your origin country to indicate to the checkout page where you're originally from.
+If the field is missing, your VAT number is rejected or the tax looks wrong, [contact Shield support](https://getshieldsecurity.com/support/) before paying. For an existing order, send support the order reference and explain what needs checking.

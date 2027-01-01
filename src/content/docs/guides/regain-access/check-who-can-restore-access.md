@@ -3,52 +3,50 @@ title: "Locked out of your own site"
 ---
 
 <a id="Are-you-the-site-owner-UT45z"></a>
+<a id="are-you-the-site-owner"></a>
 
-## Are you the site owner?
+## Who can help you get back in?
 
-If Yes - continue reading.
-
-If No - contact the owner of the site. We are not the owner of the site.  We do not manage the site. Please contact the site owner.
+- **Visitor or account holder** — Use a recovery option shown on screen or contact the site owner. Shield support can't grant access to someone else's site.
+- **Administrator** — [Match the message to the recovery steps](/guides/regain-access/regain-access-to-your-site/). Verify the account holder's identity before helping them recover access.
+- **Site owner** — Ask another authorised administrator for help first. If you're the only administrator and Shield has blocked your IP, check whether you can [use the unblock file](/guides/regain-access/use-the-unblock-file/) while protection stays on.
 
 <a id="2-FTP-or-File-Manager---what-is-it-4zSm1"></a>
+<a id="2-ftp-or-file-manager---what-is-it"></a>
+<a id="before-using-the-hosting-file-manager"></a>
 
-## 2) FTP or File Manager - what is it?
+## Before you suspend Shield
 
-Please note: When the term **FTP** is used, if you don't know what this is, you can also use a File Manager program provided by your web hosting provider.  If you don't know what that is, please contact your web host and [read this guide here](https://getshieldsecurity.com/blog/wordpress-file-structure/).
+**Suspending Shield affects everyone.** Using `forceoff` pauses normal activity and request logging without resetting your settings. Record the error and time. Use these emergency steps only if no administrator can sign in and the [steps for your problem](/guides/regain-access/regain-access-to-your-site/) haven't worked.
+
+If Site Lockdown is intentional, leave it in place. Contact the person managing it or use a connection already allowed through.
+
+Open your hosting file manager or connect by SFTP. Find the Shield folder for the affected site, usually `wp-content/plugins/wp-simple-firewall/`. Ask your host for help if you can't identify or edit it.
 
 <a id="3-Now-continue-if-you-are-the-site-owner-and-you-know-what-FTPFile--GP9gL"></a>
+<a id="3-now-continue-if-you-are-the-site-owner-and-you-know-what-ftpfile-manager-is"></a>
 
-## 3) Now continue if you are the site owner and, you know what FTP/File Manager is
+## Temporarily suspend Shield restrictions
 
-Use of this plugin assumes that you have **full administrator rights to this site**, and this include FTP access.
-
-FTP is the ultimate administrator access and should anything ever go wrong with your site, FTP is often the only (best) way to fix it.
-
-In this way, if you ever get locked out of your own site as a result of this plugin, for whatever reason, you can forcefully turn off all restrictions made by it.
-
-To do this:
-
-1.  Log into your FTP space for this website - [we recommend FileZilla](https://filezilla-project.org/download.php?type=client).
-2.  Browse to the plugin folder:  ..../wp-content/plugins/**wp-simple-firewall**/
-3.  Create or upload a file called (exactly) :  **forceoff**
-
-[![FTP client creating an empty forceoff file in the Shield plugin folder](/downloads/67909af8dcee4459d22b.gif)](/downloads/67909af8dcee4459d22b.gif)
-
-> **Please note** the file has no extension, such as, for example, .txt, .php, .anything.
-
-Then, reload the site and it will automatically switch off all plugin features.
-
-If for some reason this doesn't work for you, you can simply rename the plugin folder to anything else and WordPress will disable the plugin completely.
-
-**Important**
-
--   Creating "forceoff" file will just temporarily disable processing of any security rules. It doesn't change any settings, it just doesn't enforce them.
--   Once you create it, please log into your site, change the settings (solve the problem), and then remove the "forceoff" file. If you remove the file before changing settings, the problem will return.
-
-You can also automatically remove the "forceoff" file from the inside of your WordPress site. Just look for the notification at the top of the Shield admin area and click _Delete 'forceoff' File_ link, as shown in the screenshot below.
+1. In the Shield plugin folder itself, create an empty file named exactly `forceoff` with no extension. Leave the plugin active.
+2. Open `wp-login.php` and sign in with your WordPress credentials. If the same block page appears, clear the cached copy of that page on the site and in your browser, then reload. Once you're in, correct the cause of the lockout. Otherwise, you may be locked out again when protection resumes.
+   - **Lost phone** — [Register your replacement app](/components/2fa/remove-google-authenticator/#remove-the-app-from-your-account). Test sign-in after removing `forceoff`.
+   - **Missing 2FA email** — Check your address in **Users → Profile**. Set up another 2FA method or [save a backup code](/guides/regain-access/sign-in-with-a-2fa-backup-code/#create-a-backup-code-while-signed-in) before removing `forceoff`. Restore protection before working with your host to trace missing emails.
+   - **Hidden login** — Save the address shown under **Configure → Hide Login** for your next sign-in.
+   - **IP block** — Under **Investigate → IP Rules**, check the address and range. Remove only a confirmed mistaken block.
+   - **Unintended Site Lockdown** — Open **Configure → Site Lockdown**. If you confirm the site should be open, select **Turn off lockdown** and clear the page cache.
+3. **Remove `forceoff` immediately, even if sign-in failed.** Delete it in the file manager or select **Delete 'forceoff' File** in Shield's warning. Check the folder to confirm the file is gone.
 
 [![Warning that Shield protection is off with a link to delete the forceoff file](/downloads/91cc0f7750e8738e1ea7.jpg)](/downloads/91cc0f7750e8738e1ea7.jpg)
 
-We also recommend you to read
+<a id="if-shield-wont-load"></a>
 
--   [I'm blocked/blacklisted by the Shield. How to unblock and prevent this](/guides/regain-access/clear-an-ip-block-and-prevent-repeats/)
+## If forceoff doesn't help
+
+If you still can't reach WordPress, you or your host can temporarily rename the Shield folder. This stops the plugin loading. Record the original name first. Test once, then **restore the original name immediately, even if sign-in failed**. Check **Plugins** in WordPress and reactivate Shield if necessary. If sign-in worked only while the folder was renamed, contact your host or Shield support.
+
+## Confirm protection and access
+
+Check that Shield is active, protection is enabled and the warning has cleared. Restore any settings you changed for testing. Keep your session open while you sign in from a private window without an IP bypass. Confirm that expected protections work, including email verification if you rely on it.
+
+If you still can't sign in or confirm protection is back on, contact your host straight away.

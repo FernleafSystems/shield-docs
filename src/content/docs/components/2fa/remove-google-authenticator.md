@@ -2,28 +2,21 @@
 title: "Remove Google Authenticator"
 ---
 
-Sometimes a user of a website will lose their [Google Authenticator](/components/2fa/google-authenticator-overview/) information and not be able to log into the site.
+Lost your phone? When asked to verify your login, try another registered method or [use a saved backup code](/guides/regain-access/sign-in-with-a-2fa-backup-code/). If neither works, ask an administrator to [help you recover your account](#help-a-locked-out-user). If you're the only administrator, follow the [site owner recovery steps](/guides/regain-access/check-who-can-restore-access/).
 
-This can happen if a user loses or resets their phone, for example.
+## Remove the app from your account
 
-**Important**: Before you can perform the steps outlined here, you must ensure that the [Google Authenticator system for your WordPress site is enabled](/components/2fa/enable-totp-apps/).
+1. Open **Users → Profile** or **Profile** and find **Multi-Factor Authentication**. If your site uses a separate setup page, choose **Login Security** under **Users** or **Profile**.
+2. Next to **TOTP Authenticator Apps**, select **Remove** and confirm. This affects your account only.
+3. To change phones, select **Set up authenticator app**. Scan the new QR code with your replacement app, enter its six-digit code and select **Verify**.
+4. Test sign-in in a private window before closing your original session. If you used a backup code, generate and save a replacement.
 
-The primary way to disable Google Authenticator for your user account is to disable it directly from your WordPress user profile.
+If the app controls are missing, ask your administrator to check **Configure → Users → Two-factor authentication → TOTP Authenticator Apps**.
 
-To do this, log into your site and go to Users > Your Profile > and click to remove Google Authenticator.
+## Help a locked-out user
 
-Once you do this, Google Authenticator will be removed (disabled) from your user profile.
+**Verify the person's identity through a trusted channel first.** Use this reset only if they can't sign in another way and are ready to set up 2FA again. It removes all active 2FA methods for that account, including any active backup code. If their role requires email verification, it still applies. Check that they can access that mailbox before proceeding.
 
-You will also get a message that this was removed from your user account. (see the screenshot below)
-
-[![A confirmation in the WordPress profile says Google Authenticator was removed.](/downloads/bb84c69a9fd4ca1c4054.jpg)](/downloads/bb84c69a9fd4ca1c4054.jpg)
-
-**Important**: If for some reason this doesn't work for you, please follow the [guide outlined in the article here](/components/2fa/reset-google-authenticator/).
-
-A 3rd alternative is to delete your User meta data for the Shield plugin. This is an advanced technique and not generally recommended.
-
-1.  Use a database management tool such as phpMyAdmin (it comes with most hosting accounts)
-2.  Locate the table "usermeta"
-3.  Search the table for the entries where the "meta\_key" name is "icwp-wpsf-meta".
-4.  There may be more than 1. Locate the entry that corresponds to the User ID of your WordPress user account.
-5.  Delete this row of the database.
+1. Sign in as a WordPress administrator authorised to manage Shield. Enter the Security Admin PIN if asked. Open **Users → All Users** and edit the affected account.
+2. Under **Multi-Factor Authentication**, check you have the right account, then select **Remove All MFA Providers From This User Profile** and confirm. If the section is missing, check that **WP User Profile Page** is selected under **Configure → Users → Advanced options → 2FA User Config Page**.
+3. Have the user sign in immediately, complete any required email verification and set up the replacement app. If backup codes are enabled, have them [save a new one](/guides/regain-access/sign-in-with-a-2fa-backup-code/#create-a-backup-code-while-signed-in). Ask them to test sign-in with 2FA before closing their session.

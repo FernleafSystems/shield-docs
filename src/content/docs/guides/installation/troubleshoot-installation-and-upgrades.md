@@ -2,47 +2,20 @@
 title: "Troubleshoot installation and upgrades"
 ---
 
-When WordPress installs a plugin, it does the following:
+Note the exact WordPress message, plugin name and time. Check **Plugins → Installed Plugins** for the installed version and whether the plugin is active.
 
-1.  Downloads the ZIP archive files
-2.  Stores the ZIP file in a temporary location
-3.  Unpacks the ZIP file
-4.  Removes existing plugin directory if it's an upgrade
-5.  Copy/Move all files from the unpacked ZIP to the plugin directory
-6.  Deletes any temporary files.
+## What could interrupt the upgrade/install process?
 
-That's a lot of steps, and responsibility for performing all of these steps correctly is up to WordPress itself, and the web hosting server.
+WordPress needs to download, unpack and write the plugin files. A failed download, insufficient disk space, file permissions or a server timeout can interrupt the process. Ask your host to check free space, write permissions on `wp-content/plugins/` and `wp-content/upgrade/`, and the server logs for the recorded time.
 
-The plugin itself being installed, cannot alter or adjust this process.
+## What are the consequences of an interrupted plugin install?
 
-If the operate is interrupted at any stage, then your site could be left in a very unpredictable state.
+If you were updating an existing plugin, WordPress may have restored the previous version. If files are missing, the plugin or the site may fail to load. Check both the public site and WordPress admin before retrying.
 
-## What Could Interrupt The Upgrade/Install Process?
+## What to do with a corrupted plugin install?
 
-A number of different things could break this process, e.g.:
+Preserve the error details and confirm you have a restorable backup of the files and database. If a fatal error blocks dashboard access, check the site administrator's email for a WordPress Recovery Mode link. If the link is missing or you still can't sign in, ask your host to restore the affected plugin's files from a trusted ZIP or backup.
 
-1) The server that serves the ZIP file could have issues and provide an incomplete ZIP file.
+For Shield, [repair the failed update](/guides/installation/fix-a-failed-shield-update/) without deactivating the plugin. Deactivating Shield with **Delete Plugin Settings** enabled can erase local data.
 
-2) Your web hosting server might have limited disk space available and download and/or unpacking the ZIP file may fail as it can't write the new files to disk.
-
-3) Disk permission on the original plugin directory (if it exists) could restrict file deletion or creation of a new plugin folder.
-
-4) If as outlined in scenario (1) an incomplete ZIP file is downloaded, the plugin that is copied to the plugin directory may be incomplete and you're left with essentially an invalid plugin with missing files.
-
-5) Most webhosts have an execution timeout limit, of around 15 seconds. If your webhost is under strain and processing is slowed and the plugin is sufficiently large, copying the files to the new plugin directory could get interrupt part-way through the process leaving you with an incomplete plugin installation (this is quite common!)
-
-## What Are The Consequences of an Interrupted Plugin Install?
-
-Depending on where in the process the installation was interrupted, you'll be left with a plugin that is incomplete and is likely to cause fatal errors when WordPress loads.
-
-There is no way to mitigate this problem, except to have a high performing webhost, or one that doesn't have a low execution timeout limit.
-
-## What To Do With A Corrupted Plugin Install?
-
-If it's causing fatal errors, WordPress' built-in protection may alleviate this and let you run in a recovery mode.
-
-Failing that, you'll need to access your WordPress file system using a filemanager or FTP.
-
-You'll need to delete the plugin and attempt and reinstallation.
-
-Failing that again, you'll want to use a file manager and manually upload the plugin files to your site.
+For other plugins, follow the developer's reinstall instructions. If you can't use the dashboard, use your host's file manager or FTP to replace the affected plugin's files from a fresh ZIP.

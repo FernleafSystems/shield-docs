@@ -2,9 +2,7 @@
 title: "Migrate from Wordfence"
 ---
 
-Switching from Wordfence to Shield Security is straightforward and ensures your site remains protected.
-
-This guide will walk you through a smooth migration from your existing Wordfence setup to ShieldPRO, highlighting the matching features and steps to ensure Shield is configured the same way, with links to helpdesk articles for easy implementation.
+Use this reference to compare Wordfence features with ShieldPRO. Settings and exceptions can have different effects. Back up the files and database, save your logs and test the switch on a staging site first. Keep a working administrator session and a recovery route while you check sign-in and critical services.
 
 <a id="Wordfence-Feature-Firewall-QsX0I"></a>
 
@@ -16,7 +14,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 1.  **ShieldPRO**
 > 
-> Bots & IP Rules > use the [**Create New IP Rule form**](/components/ip-blocking/investigate-ip-rules/) to add IP(s) to the bypass list
+> After verifying the address and confirming it needs a bypass, open **Investigate → IP Rules → [Create New IP Rule](/components/ip-blocking/investigate-ip-rules/)** and select **Add To Whitelist**.
 
 * * *
 
@@ -26,7 +24,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 2.  **ShieldPRO**
 > 
-> **Shield automatically whitelists services** like Sucuri, Facebook, ManageWP, etc.
+> Shield can recognise requests from trusted services automatically. Test each service and check the logs for a block before adding an exception.
 > 
 > If you need to whitelist a specific service, you can always [reach out to us directly here](/start-here/getting-help/contact-shieldpro-support/).
 
@@ -38,7 +36,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 3.  **ShieldPRO**
 > 
-> Firewall Zone > enable [**Request Firewall Options**](/components/firewall/request-filtering-options/)
+> Review the [built-in checks](/components/firewall/request-filtering-options/) under **Configure → Attacks → [Firewall rules](/components/firewall/firewall-overview/)**.
 
 * * *
 
@@ -48,9 +46,9 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 4.  **ShieldPRO**
 > 
-> Security Zones > configure [**Bots & IPs Zone options**](/components/ip-blocking/bots-and-ips-overview/)
+> **Configure → Attacks → [CrowdSec](/components/bot-detection/crowdsec-integration/)** controls how Shield handles IPs on the CrowdSec blocklist.
 > 
-> Also [**use Bots & IP Rules tool**](/components/ip-blocking/investigate-ip-rules/) to review blocked IPs in the real-time.
+> Review blocked IPs under **Investigate → [IP Rules](/components/ip-blocking/investigate-ip-rules/)**.
 
 * * *
 
@@ -60,7 +58,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 5.  **ShieldPRO**
 > 
-> Security Zones > configure [**Bots & IPs Zone options**](/components/ip-blocking/bots-and-ips-overview/)
+> **Configure → Login → Password guessing** controls how Shield handles failed logins. Set the **Offense Limit** under **Configure → Attacks → [Automatic IP blocking](/components/ip-blocking/bots-and-ips-overview/)**.
 
 * * *
 
@@ -70,7 +68,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 6.  **ShieldPRO**
 > 
-> Users Zone > configure [**Password Policies options**](/components/users-and-sessions/)
+> **Configure → Users → [Passwords](/components/users-and-sessions/)**
 
 * * *
 
@@ -80,7 +78,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 7.  **ShieldPRO**
 > 
-> Firewall Zone > configure [**WordPress Obscurity** **& API & XML-RPC options**](/components/firewall/firewall-overview/)
+> **Configure → Login → Password guessing → [Block Username Fishing](/components/wordpress-apis/wordpress-obscurity-options/)** covers only the `?author=N` scans in this list.
 
 * * *
 
@@ -90,7 +88,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 8.  **ShieldPRO**
 > 
-> Shield automatically gathers and shares data through its [**ShieldNET: WordPress Network Threat Intelligence**](https://getshieldsecurity.com/blog/shieldnet-wordpress-network-threat-intelligence/).
+> Shield uses [ShieldNET](/components/general-settings/shieldnet/) for [threat intelligence](https://getshieldsecurity.com/blog/shieldnet-wordpress-network-threat-intelligence/). There's no equivalent participation switch.
 
 * * *
 
@@ -100,7 +98,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 9.  **ShieldPRO**
 > 
-> Firewall Zone > configure [**Rate Limiting options**](/components/firewall/traffic-rate-limiting/)
+> **Configure → Attacks → [Rate limiting](/components/firewall/traffic-rate-limiting/)**
 
 * * *
 
@@ -110,7 +108,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 10.  **ShieldPRO**
 > 
-> Bots & IPs > Auto Blocking Rules > add URL(s) to the [**Request Path Whitelist field**](/components/ip-blocking/allow-request-paths/)
+> Shield has no setting for allowlisting 404 URLs. Don't copy these URLs into the [Request Path Whitelist](/components/ip-blocking/allow-request-paths/). It can also affect other requests and child paths.
 
 * * *
 
@@ -120,7 +118,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 11.  **ShieldPRO**
 > 
-> Firewall Zone > add parameter(s) to the [**Whitelist Parameters field**](/components/firewall/)
+> Under **Configure → Attacks → Advanced options**, [**Whitelist Parameters**](/components/firewall/page-and-parameter-exceptions/) lets you exclude a blocked field from firewall checks on the affected page. Test the exception.
 
 <a id="Wordfence-Feature-Scan-RdEpg"></a>
 
@@ -132,9 +130,9 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 1.  **ShieldPRO**
 > 
-> Scans Zone > [**configure all Scans options**](/components/scans/scans-overview/)
+> **Configure → [Scans](/components/scans/scans-overview/)**
 > 
-> Also [**use Scans section**](/components/scans/guide-to-all-scans/) to review scan results.
+> Review [scan findings](/components/scans/guide-to-all-scans/) in the **Actions Queue**.
 
 <a id="Wordfence-Section-Tools-xq8Cq"></a>
 
@@ -146,9 +144,9 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 1.  **ShieldPRO**
 > 
-> Activity Logs > configure [**Request Logging options**](/components/logs/request-logging-overview/)
+> Use **Investigate → [Web Request Log](/components/logs/review-http-requests/)** for recorded requests. Check your [request logging settings](/components/logs/request-logging-overview/).
 > 
-> Also use [**Live HTTP Log Viewer**](/components/logs/live-traffic/) to view your site live traffic logs.
+> See **Investigate → [Live Traffic](/components/logs/live-traffic/)** for new requests.
 
 * * *
 
@@ -158,9 +156,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 2.  **ShieldPRO**
 > 
-> Configure [**WP Activity Log options**](/guides/discontinued/activity-log-options/)
-> 
-> Also use [**WP Activity Log Viewer**](/components/logs/review-site-activity/) to view your site activity logs.
+> Open **Investigate → [WP Activity Log](/components/logs/review-site-activity/)** for recorded events. Check [log retention](/components/logs/#how-long-shield-keeps-logs) before you need evidence.
 
 * * *
 
@@ -170,9 +166,9 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 3.  **ShieldPRO**
 > 
-> Use manual [**IP Info / Bot Or Not tool**](https://getshieldsecurity.com/tools/bot-or-not/)
+> In **Investigate IP → Overview**, select **Query IP Whois** under **IP Identity**.
 > 
-> This is also automatically integrated into IP Analysis dialog > [**ShieldNET IP Reputation Score**](/components/general-settings/shieldnet/).
+> [Bot Or Not](https://getshieldsecurity.com/tools/bot-or-not/) and **Local Reputation** are separate from Whois.
 
 * * *
 
@@ -182,7 +178,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 4.  **ShieldPRO**
 > 
-> Tools > configure [**Import/Export feature**](/guides/import-export/)
+> **Configure → [Import / Export](/guides/import-export/)** transfers Shield settings. It can't import Wordfence settings.
 
 * * *
 
@@ -192,7 +188,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 5.  **ShieldPRO**
 > 
-> Tools > review [**Debug Info**](/components/tools/open-debug-info/)
+> **Configure → [Debug Info](/components/tools/open-debug-info/)**
 
 <a id="Wordfence-Feature-Login-Security-rs6kM"></a>
 
@@ -204,7 +200,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 1.  **ShieldPRO**
 > 
-> Login Security Zone > configure [**2FA: OTP & Passkeys options**](/components/login-protection/login-security-overview/)
+> Users must enrol separately in [Shield 2FA](/components/login-protection/login-security-overview/). Test administrator sign-in and recovery before disabling Wordfence 2FA.
 
 * * *
 
@@ -214,7 +210,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 2.  **ShieldPRO**
 > 
-> Login Security Zone > configure [**2FA Remember Me option**](/components/2fa/remember-me/)
+> **Configure → Users → Advanced options → [2FA Remember Me](/components/2fa/remember-me/)**
 
 * * *
 
@@ -224,9 +220,9 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 3.  **ShieldPRO**
 > 
-> Firewall Zone > use [**Disable XML-RPC option**](/components/wordpress-apis/xml-rpc-and-rest-api-settings/)
+> Under **Configure → Attacks → XML-RPC and REST API**, [**Disable XML-RPC**](/components/wordpress-apis/xml-rpc-and-rest-api-settings/) blocks XML-RPC methods beyond sign-in. Check which integrations use XML-RPC before enabling it and test them afterwards.
 > 
-> Also [review XML-RPC Access setting](/components/bot-detection/probing-bots/) under the Bots & IPs Zone > Bot Actions.
+> **Configure → Attacks → Bot signals → [XML-RPC Access](/components/bot-detection/probing-bots/)** sets the response to XML-RPC requests separately.
 
 * * *
 
@@ -236,7 +232,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 4.  **ShieldPRO**
 > 
-> Tools > Integrations > 3rd Party User Forms Bot Checking > select [**WooCommerce**](/components/integrations/bot-checks-for-custom-forms/) from the list
+> Under **Configure → Login → Bot protection on forms**, select [**WooCommerce**](/components/integrations/bot-checks-for-custom-forms/) in **User Forms Bot Detection**. This checks forms for bots. Set up 2FA separately.
 
 * * *
 
@@ -246,7 +242,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 5.  **ShieldPRO**
 > 
-> Use the Shield's [**Custom 2FA Management Shortcode**](/components/2fa/embed-2fa-controls/)
+> Use Shield's [**Custom 2FA Management Shortcode**](/components/2fa/embed-2fa-controls/)
 
 * * *
 
@@ -256,7 +252,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 6.  **ShieldPRO**
 > 
-> Bots & IPs Zone > configure [**silentCAPTCHA AntiBot Technology options**](/components/bot-detection/)
+> **Configure → Attacks → [silentCAPTCHA](/components/bot-detection/)**
 
 * * *
 
@@ -266,7 +262,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 7.  **ShieldPRO**
 > 
-> Bots & IP Rules > use [**Create New IP Rule form**](/components/ip-blocking/investigate-ip-rules/) to add IP(s) to the bypass list
+> Avoid copying a login exception to the [IP bypass list](/components/ip-blocking/investigate-ip-rules/). It can exempt the address from other security checks too.
 
 * * *
 
@@ -276,7 +272,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 8.  **ShieldPRO**
 > 
-> Dashboard > Plugin Defaults > use [**Delete Plugin Settings option**](/guides/installation/reset-shield-settings/)
+> Shield has no equivalent for deleting login data alone. **Leave Delete Plugin Settings off** under **Configure → Shield → Advanced options**. Deactivating Shield with it enabled can [erase local Shield data](/guides/installation/reset-shield-settings/), including logs, IP rules, sync records and every user's Shield 2FA details.
 
 <a id="Wordfence-Global-Options-H1ckv"></a>
 
@@ -289,9 +285,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 > 1.  **ShieldPRO**
 > 
 > **ShieldPRO License Management section**
-> 
-
-> 
+>
 > Please also read how to [activate your ShieldPRO license](/start-here/shieldpro/activate-a-license/).
 
 * * *
@@ -302,7 +296,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 2.  **ShieldPRO**
 > 
-> Dashboard > Plugin Defaults > configure [**Self AutoUpdate option**](/components/general-settings/shield-automatic-updates/)
+> **Configure → Shield → Advanced options → [Self AutoUpdate](/components/general-settings/shield-automatic-updates/)**
 
 * * *
 
@@ -312,7 +306,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 3.  **ShieldPRO**
 > 
-> Reports > use [**Report Email option**](/components/reports/reports-overview/)
+> **Reports → Reporting & Alerts Configuration → Email notifications → [Report Email](/components/reports/reports-overview/)**
 
 * * *
 
@@ -322,7 +316,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 4.  **ShieldPRO**
 > 
-> Dashboard > Plugin Defaults > select your IP source from the [**IP Source drop-down list**](/components/general-settings/visitor-ip-detection/)
+> **Configure → Shield → General → [IP Source](/components/general-settings/visitor-ip-detection/)**
 
 * * *
 
@@ -332,7 +326,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 5.  **ShieldPRO**
 > 
-> Dashboard > Plugin Defaults > enable/disable [**In-Plugin Notices option**](/components/general-settings/shield-settings/)
+> **Configure → Shield → General → [In your dashboard](/components/general-settings/shield-settings/) → Non-essential notices**
 
 * * *
 
@@ -342,7 +336,7 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 6.  **ShieldPRO**
 > 
-> Reports > configure [**Alert, info & Instant Alerts options**](/components/reports/reports-overview/)
+> Under **Reports → Reporting & Alerts Configuration → Email notifications**, set the [**Security summary** schedule](/components/reports/reports-overview/) and choose a [**Security alerts** profile](/components/reports/alert-options/).
 
 * * *
 
@@ -352,15 +346,6 @@ This guide will walk you through a smooth migration from your existing Wordfence
 
 > 7.  **ShieldPRO**
 > 
-> Users Zone > User Session Management > configure [**Admin Login Notification Email option**](/components/users-and-sessions/login-notifications/)
+> Under **Reports → Reporting & Alerts Configuration → Email notifications**, select **Customise alerts** and turn on [**Admin Login**](/components/users-and-sessions/login-notifications/).
 
-While we've highlighted equivalent features between Wordfence and Shield Security, it’s worth noting that Shield offers many additional features not available in Wordfence (r[eview the comparison list here](https://getshieldsecurity.com/compare/shield-vs-wordfence-premium/)). For a complete overview of Shield’s capabilities,
-
-1.  explore the full feature set within the plugin or [visit our knowledge base here](/) ; or
-2.  [reach out to us directly](/start-here/getting-help/contact-shieldpro-support/) ; we are available 24/7 for you.
-
-  
-
-**Note**: All attempts have been made to ensure the information provided is as accurate as possible. There may be unintentional errors in this and if this is the case, at any time we receive notice of a correction, the information will be updated as soon as possible.
-
-This information was last updated: 12th December 2024.
+See the [feature comparison](https://getshieldsecurity.com/compare/shield-vs-wordfence-premium/), [browse the knowledge base](/) or [contact Shield support](/start-here/getting-help/contact-shieldpro-support/).

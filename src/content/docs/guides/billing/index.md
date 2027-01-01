@@ -3,7 +3,7 @@ title: Billing
 description: Check ShieldPRO payment methods, subscription renewals, tax and invoices.
 ---
 
-If a renewal failed, choose the card or PayPal guide. For your accounts, check how to download an invoice and when VAT applies.
+If a renewal failed, check the payment status in your [ShieldPRO account](https://getshieldsecurity.com/account/) before retrying. For an unexpected charge, [contact Shield support](https://getshieldsecurity.com/support/).
 
 ## Purchases and tax
 
@@ -16,7 +16,7 @@ If a renewal failed, choose the card or PayPal guide. For your accounts, check h
 - [Check automatic renewal](/guides/billing/check-automatic-renewal/)
 - [Change billing currency](/guides/billing/change-billing-currency/)
 - [Update a card and retry payment](/guides/billing/update-a-card-and-retry-payment/)
-- [Reinstate PayPal payments](/guides/billing/reinstate-paypal-payments/)
+- [Help with an existing PayPal subscription](/guides/billing/reinstate-paypal-payments/)
 
 ## Invoices
 

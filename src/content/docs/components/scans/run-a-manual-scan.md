@@ -2,12 +2,16 @@
 title: "Run a manual scan"
 ---
 
-To do this, you must be logged-in as an Administrator user.  
-  
-Simply add the following your home page URL:
+1. Sign in as a WordPress administrator and open **Shield → Actions Queue → Run scans**. If you see recent results, select **Scan again** to choose a new scan.
+2. Under **Choose scans**, keep at least one scan selected. An unavailable scan may be turned off or require ShieldPRO.
+3. For **WordPress Filesystem Scan**, only the highlighted areas are enabled. Select **Configure which file areas are scanned** to change them. Saving reloads the page and reselects all available scans. Deselect any you don't need.
+4. Leave **Clear Ignore Flags** off unless you want to bring back previously ignored findings for the selected scans. Select **Run Scans Now**. Follow progress under **Scanning**.
+5. Under **Results**, check each scan and read any warnings, even if there are no findings. Open the **Actions Queue** to [review findings](/guides/scan-results/).
 
-> ?force\_checksumscan=1
+If you return later, check **Last ran** for each scan under **Choose scans**. It shows the last completed run, which may be older than your latest attempt.
 
-and go...
+## If the scan won't start or finish
 
-Once the page has finished loading, the scan will have completed.  There will be no notice and no user feedback - if there are files found/repaired, you will receive an email as normal.
+- **This site can't connect to itself** — Select **Open Site Health** and [check the loopback error](/guides/scan-results/fix-failed-loopback-requests/).
+- **Scan progress couldn't be updated** — Select **Refresh**. The scan may still be running.
+- **Scan failed** — Note the error and select **Try again**. If it fails again, give your host or [Shield support](https://getshieldsecurity.com/support/) the error, scan name and time.
