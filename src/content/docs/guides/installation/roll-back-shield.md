@@ -17,4 +17,6 @@ You don't need to deactivate or delete Shield to install the ZIP. [Deactivating 
 5. Check that WordPress shows Shield and the intended version, then choose **Replace current with uploaded**. If WordPress doesn't offer that choice, stop and ask your host for help.
 6. Confirm the installed version is active. Test the affected feature, sign-in and 2FA. Check your settings, protection and ShieldPRO licence if applicable.
 
-Once you have tested and installed a fixed release, restore your previous **Self AutoUpdate** setting if you changed it. If the rollback fails, use the backup with your host's help.
+If the rollback fails, use the backup with your host's help.
+
+Once you have tested and installed a fixed release, restore your previous **Self AutoUpdate** setting if you changed it.

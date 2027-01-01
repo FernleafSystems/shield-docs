@@ -21,4 +21,4 @@ Leaving **Report Email** blank doesn't turn off email. Shield uses the site admi
 
 Shield holds scheduled summaries and alerts about scan findings, File Locker changes and hidden plugins until you choose an address or **24 hours have passed since installation**. Other admin notifications can go out immediately.
 
-After the hold ends, Shield sends pending alerts the next time it processes them. If the field is still blank, they go to the site administration address.
+After the hold ends, Shield checks hourly and emails any summary that's due and any scan findings you haven't been alerted to. Held File Locker and hidden plugin alerts are sent separately. These emails all rely on WordPress scheduled tasks, so they may not arrive straight away. If **Report Email** is still blank, they go to the site administration address.

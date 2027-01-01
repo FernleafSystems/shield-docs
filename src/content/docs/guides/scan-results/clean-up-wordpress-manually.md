@@ -13,7 +13,7 @@ Use these steps for routine maintenance. **If you suspect a break-in**, stop bef
 
 In **Shield → Configure → Scans → File scanning**, enable the [WordPress File Scanner](/components/scans/automatic-file-scanner/). Under **File Scan Areas**, select **WordPress core**. Add **Plugins** and **Themes** if your ShieldPRO plan includes them. **PHP malware** is a separate check.
 
-Save your changes and [run a WordPress Filesystem Scan](/components/scans/run-a-manual-scan/). Review the findings in **Actions Queue**. You can still compare files manually for areas your plan doesn't cover.
+Save your changes and [run a WordPress Filesystem Scan](/components/scans/run-a-manual-scan/). Review the findings in **Actions Queue**. In Step 2, start with plugins and themes that have findings or weren't scanned. In Step 3, check any core findings and compare your WordPress root folder.
 
 <a id="Step-1-Clean-up-your-plugins-and-themes-files-KidWK"></a>
 <a id="step-1-clean-up-your-plugins-and-themes-files"></a>
@@ -21,7 +21,7 @@ Save your changes and [run a WordPress Filesystem Scan](/components/scans/run-a-
 ## Step 2: Check plugin and theme files
 
 1. Identify the plugin or theme, its installed version and any customisations. Check whether the site depends on it, including whether a child theme needs its parent.
-2. Download the ZIP for that version from WordPress.org or the original developer. Extract it away from the live site. Open the extracted folder and a copy of the installed folder in a folder comparison tool. Review extra files, missing files and changes at matching paths. If you can't obtain the original, ask the developer to check your copy.
+2. Download the ZIP for that version from WordPress.org or the original developer. Extract it away from the live site. Open the extracted folder and a copy of the installed folder in a folder comparison tool. Review extra files, missing files and changes at matching paths. Ask the developer whether extra files are needed. For any that aren't, follow Step 3, item 3. If you can't obtain the original, ask the developer to check your copy.
 3. Take clean copies of the files that need restoring from the ZIP. For widespread damage, use the entire clean plugin or theme folder. Have the developer merge verified customisations and preserve site data first. On staging, replace the affected files or folder at the same paths. Uninstalling a plugin can remove its data.
 
 <a id="Step-3-Clean-up-your-WordPress-Core-files-and-folders-GMH6_"></a>

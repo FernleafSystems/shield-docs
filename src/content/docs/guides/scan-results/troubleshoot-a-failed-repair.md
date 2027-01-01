@@ -17,8 +17,8 @@ For both plugins and themes, Shield also needs a checksum for that file in its l
 ## If repair fails or the warning returns
 
 1. Get the installed version from WordPress.org or the publisher. If the path is absent from the package, leave the finding open and ask the publisher or your developer to identify the file. If both copies exist, compare the entire file. If the publisher changed a file without updating the version number, earlier and later downloads can differ. Ask the publisher to verify any unexplained difference before acting.
-2. If the publisher confirms your exact file is genuine for that version and path, keep it. If you've [verified a false positive](/guides/scan-results/review-false-positives/), you can select **Ignore** for that file. This can hide later changes at the same path.
-3. If the file needs replacing and repair failed, ask your host to check whether the site can retrieve the original and write it to the correct location. Preserve any legitimate customisations before using **Repair** again.
+2. If the files match, or the publisher confirms your exact file is genuine for that version and path, don't replace it. If you've [verified a false positive](/guides/scan-results/review-false-positives/), you can select **Ignore** for that file. This can hide later changes at the same path.
+3. If the file needs replacing and repair failed, ask your host to check whether the site can retrieve the original and write it to the correct location. If repair succeeded but the file has changed again, ask your host or developer to find and fix the cause. Once the problem is fixed, preserve any legitimate customisations and use **Repair** again.
 4. After replacement, verify the file against the trusted copy, test the site and [run a new scan](/components/scans/run-a-manual-scan/) with the affected area enabled.
 
 If the warning persists or the publisher confirms a false positive, give [Shield support](https://getshieldsecurity.com/support/) the version, relative path, error and comparison result.

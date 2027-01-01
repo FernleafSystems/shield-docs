@@ -18,7 +18,7 @@ When a value matches an enabled firewall rule, Shield can stop that request. A s
 
 ## How to stop Shield Firewall block
 
-If other pages still open, note the time, action and message. Visitors should give these details to the site owner. If you can't access the site at all, [check the recovery steps for your message](/guides/regain-access/regain-access-to-your-site/).
+If other pages still open, note the time, action and message. Visitors should give these details to the site owner. If other pages open but you can't sign in to manage the site, [follow the lockout steps below](#you-are-locked-out-as-the-result-of-firewall-what-should-you-do). If you can't access the site at all, [check the recovery steps for your message](/guides/regain-access/regain-access-to-your-site/).
 
 <a id="Step-1-Go-to-your-WP-Activity-Log-rKBuC"></a>
 

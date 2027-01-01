@@ -10,7 +10,11 @@ WordPress needs to download, unpack and write the plugin files. A failed downloa
 
 ## What are the consequences of an interrupted plugin install?
 
-If you were updating an existing plugin, WordPress may have restored the previous version. If files are missing, the plugin or the site may fail to load. Check both the public site and WordPress admin before retrying.
+If you were updating an existing plugin, WordPress may have restored the previous version. If files are missing, the plugin or the site may fail to load. Before retrying, check the public site, WordPress admin and the installed version:
+
+- **The site and admin load, and the expected version is installed:** don't retry. Activate the plugin if needed and check that it works.
+- **The site and admin load, but the previous version is still installed or a new plugin isn't listed:** fix the cause (see above), confirm you have a restorable backup, then retry.
+- **The site or admin fails to load, the plugin doesn't work or a retry fails:** [follow the repair steps](#what-to-do-with-a-corrupted-plugin-install).
 
 ## What to do with a corrupted plugin install?
 

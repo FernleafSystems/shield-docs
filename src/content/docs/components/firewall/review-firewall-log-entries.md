@@ -19,7 +19,7 @@ The options are as follows:
 1. Open **Investigate → [WP Activity Log](/components/logs/review-site-activity/)** and search for `firewall`. Find a **Firewall Block** event at the time of the request and check the IP address.
 2. Open **Meta** to check the request path. Note the rule, pattern, parameter name and value in the event message. If it names a custom rule and lists `path` as the parameter, review that rule in **Custom Rules Manager**.
 3. **Leave unexplained requests blocked.** If a known action fails, repeat it safely on staging without a Shield bypass and check for a matching event. Don't replay suspicious input from the log.
-4. Only consider a [page and parameter exception](/components/firewall/page-and-parameter-exceptions/) for a confirmed false positive in a built-in check. Find **Whitelist Parameters** under **Configure → Attacks → Advanced options**.
+4. Only consider a [page and parameter exception](/components/firewall/page-and-parameter-exceptions/) for a confirmed false positive in a built-in check. Find **Whitelist Parameters** under **Configure → Attacks → Advanced options**. [Example #5](#Example-5-OneQb) shows how to add, test and remove an exception.
 
 [![Advanced options under Attacks highlight the firewall Whitelist Parameters field.](/downloads/f3a4ed969c9692c50da4.jpg)](/downloads/f3a4ed969c9692c50da4.jpg)
 

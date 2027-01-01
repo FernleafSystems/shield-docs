@@ -30,7 +30,7 @@ Before copying files, put these safeguards in place. Ask your host for help if n
 
 -   Use an empty test directory with its own address, separate from the live site. Block public access throughout testing. Don’t run WordPress there until you’ve configured and imported the test database.
 -   Create an empty test database and a user limited to that database. Block the test site’s access to the live database without changing the live site’s access.
--   Block outgoing email and real payments from the test site. Disable scheduled jobs for that site in WordPress and on the server throughout testing.
+-   Block outgoing email and real payments from the test site. Ask your host to disable any scheduled server jobs (cron jobs) and, for a store, any scheduled renewals on that site throughout testing. You’ll disable WordPress scheduled jobs when you edit `wp-config.php` below.
 
 Prepare the files for the test site.
 
@@ -38,6 +38,8 @@ Prepare the files for the test site.
 -   **Database only** — Use a copy of your existing site files, or the compatible files your developer supplied. Don’t copy any other WordPress files from the archive.
 
 **For both restore types**, edit the copy of `wp-config.php` before uploading it. Replace the database host, name, user and password with the test database details. Check that `$table_prefix` matches the tables in the export. Never let the test copy connect to the live database. If `wp-config.php` is missing, ask your host or developer to recreate it for the test site.
+
+In the same file, stop page visits from starting WordPress scheduled jobs by setting [`DISABLE_WP_CRON`](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#disable-cron-and-cron-timeout) to `true`. If it isn’t already `true`, change the existing line or add `define( 'DISABLE_WP_CRON', true );` above the “stop editing” line. Note any change so you can undo it if you use this file on the live site.
 
 1.  Transfer the prepared files to the test directory using SFTP or your host’s secure file manager.
 2.  In [phpMyAdmin](https://www.phpmyadmin.net/), select the new, empty test database. Use **Import** to load the SQL export. If it’s too large to upload, ask your host to import it. Stop if the target is uncertain or the import reports errors.
@@ -49,7 +51,7 @@ Prepare the files for the test site.
 
 If you’re only testing a backup, stop here and remove your temporary copies.
 
-If you’re unsure how to switch, ask your host or developer to handle the steps below, from closing the live site to reopening it. Give them the live and test addresses, the backup date and time, which restore you tested (full site or database only), any compatible files you used and your list of newer changes.
+If you’re unsure how to switch, ask your host or developer to handle the steps below, from closing the live site to reopening it. Give them the live and test addresses, the backup date and time, which restore you tested (full site or database only), any compatible files you used, any test-only settings you changed and your list of newer changes.
 
 1.  Close the live site to everyone except those checking it. Pause edits, scheduled jobs, payments and outgoing email. Keep it closed until the checks below pass.
 2.  Save a private copy of the current live files and database so you can roll back. If the originals are unavailable, ask your host about recovery options before proceeding.
@@ -63,7 +65,7 @@ If you’re unsure how to switch, ask your host or developer to handle the steps
 
 If checks fail, keep the site closed and revert to a known safe copy with help from your host or developer if needed. If you suspect a hack, don’t use the rollback copy unless a security specialist has confirmed it’s clean.
 
-Once checks pass, undo any test-only settings on the live site, such as payment test mode, then resume scheduled jobs, payments and email only on the verified live site. Reopen the site to visitors and resume checkout and renewals if applicable. Remove temporary archives, SQL exports and test copies. Retain your private rollback copy until you’re sure it’s no longer needed.
+Once checks pass, undo any test-only settings on the live site, such as payment test mode or a `DISABLE_WP_CRON` change you made for testing, then resume scheduled jobs, payments and email only on the verified live site. Reopen the site to visitors and resume checkout and renewals if applicable. Remove temporary archives, SQL exports and test copies. Retain your private rollback copy until you’re sure it’s no longer needed.
 
 If you encounter any issues, feel free to reach out to [our support](/start-here/getting-help/contact-shieldpro-support/) for help.
 

@@ -1,5 +1,5 @@
 ---
-title: "Rules builder reference"
+title: "Custom rule examples, drafts and Reset"
 ---
 
 Use ShieldPRO’s [Custom Security Rules Builder](/components/custom-rules/create-a-custom-rule/) to choose which requests a rule affects and what happens when it matches.
@@ -37,15 +37,17 @@ Use a public IP outside [Shield's bypass list](/components/ip-blocking/investiga
 
 Shield validates the form as you edit it. Resolve any errors, check the path, **AND** and **Invert**, then select the **Create New Rule** button below the form to save and activate the rule immediately.
 
+Open `/rule-test/` in a signed-out browser. You should see the message below. Confirm that the same page opens normally when signed in and that other pages still open when signed out.
+
+[![WordPress error page stating that the user is not logged in.](/downloads/2bdba9fc98bba2739cf3.png)](/downloads/2bdba9fc98bba2739cf3.png)
+
 To correct a rule, switch it off under **Active** in **Custom Rules Manager** and use the edit button. If you see [unfinished changes](#what-should-i-know-about-draft-rules) you don't want, select **Reset** to restore the last saved version.
 
 [![Custom Rules Manager highlighting the edit button for an active rule.](/downloads/03d04972e5d59b76bbc1.jpg)](/downloads/03d04972e5d59b76bbc1.jpg)
 
-Select **Update This Rule** after editing, then switch the corrected rule back on under **Active** before testing.
+Select **Update This Rule** after editing, then switch the corrected rule back on under **Active** before testing again.
 
-Open `/rule-test/` in a signed-out browser. You should see the message below. Confirm that the same page opens normally when signed in and that other pages still open when signed out. Switch off the test rule in **Custom Rules Manager** when finished.
-
-[![WordPress error page stating that the user is not logged in.](/downloads/2bdba9fc98bba2739cf3.png)](/downloads/2bdba9fc98bba2739cf3.png)
+Switch off the test rule in **Custom Rules Manager** when finished.
 
 <a id="Example-2-Browser-UserAgent-as-a-Rule-GYMRp"></a>
 

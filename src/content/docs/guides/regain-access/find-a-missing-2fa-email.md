@@ -26,11 +26,11 @@ Try another method shown on the verification screen or [sign in with a saved bac
 
 Ask your site administrator to check your account address and trace delivery with the host or email provider. Give them the time of your request. Never share your code.
 
-**For administrators** — If the email option is missing, open Shield as a Security Admin. If you see **Email 2FA isn't on yet**, check the delivery status and masked address. Select **Resend** if needed and open the latest setup link while signed in as an administrator. Avoid **Skip verification** when delivery is in doubt, as users could be locked out.
+**For administrators** — If the email option is missing, open Shield as a Security Admin. If you see **Email 2FA isn't on yet**, check the delivery status and masked address. The setup email, **Confirm this site can send email**, goes to Shield's report address, which defaults to the site administrator's email. Select **Resend** if needed and open the latest setup link while signed in as an administrator. Avoid **Skip verification** when delivery is in doubt, as users could be locked out.
 
 If there's no notice, check **Enable Email Authentication** under **Configure → Users → Two-factor authentication**. It must be on. If the user's role isn't selected, **Allow Any User** must also be on and the user must have enabled email 2FA for their account.
 
-The setup email **Confirm this site can send email** goes to Shield's report address, which defaults to the site administrator's email. Receiving it doesn't confirm delivery to a user's mailbox. See [WordPress email deliverability](https://getshieldsecurity.com/blog/wordpress-email-deliverability/) and [using Postmark for transactional email](https://getshieldsecurity.com/blog/postmark-preferred-transactional-email/).
+Receiving the setup email doesn't confirm delivery to a user's mailbox. See [WordPress email deliverability](https://getshieldsecurity.com/blog/wordpress-email-deliverability/) and [using Postmark for transactional email](https://getshieldsecurity.com/blog/postmark-preferred-transactional-email/).
 
 <a id="What-if-you-were-locked-out-by-your-own-site-during-the-email-verifica-UTG-D"></a>
 

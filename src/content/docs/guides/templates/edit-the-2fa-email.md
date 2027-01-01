@@ -12,11 +12,11 @@ In your file manager, open the active theme folder. If you use a child theme, pu
 
 ## Step 2: Copy the file to the "email" directory
 
-If `shield_templates/email/lp_2fa_email_code.twig` already exists in the theme, back it up first. Copy `wp-content/plugins/wp-simple-firewall/templates/twig/email/lp_2fa_email_code.twig` into the theme's `shield_templates/email/` folder. Leave the plugin file intact.
+If `shield_templates/email/lp_2fa_email_code.twig` already exists in the theme, back it up first. Copy `wp-content/plugins/wp-simple-firewall/templates/twig/email/lp_2fa_email_code.twig` into the theme's `shield_templates/email/` folder. Leave the plugin file intact. Shield uses the theme copy instead.
 
 ## Step 3: Customise 2FA email content
 
-Edit only the theme copy. Keep the base template, the `email_body` block and `{{ body.vars.code }}`, which inserts the login code. This example keeps the optional auto-login link and login details from the original.
+Edit only the theme copy. Change the wording inside the `email_body` block, but keep the `extends` line, the block tags and `{{ body.vars.code }}`, which inserts the login code. This example keeps the optional auto-login link and login details from the original.
 
 ```twig
 {% extends '/email/base_email.twig' %}

@@ -22,7 +22,7 @@ Shield hides **Predicted clean** findings by default. The prediction can change.
 ## How do I check a finding?
 
 1. In **Shield → Actions Queue → Fix now**, open the **PHP Malware** results and select **View details** for the file. Note its path, the detected pattern if shown and the installed version of the software it belongs to.
-2. [Compare the entire file](/guides/scan-results/assess-suspected-malware/) with the same file in a trusted copy of that version. Don't run the suspect file. Even if the files match, check that the file belongs on your site and the flagged code has a legitimate purpose.
+2. [Compare the entire file](/guides/scan-results/assess-suspected-malware/) with the same file in a trusted copy of that version. Don't run the suspect file. Even if the files match, check that the file belongs on your site and the flagged code has a legitimate purpose. If all these checks pass, it's a false positive and you can [hide the finding](#how-do-i-hide-a-verified-false-positive).
 3. If the file differs or is missing from the package, ask the developer to explain why. Leave any unverified finding open. If you confirm malware, contact your host or a security specialist for help containing it.
 
 <a id="What-can-we-do-about-premium-plugins-and-themes-FhfaO"></a>
@@ -36,6 +36,8 @@ Shield hides **Predicted clean** findings by default. The prediction can change.
 
 ## How do I hide a verified false positive?
 
+If you ignore a finding, it can stay hidden even if the file changes later.
+
 Use **Ignore** on that file alone and keep scanning enabled. This hides the finding on your site. It doesn't classify the file as clean. [Reporting samples to MALai](/components/scans/malware-scanner/) is separate.
 
-The finding can stay hidden even if the file changes at that path. To review it again, select **Display results → Show Ignored Results**, then **Unignore** for that file. [Run a new scan](/components/scans/run-a-manual-scan/) and check the current contents.
+To review the finding again, for example after the file changes, select **Display results → Show Ignored Results**, then **Unignore** for that file. [Run a new scan](/components/scans/run-a-manual-scan/) and check the current contents.

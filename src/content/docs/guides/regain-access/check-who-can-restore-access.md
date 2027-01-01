@@ -47,6 +47,6 @@ If you still can't reach WordPress, you or your host can temporarily rename the 
 
 ## Confirm protection and access
 
-Check that Shield is active, protection is enabled and the warning has cleared. Restore any settings you changed for testing. Keep your session open while you sign in from a private window without an IP bypass. Confirm that expected protections work, including email verification if you rely on it.
+Check that Shield is active, protection is enabled and the warning has cleared. Restore any settings you changed for testing. Keep your session open while you sign in from a private window. If Shield's admin pages say your IP is whitelisted, Shield skips its checks for you, so use another connection for this test. Confirm that expected protections work, including email verification if you rely on it.
 
 If you still can't sign in or confirm protection is back on, contact your host straight away.

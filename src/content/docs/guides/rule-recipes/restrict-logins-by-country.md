@@ -8,7 +8,9 @@ Watch the older ShieldPRO video [Login country restrictions](https://vimeo.com/9
 
 <a id="Restrict-Access-To-WordPress-Login-Page-Using-Geo-IP-Country-Data-Rule-YVn7E"></a>
 
-## Restrict Access To WordPress Login Page Using Geo IP Country Data Rule Summary
+<a id="restrict-access-to-wordpress-login-page-using-geo-ip-country-data-rule-summary"></a>
+
+## Before you create the rules
 
 **Missing or incorrect country data can lock you out.** If Shield can't identify the IP's country, the rule blocks access to the login page even from the allowed country. If you need to allow unknown locations, don't use this rule. An IP's country can be inaccurate and doesn't prove where the user is.
 
@@ -19,9 +21,11 @@ These rules need an external source of country data. Ask your host to confirm th
 
 Without a trusted source, stop here.
 
+You'll also need three public IPs for testing: two in the allowed country and one outside it. One of the allowed-country IPs must be new to Shield. Don't visit your staging or live site from it until you test a first visit there.
+
 <a id="Setting-Up-Rules-Steps-Aimup"></a>
 
-### Setting Up Rules Steps
+## Setting Up Rules Steps
 
 Test on a staging site that uses the same country data source as your live site. Keep an administrator signed in. The restriction doesn't affect signed-in users, so they can switch it off in **Custom Rules Manager** if it blocks the login page. Check [who can restore access](/guides/regain-access/check-who-can-restore-access/) before creating either rule. New rules activate immediately.
 
@@ -31,7 +35,7 @@ For each rule, open **Configure → Custom Rules Manager → Create New Rule**. 
 
 1. Under **If**, select **Is Valid Public IP Address**.
 2. Under **Then**, select **Update IP Geo Data**. Tick **Use CloudFlare As Geo Data Source?** only if your host confirmed the Cloudflare setup. Select **Create New Rule** to save and activate it.
-3. Choose two public IPs, one in the country you want to allow and one outside it. Check that neither is on [Shield's bypass list](/components/ip-blocking/investigate-ip-rules/#How-to-reviewmanage-whitelisted-IPs-4tusD) and that the [Request Path Whitelist](/components/ip-blocking/allow-request-paths/) doesn't cover the login path. Shield skips these rules for exempt requests.
+3. Use the other two test IPs, one in the country you want to allow and one outside it. Check that neither is on [Shield's bypass list](/components/ip-blocking/investigate-ip-rules/#How-to-reviewmanage-whitelisted-IPs-4tusD) and that the [Request Path Whitelist](/components/ip-blocking/allow-request-paths/) doesn't cover the login path. Shield skips these rules for exempt requests.
 4. Visit the login page from both IPs. In **Investigate → WP Activity Log**, select a recorded IP address to open **Investigate IP**. Use **IP Lookup** to select each test IP. Under **Overview → IP Identity**, check **Country**. If the code is wrong or shows **Unknown** for either test IP, ask your host or developer to check the country data before proceeding.
 
 **#2 Rule: Restrict Access To WordPress Login Page from outside a specific country**
@@ -53,7 +57,7 @@ Under **Then**, select **PHP Die**. Enter a **User Display Message** such as “
 2. Make sure the collection rule is above the draft so Shield checks the country code after collecting it. Drag the rows to reorder them if needed.
 3. Back in the builder, check that **Country Code** matches the country you want to allow. Select **Create New Rule** to activate the restriction.
 
-Test the login page signed out on staging from both IPs. Shield can reuse stored country data, so also test a first visit from an additional public IP in the allowed country. Use one that Shield hasn't seen before and that isn't on the bypass list. The login form should open.
+Test the login page signed out on staging from both IPs. Shield can reuse stored country data, so also test a first visit from the allowed-country IP you kept unused, after checking that it isn't on the bypass list. The login form should open. This confirms that Shield collects the country before the restriction checks it.
 
 The **Unknown** row is explanatory. You don't need to reproduce it.
 
@@ -65,7 +69,7 @@ The **Unknown** row is explanatory. You don't need to reproduce it.
 
 Check that other pages still open and signed-in users are unaffected by this rule. If you can't verify these results, switch off the restriction in **Custom Rules Manager** and leave it off the live site.
 
-If the tests pass, keep an administrator signed in on the live site. Set up the collection rule there and verify the country codes before adding the restriction. Check the order before activation. Confirm the test IPs and login path aren't exempt on the live site, then repeat the tests. Switch off the restriction if any result differs or you can't verify it.
+If the tests pass, keep an administrator signed in on the live site. Confirm that the three test IPs and login path aren't exempt there. Set up the collection rule and verify the country codes from the same two IPs as on staging before adding the restriction. Keep the third IP unused until the first-visit test. Check the order before activation, then repeat the tests. Switch off the restriction if any result differs or you can't verify it.
 
 If you lose access, [follow the recovery guide](/guides/regain-access/check-who-can-restore-access/) and deactivate the restriction.
 

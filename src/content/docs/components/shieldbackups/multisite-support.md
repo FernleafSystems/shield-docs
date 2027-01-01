@@ -7,8 +7,9 @@ ShieldBACKUPS supports WordPress Multisite. A network backup is designed to cove
 Check that your ShieldPRO licence includes backups and that the site has a valid TLS certificate. Follow the [ShieldBACKUPS Start Guide](/guides/backups-and-restores/get-started-with-shieldbackups/) to activate backups. In [Sites Manager](https://getshieldsecurity.com/account/sites/), check the date and time of the latest successful backup.
 
 <a id="Whats-Included-in-a-Multisite-Backup-3O48S"></a>
+<a id="whats-included-in-a-multisite-backup"></a>
 
-## What’s Included in a Multisite Backup?
+## Test a Multisite Backup
 
 Before relying on a backup, check that you can recover the following from it.
 

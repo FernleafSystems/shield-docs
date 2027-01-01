@@ -3,7 +3,7 @@ title: Scan results and recovery
 description: Review file changes, investigate suspected malware and resolve recurring scan results or failed repairs.
 ---
 
-Check which files changed and whether the change coincided with a WordPress update. Review the finding before deciding whether to repair a file.
+Open **Shield → Actions Queue** to see which files were flagged. Review the finding before deciding whether to repair a file. If Shield reports unrecognised files after a WordPress update, see [Check unrecognised files after an upgrade](/guides/scan-results/check-unrecognised-files-after-an-upgrade/).
 
 ## Review findings
 

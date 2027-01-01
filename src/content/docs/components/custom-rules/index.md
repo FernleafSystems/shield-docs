@@ -1,12 +1,12 @@
 ---
 title: Custom rules
-description: Build a custom security rule and look up the available options in the rules builder.
+description: Build and test a custom security rule, and resume or discard unfinished changes.
 ---
 
-Start with the walkthrough for your first rule. Keep the reference handy when choosing the conditions and actions.
+Start with the walkthrough for your first rule. Then try two rules on a test page and see how to resume or discard unfinished changes.
 
 - [Create a custom rule](/components/custom-rules/create-a-custom-rule/)
-- [Rules builder reference](/components/custom-rules/rules-builder-reference/)
+- [Custom rule examples, drafts and Reset](/components/custom-rules/rules-builder-reference/)
 
 ## Worked examples
 

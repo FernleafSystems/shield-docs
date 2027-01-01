@@ -29,7 +29,7 @@ Even tables with the right prefix can be excluded. [Test a backup](/guides/backu
 
 The [ShieldBACKUPS release article](https://getshieldsecurity.com/blog/introducing-shieldbackups-secure-wordpress-backups/) lists common exclusions. The list isn’t exhaustive.
 
--   **Archive Files** — Common archive formats such as _.zip, .gz, .gzip, .tar_ are excluded to avoid backing up old backups or compressed files that can be stored elsewhere.
+-   **Archive Files** — Common archive formats such as _.zip, .gz, .gzip, .tar_ are excluded to avoid backing up old backups or compressed files that can be stored elsewhere. If you sell downloadable ZIP files, keep the originals separately. [Test a backup](/guides/backups-and-restores/test-a-backup/) to check that you can restore the product pages and supply the downloads.
 
 -   **Backup Archives from Other Plugins** — Backups created by other plugins are ignored to prevent redundancy and storage bloat.
 
@@ -52,8 +52,6 @@ The [ShieldBACKUPS release article](https://getshieldsecurity.com/blog/introduci
 -   **Backup Speed and Efficiency** — Avoiding unnecessary files reduces the time and resources needed to create and store backups.
 
 -   **Storage Space Management** — Excluding large, redundant, or temporary files helps keep backups within storage limits.
-
-For example, if you sell downloadable ZIP files, keep the originals separately. [Test a backup](/guides/backups-and-restores/test-a-backup/) to check that you can restore the product pages and supply the downloads.
 
 For storage implications of included and excluded files, see [ShieldBACKUPS Storage: Retention & Limits](/components/shieldbackups/storage-and-retention/). For detailed setup instructions and activation steps, see our [Quick Start Guide](/guides/backups-and-restores/get-started-with-shieldbackups/).
 

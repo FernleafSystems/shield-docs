@@ -10,6 +10,10 @@ For example, the private IPv4 range `192.168.1.0/30` covers four addresses, from
 
 ## Manually block IP address ranges
 
+If you’re unfamiliar with IP CIDR notation, we encourage you to do some research to understand it fully, before attempting to use it. We don’t offer support in building CIDR ranges – we’ll leave this to you. If you’re unsure, it’s best to leave Shield to [manage your blacklist for you](/components/ip-blocking/automatic-ip-blocking/), completely automatically.
+
+For more background, search the [DigitalOcean tutorials](https://www.digitalocean.com/community/tutorials/) for CIDR.
+
 **Check the first and last addresses before you save.** Enter the range in a CIDR calculator and compare both addresses with the range you intend to block. A broad range could block thousands of visitors, including administrators using other connections. Shield checks the format and can reject a duplicate block. When Shield later checks an individual IP covered by the range, it can delete the separate manual block for that IP.
 
 In **Investigate → WP Activity Log**, look for an entry marked **Your IP** to identify your current address. Shield rejects a manual block that includes your current IP unless it’s whitelisted. Check any other connections you use too.
@@ -19,7 +23,3 @@ In **Investigate → WP Activity Log**, look for an entry marked **Your IP** to 
 3. Choose **Add To Block List**. **Add To Whitelist** would instead let the whole range [bypass Shield checks](/components/ip-blocking/scope-of-ip-exceptions/).
 4. Review the range and action, tick the confirmation box and select **Create New IP Rule**.
 5. Check the saved range and rule type in **IP Rules**. If they're wrong, use **Delete IP** on that row and confirm. Removing a range won't restore deleted single-IP blocks. Recreate any you still need.
-
-If you’re unfamiliar with IP CIDR notation, we encourage you to do some research to understand it fully, before attempting to use it. We don’t offer support in building CIDR ranges – we’ll leave this to you. If you’re unsure, it’s best to leave Shield to [manage your blacklist for you](/components/ip-blocking/automatic-ip-blocking/), completely automatically.
-
-For more background, search the [DigitalOcean tutorials](https://www.digitalocean.com/community/tutorials/) for CIDR.

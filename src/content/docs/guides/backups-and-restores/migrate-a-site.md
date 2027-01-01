@@ -10,6 +10,8 @@ You can use a [ShieldBACKUPS](https://getshieldsecurity.com/blog/introducing-shi
 
 Check the [ShieldBACKUPS requirements and activation steps](/guides/backups-and-restores/get-started-with-shieldbackups/) on the current site. Review [what’s excluded from the backup](/components/shieldbackups/backup-coverage/) and copy any essential excluded files separately.
 
+Review [ShieldBACKUPS storage and limits](/components/shieldbackups/storage-and-retention/) before moving a large site. Please [contact us directly here](/start-here/getting-help/contact-shieldpro-support/) if you manage exceptionally large sites.
+
 Confirm the new host supports your WordPress, PHP and database versions. Arrange a private destination with an empty site directory and a separate, empty database. Keep the original site intact and record its DNS settings so you can switch back.
 
 <a id="Step-2-Create-and-Download-a-Full-Backup-Manually-Y7tH_"></a>
@@ -66,7 +68,7 @@ Test the new site privately before switching traffic, using your host’s previe
 ### Switch traffic to the new site
 
 1.  Pause any remaining edits, orders and scheduled changes on the old site.
-2.  If anything changed since the backup, ask your host to transfer those changes while preserving the destination’s database settings. Alternatively, repeat steps 2–5 with a fresh backup, a new empty directory and a new empty database. Leave both existing copies intact.
+2.  If anything changed since the backup, ask your host to transfer those changes while preserving the destination’s database settings. Alternatively, repeat Steps 2–5 above and the Step 6 tests with a fresh backup, a new empty directory and a new empty database. Leave both existing copies intact.
 3.  Recheck the destination URLs, latest records and key pages. Keep traffic on the old site if anything is missing.
 4.  Point the domain to the new host. Keep the old site read-only with scheduled jobs paused.
 5.  Verify HTTPS and key pages on the live domain before accepting changes.
@@ -82,7 +84,6 @@ If the URL changed, check the new URL in Sites Manager. [Activate your ShieldPRO
 ## Important Notes
 
 -   ShieldBACKUPS is not a dedicated migration plugin. All migration steps must be completed manually.
--   Review [ShieldBACKUPS storage and limits](/components/shieldbackups/storage-and-retention/) before moving a large site. Please [contact us directly here](/start-here/getting-help/contact-shieldpro-support/) if you manage exceptionally large sites.
 
 <a id="Need-Help-b6JXw"></a>
 

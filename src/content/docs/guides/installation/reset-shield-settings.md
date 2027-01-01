@@ -38,4 +38,4 @@ Use this method only if you want a full reset and can't access Shield's settings
 
 ## After either reset
 
-Check that Shield is active and **Delete Plugin Settings** is off. On ShieldPRO sites, [check your licence](/start-here/shieldpro/activate-a-license/) before relying on paid features. Restore your protection settings, IP rules and any previous MU mode. Test sign-in and 2FA in a separate browser session before closing your administrator session. Confirm that users re-enrol in 2FA.
+Check that Shield is active and **Delete Plugin Settings** is off. Confirm that previously changed settings are back to their defaults and **Investigate → WP Activity Log** has no entries from before the reset. On ShieldPRO sites, [check your licence](/start-here/shieldpro/activate-a-license/) before relying on paid features. Restore your protection settings, IP rules and any previous MU mode. Test sign-in and 2FA in a separate browser session before closing your administrator session. Confirm that users re-enrol in 2FA.

@@ -30,7 +30,7 @@ The trailing slash matters. `/orders/` doesn't match `/orders`. Removing the sla
 
 ## Add and test a path
 
-1. On a staging site, reproduce the problem from an IP address that isn't on the bypass list. Check how Shield handles the intended request, a child path and a similarly named path.
+1. On a staging site, reproduce the problem from an IP address that isn't on the bypass list. If Shield's admin pages say your IP is whitelisted, it's on that list, so use another connection. Check how Shield handles the intended request, a child path and a similarly named path.
 2. Open **Configure → Attacks → Advanced options**. Under **Automatic IP blocking**, enter the narrowest path on its own line in **Request Path Whitelist**. Select **Save changes**.
 
    [![Request Path Whitelist field in the advanced settings for Attacks.](/downloads/0d729ef03ffa0d2330f7.jpg)](/downloads/0d729ef03ffa0d2330f7.jpg)

@@ -5,7 +5,7 @@ description: Review WordPress activity and web requests, check log retention and
 
 Open **Investigate → WP Activity Log** to check what changed on your site. Use **Investigate → Web Request Log** to see which URL a visitor requested and when.
 
-If you're investigating an incident, save the relevant entries now. Some request records can be removed after two days.
+If you're investigating an incident, save the relevant entries now. Some request records can be removed after two days, so [download the Web Request Log](/components/logs/download-traffic-logs-and-ip-lists/). The WP Activity Log has no download button. Copy or screenshot the entries you need. Dates are shown as relative times, such as "2 hours ago", so hover over each one and note the exact time.
 
 ## WordPress activity
 

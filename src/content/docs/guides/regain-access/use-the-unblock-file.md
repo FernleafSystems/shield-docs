@@ -16,7 +16,7 @@ Don't use the file if the range must stay blocked, or if you can't confirm that 
 
 You need access to the site's files, and Shield must be active with automatic IP blocking enabled. If you created a `forceoff` file to [suspend Shield](/guides/regain-access/check-who-can-restore-access/#temporarily-suspend-shield-restrictions), delete it first. Shield can't process the unblock file while it's there. This procedure won't resolve a 2FA challenge or Site Lockdown.
 
-1. Check **Your IP Address** on the block page. If it doesn't match the blocked connection, ask your host to check IP detection first.
+1. Using the blocked connection, open [What Is My IP Address?](https://getshieldsecurity.com/my-ip/) and compare the address with **Your IP Address** on the block page. If they differ, ask your host to check IP detection first, unless only one contains colons. That means one is IPv4 and the other IPv6, so continue with the address on the block page.
 2. Using your hosting file manager or SFTP, open the Shield plugin's `flags` folder, usually `wp-content/plugins/wp-simple-firewall/flags/`.
 3. Create a plain text file named `unblock` or `unblock.txt` containing just the blocked IP address. Finish the file before uploading it to `flags`, as Shield may process it immediately.
 4. Open the usual WordPress login page once so that Shield processes the file. Don't resubmit the form or action that was blocked.

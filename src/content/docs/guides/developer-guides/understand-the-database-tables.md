@@ -18,10 +18,10 @@ Shield 22.6.0 defines the following tables. The tables present on your site can 
 | `at_meta` | Activity log metadata | `at_logs` |
 | `snapshots` | Site snapshots | — |
 | `scans` | Scans | — |
-| `scanitems` | Scan items | `scans` |
-| `scanresults` | Scan result sets | `scans`, `resultitems` |
-| `resultitems` | Scan result items | — |
-| `resultitem_meta` | Scan result item metadata | `resultitems` |
+| `scanitems` | Batches of files, plugins and themes queued for scanning | `scans` |
+| `scanresults` | Which items each scan flagged | `scans`, `resultitems` |
+| `resultitems` | Files, plugins and themes flagged by scans | — |
+| `resultitem_meta` | Why each item was flagged, and other details | `resultitems` |
 | `malware` | Malware file records | — |
 | `malware_chunks` | Malware sample chunks | `malware` |
 | `file_locker` | File Locker data | — |

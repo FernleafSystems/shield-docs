@@ -10,7 +10,11 @@ Open **Investigate → Web Request Log** to review requests Shield recorded. Whi
 
 1. Narrow the list to the time of the incident. Check the visitor IP, current IP status, request method, path, response code and any [offences](/components/ip-blocking/offence-limit/).
 2. Entries for the same path may not be duplicates. For example, `GET /wp-login.php` can load the login form and `POST /wp-login.php` can submit it. A `200` response alone doesn't tell you whether the login succeeded.
-3. Look for an event with the same time and IP address in the [WP Activity Log](/components/logs/review-site-activity/). Select an IP address to [investigate it](/components/ip-blocking/investigate-ip-rules/).
+3. To see whether Shield recorded what happened, look for an event with the same time and IP address in the [WP Activity Log](/components/logs/review-site-activity/).
+
+   For the login example, **Login Blocked** records a blocked attempt and **Bots: Failed Login** records a failed one. **User Login** means WordPress accepted the sign-in. If Shield then asked for [two-factor authentication (2FA)](/components/2fa/), check nearby entries for **2FA Verify Success**, which shows that the user passed. A missing event doesn't prove that the login failed.
+
+4. Select an IP address to [investigate it](/components/ip-blocking/investigate-ip-rules/).
 
 To watch requests as they arrive, open **Investigate → [Live Traffic](/components/logs/live-traffic/)**.
 

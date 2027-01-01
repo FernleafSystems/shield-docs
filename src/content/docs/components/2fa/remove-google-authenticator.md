@@ -7,7 +7,7 @@ Lost your phone? When asked to verify your login, try another registered method 
 ## Remove the app from your account
 
 1. Open **Users → Profile** or **Profile** and find **Multi-Factor Authentication**. If your site uses a separate setup page, choose **Login Security** under **Users** or **Profile**.
-2. Next to **TOTP Authenticator Apps**, select **Remove** and confirm. This affects your account only.
+2. If the app is your only active 2FA method, Shield won't ask for 2FA once you remove it. A backup code alone doesn't keep 2FA on. Next to **TOTP Authenticator Apps**, select **Remove** and confirm. This affects your account only.
 3. To change phones, select **Set up authenticator app**. Scan the new QR code with your replacement app, enter its six-digit code and select **Verify**.
 4. Test sign-in in a private window before closing your original session. If you used a backup code, generate and save a replacement.
 

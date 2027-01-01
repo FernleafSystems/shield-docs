@@ -87,13 +87,10 @@ Clients keep the rules they already imported. On each affected client, open **In
 
 ## Transfer settings by file
 
-For a one-time transfer without connecting the sites, [download a settings file](/guides/import-export/back-up-settings/) on the source site. The file uses that site's current settings, not its sync profile, and includes up to 100 of its manual IP bypass rules.
+For a one-time transfer without connecting the sites, [download a settings file](/guides/import-export/back-up-settings/#download-your-settings) on the source site. The file uses that site's current settings, not its sync profile, and includes up to 100 of its manual IP bypass rules.
 
 > After the import, requests from the IPs in those rules [skip Shield's security checks](#choose-which-settings-stay-in-sync) on the receiving site. Only import the file if you trust them all there.
 >
 > Importing the file also replaces the receiving site's **Automatic Network Import/Export** setting and master site connection with the source's. This can disconnect it from its master or point it to a different one. Check both on the **Network Sync** tab afterwards.
 
 On the receiving site, open **Import/Export File**, choose the file under **Import settings**, confirm the overwrite and select **Import Options**. See [Copy settings from staging to live](/guides/import-export/staging-to-live/) for the full procedure.
-
-- [Back up settings to a file](/guides/import-export/back-up-settings/)
-- [Copy settings from staging to live](/guides/import-export/staging-to-live/)

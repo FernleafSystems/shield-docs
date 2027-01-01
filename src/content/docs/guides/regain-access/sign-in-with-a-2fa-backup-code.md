@@ -27,7 +27,7 @@ Backup codes are available in Shield Free and ShieldPRO. They're off by default.
 
 [![Allow Backup Codes is enabled under advanced two-factor authentication options.](/downloads/da03b4f573f430df56f3.jpg)](/downloads/da03b4f573f430df56f3.jpg)
 
-1. Open **Users → Profile** or **Profile** and find **Multi-Factor Authentication**. If your site uses a separate setup page, choose **Login Security** under **Users** or **Profile**. Set up another 2FA method first if you haven't already.
+1. Open **Users → Profile** or **Profile** and find **Multi-Factor Authentication**. If your site uses a separate setup page, choose **Login Security** under **Users** or **Profile**. Another 2FA method must be active before you can generate a backup code, so set one up first if needed.
 2. Find **Backup Login Code** and select **Generate backup code**.
 3. Copy the code immediately and store it somewhere secure that you can reach without your usual device. Shield shows it only once.
 

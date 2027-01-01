@@ -14,14 +14,16 @@ The older ShieldPRO video [Prevent IP blocks for signed-in users](https://vimeo.
 
 <a id="Prevent-IP-Blocking-for-Admins-Rule-Summary-Ne15W"></a>
 
-## Prevent IP Blocking for Admins Rule Summary
+<a id="prevent-ip-blocking-for-admins-rule-summary"></a>
+
+## Set up and test the rules
 
 Use the rule only while you investigate [offences](/components/ip-blocking/offence-limit/). Avoid whitelisting the IP, which can affect everyone sharing it.
 
 This test deliberately triggers an automatic block on the test IP. Use an isolated staging site that doesn't share test activity with CrowdSec.
 
 1. Choose a dedicated public test IP outside [Shield's bypass list](/components/ip-blocking/investigate-ip-rules/#How-to-reviewmanage-whitelisted-IPs-4tusD). Use a normal page and missing pages whose paths are outside the [Request Path Whitelist](/components/ip-blocking/allow-request-paths/). Otherwise Shield may skip the checks.
-2. Sign in as an administrator from the test IP. If testing the Editor rule, sign in an Editor and a Contributor in separate browser sessions from the same IP. Stay signed in throughout the test.
+2. Sign in as an administrator from the test IP. If testing the Editor rule, sign in an Editor and a Contributor in separate browser sessions from the same IP. The Contributor lets you check that another signed-in role is still blocked. Stay signed in throughout the test.
 3. Have a second administrator sign in from a different IP to manage the test block.
 4. Under **Configure → Attacks → Automatic IP blocking**, check **Offense Limit**. Stop if it's zero, as that disables automatic blocking.
 5. Under **Bot signals**, note the current **404 Detect** setting. Select **Increment Offense Counter** and **Save changes**.
@@ -31,7 +33,7 @@ This test deliberately triggers an automatic block on the test IP. Use an isolat
 Continue only if both checks pass.
 
 - Under **Investigate → IP Rules**, the test IP shows **Auto Block** and **Blocked**. **Blocked/High Reputation** means Shield isn't enforcing the automatic block.
-- The signed-out browser shows the block when you open a normal page from the test IP.
+- The administrator's browser and the signed-out browser both show the block when you open a normal page from the test IP.
 
 If either check fails, [clean up](#clean-up-and-go-live), then stop or repeat the setup with another dedicated public test IP outside Shield's bypass list.
 

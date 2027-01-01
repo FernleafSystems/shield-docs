@@ -3,7 +3,7 @@ title: Billing
 description: Check ShieldPRO payment methods, subscription renewals, tax and invoices.
 ---
 
-If a renewal failed, check the payment status in your [ShieldPRO account](https://getshieldsecurity.com/account/) before retrying. For an unexpected charge, [contact Shield support](https://getshieldsecurity.com/support/).
+If a renewal failed, check the payment status in your [ShieldPRO account](https://getshieldsecurity.com/account/) before retrying. If it still shows as failed, follow the guide for [card payments](/guides/billing/update-a-card-and-retry-payment/) or [PayPal](/guides/billing/reinstate-paypal-payments/). For an unexpected charge, [contact Shield support](https://getshieldsecurity.com/support/).
 
 ## Purchases and tax
 

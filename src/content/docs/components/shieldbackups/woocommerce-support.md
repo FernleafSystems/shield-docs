@@ -10,9 +10,9 @@ Restoring a backup can undo orders and updates made since that backup. It won’
 
 ## What ShieldBACKUPS Covers
 
-After [activating ShieldBACKUPS](/guides/backups-and-restores/get-started-with-shieldbackups/), review the [backup exclusions](/components/shieldbackups/backup-coverage/). Disable outgoing email, live payments and scheduled renewals on the test copy before starting it.
+After [activating ShieldBACKUPS](/guides/backups-and-restores/get-started-with-shieldbackups/), review the [backup exclusions](/components/shieldbackups/backup-coverage/).
 
-[Test a backup](/guides/backups-and-restores/test-a-backup/) in isolation to check that you can recover these store records.
+[Test a backup](/guides/backups-and-restores/test-a-backup/) on an isolated test site. Before starting the test site, disable its outgoing email, live payments and scheduled renewals. Check that you can recover these store records.
 
 -   Orders and customer information
 -   Product inventory and pricing

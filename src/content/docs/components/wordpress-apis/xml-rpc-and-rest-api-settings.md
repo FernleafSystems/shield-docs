@@ -20,7 +20,9 @@ This screenshot shows an example list. Check your own before making changes.
 
 Turn **Disable XML-RPC** on to block WordPress XML-RPC methods. This helps prevent automated login attempts through XML-RPC, but can stop apps and services that rely on it from connecting. Turn the switch off to remove this Shield restriction.
 
-Test the same operation with an authorised XML-RPC client before and after you select **Save changes**, using a connection and request path with no Shield exemptions. If a required integration stops working after the change, restore the previous setting, save and test again.
+**Disable XML-RPC** doesn't affect requests from IP addresses on the [bypass list](/components/ip-blocking/investigate-ip-rules/#How-to-reviewmanage-whitelisted-IPs-4tusD), or any XML-RPC requests if the [Request Path Whitelist](/components/ip-blocking/allow-request-paths/) covers `xmlrpc.php`. If either applies, a successful test doesn't show that an integration would work without the exemption.
+
+If you change the setting, test each integration you need before and after you select **Save changes**, using the same operation both times. If one stops working after the change, restore the previous setting, save and test again. For help testing safely, see [Effects of disabling XML-RPC](/components/wordpress-apis/effects-of-disabling-xml-rpc/).
 
 <a id="Option-Disable-Anonymous-Rest-API-fVmix"></a>
 <a id="option-disable-anonymous-rest-api"></a>

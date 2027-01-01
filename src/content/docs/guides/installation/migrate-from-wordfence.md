@@ -286,7 +286,9 @@ Don't restore the backup just to go back to Wordfence. It can overwrite orders, 
 
 > 6.  **ShieldPRO**
 > 
-> **Configure → Attacks → [silentCAPTCHA](/components/bot-detection/)**
+> Under **Configure → Login → Bot protection on forms**, select **Login** and **Register** in [**Protected Forms**](/components/login-protection/protected-forms/) to use silentCAPTCHA on the same forms as Wordfence's reCAPTCHA.
+>
+> Set how strictly Shield checks visitors under **Configure → Attacks → [silentCAPTCHA](/components/bot-detection/)**.
 
 * * *
 

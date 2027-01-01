@@ -6,7 +6,8 @@ title: "Run a manual scan"
 2. Under **Choose scans**, keep at least one scan selected. An unavailable scan may be turned off or require ShieldPRO.
 3. For **WordPress Filesystem Scan**, only the highlighted areas are enabled. Select **Configure which file areas are scanned** to change them. Saving reloads the page and reselects all available scans. Deselect any you don't need.
 4. Leave **Clear Ignore Flags** off unless you want to bring back previously ignored findings for the selected scans. Select **Run Scans Now**. Follow progress under **Scanning**.
-5. Under **Results**, check each scan and read any warnings, even if there are no findings. Open the **Actions Queue** to [review findings](/guides/scan-results/).
+5. Under **Results**, check each scan and read any warnings, even if there are no findings. Each warning names a file that matched a malware pattern.
+6. Open the **Actions Queue** to [review findings](/guides/scan-results/). If a warning says the file path was too long, that file isn't listed there, so use the path in the warning to find it. [Assess each file named in a warning](/guides/scan-results/assess-suspected-malware/) before you change it.
 
 If you return later, check **Last ran** for each scan under **Choose scans**. It shows the last completed run, which may be older than your latest attempt.
 
