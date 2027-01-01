@@ -2,7 +2,41 @@
 title: "Migrate from Wordfence"
 ---
 
-Use this reference to compare Wordfence features with ShieldPRO. Settings and exceptions can have different effects. Back up the files and database, save your logs and test the switch on a staging site first. Keep a working administrator session and a recovery route while you check sign-in and critical services.
+Use the comparisons below to decide which protections and exceptions you need in ShieldPRO. Shield can't import Wordfence settings, and similar options can have different effects. [Running Wordfence and Shield together](/guides/compatibility/wordfence/) can cause unpredictable results.
+
+Test the whole switch on a staging site, which is a private copy of your site, before you change the live one.
+
+## Switch the staging site first
+
+1. Check that your licence lets you [use ShieldPRO on the staging site](/start-here/shieldpro/use-a-staging-or-test-site/). Back up the site's files and database, and save any Wordfence logs you need. Confirm that another administrator or your host can help you [regain access](/guides/regain-access/regain-access-to-your-site/) if sign-in fails.
+2. Sign in as an administrator and keep that session open until every check in step 9 passes. If a new sign-in fails, you can use the open session to fix the problem.
+3. In Wordfence, open **Tools → Diagnostics**, expand the **Wordfence Firewall** section and find **WAF subdirectory installation**. If it says **Yes**, stop here and ask your host how to proceed. The site is using the firewall of another WordPress site in a parent folder, and deactivating Wordfence on this site won't turn that firewall off.
+4. In Wordfence, check that both of these settings are off. Wordfence then keeps its data, so you can go back to it if needed.
+   - [Delete Wordfence tables and data on deactivation](https://www.wordfence.com/help/advanced/remove-or-reset/) covers its main settings and data.
+   - [Delete Login Security tables and data on deactivation](https://www.wordfence.com/help/login-security/) covers its login settings and two-factor authentication (2FA) records.
+5. If you only want to deactivate Wordfence and keep its data, skip this step. If you might delete Wordfence or its data later, check whether it uses [Extended Protection](https://www.wordfence.com/help/firewall/optimizing-the-firewall/), which runs its firewall before WordPress loads. If it does, open Wordfence's **Firewall Options** and select **Remove Extended Protection** while Wordfence is still active. This helps avoid PHP errors when you delete it.
+6. Deactivate Wordfence, but don't delete it yet. If prompted, choose **Keep all Wordfence tables and data**. Deactivating Wordfence turns off this site's own Wordfence firewall, even if you keep the data and Extended Protection is still in place.
+7. [Install and activate Shield](/start-here/basics/meet-shield-security/#Shield-Installation-Instructions-ZJBT_). Check that Shield's license page shows **Licence Active**, then configure ShieldPRO using the [Setup Guide](/start-here/basics/open-the-guided-setup-wizard/) and the comparisons below.
+8. If you use 2FA, set up [Shield 2FA](/components/login-protection/login-security-overview/) for your administrator account.
+9. In a different browser, check that you can sign in as an administrator, including with 2FA if you use it. Also test a way to regain access if your usual sign-in fails, such as another administrator account or, if available, a [2FA backup code](/guides/regain-access/sign-in-with-a-2fa-backup-code/). Test critical services such as contact forms and payment integrations. On staging, use your payment provider's test mode so you don't make a real charge.
+
+If a check fails, correct the problem on staging and repeat step 9. Keep Wordfence on the live site until every check passes.
+
+## Switch the live site
+
+1. Make a new backup of the live site's files and database, and save any Wordfence logs you need.
+2. Repeat steps 2–9 on the live site, using the Shield settings that worked on staging. Don't turn on payment test mode on the live site. Ask your payment provider how to check live payments without making a real charge. If you use 2FA, set it up again because your staging setup doesn't carry over. Ask other users who need 2FA to [enrol in Shield too](#Wordfence-Feature-Login-Security-rs6kM). You don't need to repeat the recovery test if the same method is available on the live site. If you plan to rely on a backup code, [create a new one on the live site](/guides/regain-access/sign-in-with-a-2fa-backup-code/#create-a-backup-code-while-signed-in).
+
+## If a live check fails
+
+If you can't fix the problem quickly, go back to Wordfence. Use your open administrator session and ask your host for help if you need it.
+
+1. In Shield, open **Configure → Shield → Advanced options** and check that **Delete Plugin Settings** is off. If it's on, turn it off and save. Otherwise, deactivating Shield can erase its settings and data.
+2. Deactivate Shield, then reactivate Wordfence. Your Wordfence settings and 2FA records should still be there because you kept both sets of data.
+3. Check that the Wordfence firewall is on. If you removed Extended Protection, [set it up again](https://www.wordfence.com/help/firewall/optimizing-the-firewall/).
+4. In a different browser, check that you can sign in as an administrator, then check your critical services again without making real charges.
+
+Don't restore the backup just to go back to Wordfence. It can overwrite orders, posts and other changes made since the backup. If reactivating Wordfence doesn't work, ask your host to help before restoring anything.
 
 <a id="Wordfence-Feature-Firewall-QsX0I"></a>
 
@@ -14,7 +48,7 @@ Use this reference to compare Wordfence features with ShieldPRO. Settings and ex
 
 > 1.  **ShieldPRO**
 > 
-> After verifying the address and confirming it needs a bypass, open **Investigate → IP Rules → [Create New IP Rule](/components/ip-blocking/investigate-ip-rules/)** and select **Add To Whitelist**.
+> After verifying the address and confirming it needs a bypass, open **Investigate → IP Rules → [Create New IP Rule](/components/ip-blocking/investigate-ip-rules/)** and select **Add To Whitelist**. Shield's checks, including 2FA, [don't apply to whitelisted addresses](/components/ip-blocking/scope-of-ip-exceptions/).
 
 * * *
 
@@ -58,7 +92,7 @@ Use this reference to compare Wordfence features with ShieldPRO. Settings and ex
 
 > 5.  **ShieldPRO**
 > 
-> **Configure → Login → Password guessing** controls how Shield handles failed logins. Set the **Offense Limit** under **Configure → Attacks → [Automatic IP blocking](/components/ip-blocking/bots-and-ips-overview/)**.
+> **Configure → Login → Password guessing** controls how Shield handles failed logins. Set the **Offense Limit** under **Configure → Attacks → [Automatic IP blocking](/components/ip-blocking/bots-and-ips-overview/)**. Shield can count an offence when an IP address trips any of its defences, not just for failed logins. It blocks the address when the count reaches this limit.
 
 * * *
 
@@ -108,7 +142,7 @@ Use this reference to compare Wordfence features with ShieldPRO. Settings and ex
 
 > 10.  **ShieldPRO**
 > 
-> Shield has no setting for allowlisting 404 URLs. Don't copy these URLs into the [Request Path Whitelist](/components/ip-blocking/allow-request-paths/). It can also affect other requests and child paths.
+> Shield has no setting for allowlisting 404 URLs. Don't copy these URLs into the [Request Path Whitelist](/components/ip-blocking/allow-request-paths/). Requests to paths on that list can skip IP blocking and other checks, including login verification. An entry can also cover child paths.
 
 * * *
 
@@ -200,7 +234,7 @@ Use this reference to compare Wordfence features with ShieldPRO. Settings and ex
 
 > 1.  **ShieldPRO**
 > 
-> Users must enrol separately in [Shield 2FA](/components/login-protection/login-security-overview/). Test administrator sign-in and recovery before disabling Wordfence 2FA.
+> Users, including administrators, must enrol separately in [Shield 2FA](/components/login-protection/login-security-overview/) on the live site. Keeping Wordfence's 2FA records doesn't enrol them in Shield. Check administrator sign-in before you close your open administrator session.
 
 * * *
 
@@ -220,9 +254,9 @@ Use this reference to compare Wordfence features with ShieldPRO. Settings and ex
 
 > 3.  **ShieldPRO**
 > 
-> Under **Configure → Attacks → XML-RPC and REST API**, [**Disable XML-RPC**](/components/wordpress-apis/xml-rpc-and-rest-api-settings/) blocks XML-RPC methods beyond sign-in. Check which integrations use XML-RPC before enabling it and test them afterwards.
+> Under **Configure → Attacks → XML-RPC and REST API**, [**Disable XML-RPC**](/components/wordpress-apis/xml-rpc-and-rest-api-settings/) blocks more than the Wordfence option. Wordfence blocks only XML-RPC requests that need a sign-in. Shield also blocks those that don't, such as pingbacks. [Check which apps and services use XML-RPC](/components/wordpress-apis/effects-of-disabling-xml-rpc/) before you turn it on and test them afterwards.
 > 
-> **Configure → Attacks → Bot signals → [XML-RPC Access](/components/bot-detection/probing-bots/)** sets the response to XML-RPC requests separately.
+> **Configure → Attacks → Bot signals → [XML-RPC Access](/components/bot-detection/probing-bots/)** is a separate setting. It controls how Shield responds to XML-RPC requests, from only logging them to blocking the IP address.
 
 * * *
 
