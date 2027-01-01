@@ -2,44 +2,45 @@
 title: "WooCommerce support"
 ---
 
-WooCommerce stores process dynamic data like customer orders, subscriptions, and payments — making reliable backups essential. If anything goes wrong with your site, even a few minutes of downtime can mean lost transactions and frustrated customers.
+ShieldBACKUPS can back up your WooCommerce store’s WordPress files and database records, including products and orders. Data held only by your payment provider is outside the site backup.
 
-ShieldBACKUPS captures your full WooCommerce site state, so you can recover everything exactly as it was.
+Restoring a backup can undo orders and updates made since that backup. It won’t reverse payments or refunds already processed by your payment gateway.
 
 <a id="What-ShieldBACKUPS-Covers-v3wWJ"></a>
 
 ## What ShieldBACKUPS Covers
 
-ShieldBACKUPS includes your complete WordPress database and site files — meaning all WooCommerce data is preserved, These are
+After [activating ShieldBACKUPS](/guides/backups-and-restores/get-started-with-shieldbackups/), review the [backup exclusions](/components/shieldbackups/backup-coverage/). Disable outgoing email, live payments and scheduled renewals on the test copy before starting it.
+
+[Test a backup](/guides/backups-and-restores/test-a-backup/) in isolation to check that you can recover these store records.
 
 -   Orders and customer information
 -   Product inventory and pricing
--   Subscriptions and recurring payments
+-   Subscriptions and renewal orders, if applicable
 -   Plugin and theme settings
 
-[Except simple activation](/guides/backups-and-restores/get-started-with-shieldbackups/), there's nothing more to configure — backups run in the background and can be manually triggered if needed.
+Check the date and time of the latest successful backup. Keep a separate, up-to-date record of orders and changes since then.
 
 <a id="WooCommerce-Data-Security--THPh0"></a>
 
 ## WooCommerce Data Security
 
-ShieldBACKUPS stores backups securely offsite on Shield's own infrastructure, not on your site or third-party clouds. This keeps your data protected from malware, server failures, or accidental deletion.
-
-The latest backups remain accessible even if your website is offline or compromised.
+Backups and order exports can contain customer names, addresses and purchase histories. [Protect these files](/components/shieldbackups/backup-data-protection/) and restrict access to the people handling recovery.
 
 <a id="Restoring-Your-WooCommerce-Store-Q2lbU"></a>
 
 ## Restoring Your WooCommerce Store
 
-You can easily use the downloaded ZIP file to manually restore your site if needed.
-
-For a complete guide on site restore with ShieldBACKUPS, please [see this article here](/guides/backups-and-restores/restore-a-site/).
+1.  Ask your developer or host to help pause checkout, scheduled renewals and other changes before restoring. If your payment provider schedules renewals, confirm the pause with them. Keep a private copy of the current files and database if available. Preserve newer orders and make sure you can access the gateway’s transaction history.
+2.  [Restore the backup](/guides/backups-and-restores/restore-a-site/) in isolation. Stop before **Return to service**. Compare orders and refunds with your saved records and gateway transactions since the backup. Recover missing orders and correct stock levels without charging customers again.
+3.  Check pending renewals and next payment dates against payments already taken. A restored renewal could charge a customer twice. Follow [WooCommerce’s guidance on restoring subscriptions](https://woocommerce.com/document/subscriptions/restore-backup-subscriptions/) if you use WooCommerce Subscriptions.
+4.  Resolve discrepancies with your developer or payment provider. Then follow [Return to service](/guides/backups-and-restores/restore-a-site/#return-to-service) before reopening checkout. Only the live store should process real payments and renewals.
 
 <a id="Is-There-a-Backup-Limit-for-Store-Size-oWegW"></a>
 
 ## Is There a Backup Limit for Store Size?
 
-Whether your store handles a few orders or hundreds daily, ShieldBACKUPS quietly handles backups in the background. However, WooCommerce sites often have large media libraries—[learn how ShieldBACKUPS handles storage and limits](/components/shieldbackups/storage-and-retention/).
+By default, Shield skips individual files of 200 MiB or more when listing files for backup. Keep separate copies of excluded product downloads and media. For overall storage, check [ShieldBACKUPS storage and limits](/components/shieldbackups/storage-and-retention/).
 
 <a id="Need-Help-xi_EO"></a>
 

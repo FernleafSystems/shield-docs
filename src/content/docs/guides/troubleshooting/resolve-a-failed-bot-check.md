@@ -2,40 +2,24 @@
 title: "Resolve a failed bot check"
 ---
 
-When you use the [silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/), you may have get the following warning message when you try to login:
+If the login form says **Bot Check Failed**, stop retrying. Repeated failures can lead to an IP block. Note the time and the form you used.
 
 [![A WordPress login error warns that repeated failed bot checks can lead to an IP ban.](/downloads/e7cc2fb7e44a32e9f5c5.jpg)](/downloads/e7cc2fb7e44a32e9f5c5.jpg)
 
-The silentCAPTCHA is tracking each IP address and the actions they take on the site. If a visitor or user is triggering Shield defenses too often, eventually they'll reduce their reputation and eventually Shield will see them as a bot.
-
-Your first step when you can't login is to [use a forceoff method](/guides/regain-access/check-who-can-restore-access/). This will keep plugin active allowing you to get back into your site and once you are in, check your [WP Activity Log](/components/logs/review-site-activity/). 
-
-If you look at your WP Activity Log and filter for your IP address, you'll see notification for why your IP was prevented from logging-in. The **silentCAPTCHA Fail** entry will say _your bot score was too low_ and didn't meet the [minimum reputation score](/components/bot-detection/minimum-bot-score/).
-
-When the silentCAPTCHA is in place, visitors get a "bot score" and if they make a request that falls below the score, the request will be rejected. Shield creates a "bot score" by using over 20 different signals to build a bot score for each IP address, including our unique "Not-Bot" system.
-
-You can review the bot signals and total reputation score in the [Investigate IP dialog](/components/ip-blocking/investigate-ip-rules/) > Overview tab. 
-
-So this will help you to understand what this particular IP address (visitor) is trying to do and what Shield offenses were triggered. 
+Check your browser's JavaScript permissions for this site. If JavaScript is blocked and you trust the site, allow it for this site only, reload the login page and try once. If that fails, stop and contact the site administrator. If you made no change, contact them without retrying. Include the message, time and login page address. If you see **Access Restricted**, [follow the IP block steps](/guides/regain-access/clear-an-ip-block-and-prevent-repeats/).
 
 <a id="How-to-solve-Bot-Check-failed-on-your-login-form-yfFFP"></a>
 
 ## How to solve Bot Check failed on your login form
 
-Firstly, as we mentioned above, if you are unable to access your site due to this warning message, use a [forceoff method](/guides/regain-access/check-who-can-restore-access/) to get back in and then **disable page caching plugin** temporarily. Then, test to see if this helps. 
+As an administrator, keep any working session open. If you own the site and no administrator can sign in, use the [emergency access and restoration steps](/guides/regain-access/check-who-can-restore-access/) only as a last resort. The `forceoff` file suspends Shield protection for everyone and pauses normal logging. Remove it immediately after the sign-in attempt, even if it fails. A login while it's in place doesn't confirm a fix.
 
-If it doesn't, keep [forceoff](/guides/regain-access/check-who-can-restore-access/) in place and proceed with the below steps.
+1. Open **Investigate → [WP Activity Log](/components/logs/review-site-activity/)**. Look for **User Bot Check Fail** at the time of the attempt. If you also see **silentCAPTCHA Fail**, compare the visitor score with the minimum recorded for that request. A score below the minimum means Shield treated the visitor as a bot. If there's no matching event, look for the request in **Investigate → Web Request Log**. If you can't find it there either, skip to step 4.
+2. Check that Shield recorded the visitor's IP address. If it recorded a proxy or server address instead, [check visitor IP detection](/components/general-settings/visitor-ip-detection/) with your host before changing any rules.
+3. Select the IP address to open [Investigate IP](/components/ip-blocking/investigate-ip-rules/). Under **Overview**, **Signal Analysis** shows the activity Shield uses to judge whether the visitor is human or a bot. Check **IP Blocked** separately. A high bot risk alone doesn't mean the IP is blocked.
+4. Use your browser's developer tools or ask your host to check that the [silentCAPTCHA](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) script loads and its requests succeed on the affected form. If you suspect caching, compare the same login with page caching on and off on a private staging copy with Shield active. Clear the affected cache between tests. Test script optimisation separately if needed. Restore the original settings after each comparison.
+5. With Shield protection on, test the same form in a private window from the affected connection without an IP bypass. Confirm that sign-in succeeds or reaches 2FA without the bot warning. If the warning returns, stop and give your host or Shield support the event details and any script errors.
 
-**1)** Log into your site and review the WP Activity Log when it happens to see what it's saying when your IP is blocked
+Only consider resetting an IP's reputation after recording its signals and confirming the activity was legitimate. **Reset** beside **Local Reputation** clears the IP's bot signals and can also remove its automatic block.
 
-**2)** Use the Investigate IP dialog to get more information about the bot score and signals.
-
-Also, use **Reset** under Local Reputation on the Overview tab to reset your bot score.
-
-3) Set the [minimum NotBot score](/components/bot-detection/minimum-bot-score/) to a much lower number, such as 5.
-
-4) Review and change the [High Reputation Bypass option](/components/bot-detection/high-reputation-bypass/) setting
-
-5) Review and change [silentCAPTCHA Complexity option](/components/bot-detection/silentcaptcha-complexity/) setting
-
-6) If you have a "forceoff" file in place, remove it and test to see if the Bot Check failed warning is gone.
+Avoid lowering the [minimum score](/components/bot-detection/minimum-bot-score/) or changing [silentCAPTCHA Complexity](/components/bot-detection/silentcaptcha-complexity/) for one visitor. These changes affect other visitors too. [High Reputation Bypass](/components/bot-detection/high-reputation-bypass/) concerns IP blocking, so it won't fix a script that fails to load.

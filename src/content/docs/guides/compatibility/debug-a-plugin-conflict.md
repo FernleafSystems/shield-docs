@@ -2,30 +2,22 @@
 title: "Debug a plugin conflict"
 ---
 
-Our security plugin is split up into several distinct and independently running areas/security zones. Each Security Zone does something different and with the huge array of WordPress plugins out there, you may find a conflict between what's running on your site, and our security plugin.
-
-This doesn't mean anything is broken, the problem is just the sharing of data between plugins and how each plugin handles things differently.  Sometimes we can work around plugins, sometimes they can improve their code to work better with the plugin... it just depends.
+If you suspect a conflict between Shield and another plugin, first record the exact steps, expected result, error and time. Save any relevant [WP Activity Log](/components/logs/review-site-activity/) entries and note the plugin versions and settings.
 
 <a id="How-to-debug-the-problemconflict-ZN62h"></a>
 
 ## How to debug the problem/conflict
 
-If you find something isn't working on your site and you think it's relating to our security plugin here is what you need to do to debug it, and then report it with as much detail as you can::
+Use a private staging copy with a restorable backup. Keep an administrator session open. Test the same action with the same user role and connection each time.
 
-Your goal here is to find each Security Zone and its associated option, that interferes with your problem.
+1. Try to reproduce the problem on staging. If you can't, stop and compare staging with the live site. If you can, test any available Shield update on staging. Stop if the update resolves the problem.
+2. **Deactivating Shield clears scan results and File Locker's saved copies.** Under **Configure → Shield → Advanced options**, check **Delete Plugin Settings** (can erase settings and other Shield data) and **Run In MU Mode** (can keep Shield running). Skip to step 4 if either setting is on, if you can't verify both are off or if you need to keep those records.
+3. Deactivate Shield only on the private staging copy. On Multisite, ask the network administrator to do this on an isolated copy of the network. Try the action once, reactivate Shield immediately and repeat the test. If the problem persisted with Shield off, Shield is unlikely to be the cause. Record both results and stop unless the problem cleared with Shield off and returned with it on.
+4. Match the failed action and any log entry to an area in **Configure**, such as **Login → Bot protection on forms** for a failed login bot check. Record one relevant setting's value, turn it off and save. Try the action again, then restore the original value, save and retest.
+5. If the problem clears with the setting off and returns when you restore it, note that setting as a possible cause and stop. Otherwise, try another relevant setting. Change only one thing at a time.
+6. If no setting explains the problem, check whether deactivating the other plugin could delete data. If so or you're unsure, skip this test. Otherwise, leave Shield active and test with the other plugin disabled. Reactivate it immediately and retest. If the problem clears only while that plugin is off, it may be involved too.
 
-1.  Ensure you're running the latest version of the plugin - upgrade if you're not. Do you still have the problem?
-2.  Deactivate the security plugin and try to replicate the problem
-3.  If the problem persists while our plugin deactivated, then the problem doesn't relate to our plugin.  If the problem disappears, go to step 3.
-4.  Reactivate the security plugin.  Again, reproduce the problem with the plugin active.
-5.  Make a note of all Security Zones currently active in the security plugin.
-6.  Deactivate the all features of 1 of the currently active Security Zones - try again to reproduce the problem.  If you can reproduce it, you have found **a Security Zone** that could be the source of the problem.
-7.  Reactivate the Security Zone's features you deactivated in step 6 and repeat steps 6 and 7 for all currently active Security Zones.  There may be more than 1 Security Zone interfering with your problem behaviour.
-8.  For each Security Zone that you have found to be the source, go to the plugin settings for this Zone. Deactivate each sub-option in turn and try to reproduce the original problem.
-    
-    Once you find a particular option that, when deactivated, solves your original problem, make a note of it.
-    
-9.  When you have a list of these, please provide this and full details of your problem. The more specific you can be with this information, the faster and easier I can help solve the problem and identify if it's a bug with our plugin, or a bug with another plugin.
+When you stop, restore all settings and confirm protection is back on.
 
 For the best place to start with your support ticket submission, please [follow this link here](https://getshieldsecurity.com/support/).
 
@@ -35,16 +27,14 @@ For the best place to start with your support ticket submission, please [follo
 
 ### Very important information you should include with your support request
 
-Please understand the more information you provide about what's happening, the better we can help.  "It doesn't work" helps in no way at all.
-
-Here is some helpful information you should probably provide with your support request:
+Include the steps, versions, errors and results with each setting on and off. Remove private details from logs and screenshots. These questions can help narrow down the cause.
 
 -   Does this problem happen while you're logged in as an Administrator user?
--   Have you white listed your IP? Have you white listed logged-in administrators?
+-   Did your IP address or administrator account bypass any Shield checks?
 -   Do you have more than 1 website and can you replicate the problem on more than 1 site?
--   What are all the Security Zones you have active at the moment?
+-   Which Shield features are active?
 -   Is this a WordPress site, or WPMS site?
 -   Are you running other WordPress security plugins?
--   Does the problem occur when you temporarily disable your caching plugin or server-side cache?
+-   On staging, does the problem occur with page or server caching temporarily disabled?
 -   If it's relating to logins, are you using WordPress login plugins that create new, customize, and/or modify your login forms?
--   Does this occur with certain themes? Have you tried changing themes or using one of WordPress's Twenty-Something themes?
+-   Does this occur with certain themes? Have you tested a default WordPress theme on staging?

@@ -10,57 +10,45 @@ We don’t write to the core _.htaccess_ files on principle, so we don’t aff
 
 Shield analyses the information contained within the GET and POST data sent to your site. [This is explained in more detail here](/components/firewall/firewall-overview/).
 
-When it detects something that it doesn’t like – it’ll kill that web request and prevent WordPress from loading any further. In this way, it prevents WordPress from receiving/using malicious data that’s been sent to it to for the purpose of causing trouble.
+When a value matches an enabled firewall rule, Shield can stop that request. A single denied action doesn't mean the IP is blocked. Repeated offences can lead to a separate [automatic IP block](/components/ip-blocking/automatic-ip-blocking/).
 
-**Important**: The Aggressive Scan (Rule) option employs a set of aggressive rules to detect and block malicious data submitted to your site. _**It may cause an increase in false-positive firewall blocks.**_
-
-If you notice any legitimate request blocks, best it to disable this option entirely. This action won't make your site less secure.
+**Important**: **Aggressive Rules** may cause more false positives. Turning it off removes those checks across the site. Investigate the specific request first.
 
 <a id="How-to-stop-Shield-Firewall-block-CfdW_"></a>
 
 ## How to stop Shield Firewall block
 
-When the Shield firewall has been triggered, you'll get a block message.
-
-It can happen that you, as a site owner or your site visitors get blocked by the firewall. To stop this block, follow the below steps.
+If other pages still open, note the time, action and message. Visitors should give these details to the site owner. If you can't access the site at all, [check the recovery steps for your message](/guides/regain-access/regain-access-to-your-site/).
 
 <a id="Step-1-Go-to-your-WP-Activity-Log-rKBuC"></a>
 
 ### Step #1: Go to your WP Activity Log
 
-Review your [WP Activity Log](/components/logs/review-site-activity/) and filter for firewall events to find the block entry. It'll tell you what exact firewall rule has been triggered, and the offending parameter. 
+1. Open **Investigate → [WP Activity Log](/components/logs/review-site-activity/)** and search for `firewall`. Look for **Firewall Block** at the same time and IP address.
+2. Check the rule and parameter in the message and open **Meta** for the request path.
+3. If there's no matching event, check the [Web Request Log](/components/logs/review-http-requests/) before changing any settings.
 
-In this example
-
--   firewall rule (option) triggered is _Directory Traversals_
--   the offending request parameter is _test-firewall-block-rule_
+For example, a **Directory Traversals** event might identify `test-firewall-block-rule` as the offending parameter.
 
 <a id="Step-2-Whitelist-the-offending-parameter-or-turn-off-the-firewall-r-m0L7N"></a>
+<a id="step-2-whitelist-the-offending-parameter-or-turn-off-the-firewall-rule-option"></a>
 
-### Step #2: Whitelist the offending parameter, or turn off the firewall rule (option)
+### Step #2: Check whether the request needs an exception
 
-So, to stop this firewall block, you always have 2 options
+**Leave unexplained requests blocked.** If a custom rule caused the block, review that rule in **Custom Rules Manager**.
 
-1.  Whitelist the parameter; or
-2.  disable the firewall rule (option).
+1. If you don't have a staging site, ask your host to set one up. Reproduce the legitimate action on staging from a connection without a Shield bypass. Check that the same rule and parameter appear again.
+2. For a confirmed false positive in a built-in check, open **Configure → Attacks → Advanced options → [Whitelist Parameters](/components/firewall/page-and-parameter-exceptions/)**.
+3. Put the request path first, then a comma and the parameter name. For example, a form that submits `test-firewall-block-rule` to `/contact/` would use this entry.
 
-To do this, you may go to Configure > Attacks > Advanced options > [Whitelist Parameters field](/components/firewall/page-and-parameter-exceptions/). (see the screenshot below)
+   ```
+   /contact/, test-firewall-block-rule
+   ```
 
-The parameter to whitelist is 
+   This skips checks on every value of that field wherever the path contains `/contact/`, including `/contact/thanks/`. The path comparison is case-sensitive. The full field name matches regardless of case. Using `*` instead of the path would exclude that field everywhere. Switching off **Directory Traversals** would remove that check for everyone.
 
-<strong>\*,</strong> <strong>test-firewall-block-rule</strong>
-
-(\* (asterisks) refers to all pages)
-
-[![Advanced firewall settings showing a sample entry in Whitelist Parameters.](/downloads/414ccf24d2f763eb3654.jpg)](/downloads/414ccf24d2f763eb3654.jpg)
-
-Example: Whitelist parameter
-
-If this doesn't work, or you simply don't want to whitelist the parameter, you'll need to turn off the offending firewall rule (option) under Firewall rules. In this example, it's Directory Traversals.
-
-[![Attacks settings showing the Directory Traversals firewall rule switched off.](/downloads/092eaa0b6e739cc6881e.jpg)](/downloads/092eaa0b6e739cc6881e.jpg)
-
-Example: Disable Directory Traversals option/rule
+4. If the scope is appropriate, add only the entry for your form on a new line. Keep existing entries and select **Save changes**.
+5. Repeat the original action and check the log again. Confirm the action works and the exception doesn't affect other requests you need to protect. If either check fails, remove the exception, save and ask the plugin developer or Shield support for help.
 
 **Note**: You may also want to read [How to interpret Firewall entries in the Activity Log and whitelist parameters (examples)](/components/firewall/review-firewall-log-entries/).
 
@@ -68,16 +56,10 @@ Example: Disable Directory Traversals option/rule
 
 ## You are locked out as the result of firewall. What should you do?
 
-In that case, follow these steps:
+Use any recovery option offered on the block page or ask another authorised administrator to help. If the message indicates an IP block, [check the IP and any covering range](/components/ip-blocking/investigate-ip-rules/) and remove only a confirmed mistaken block. Removing an IP block won't correct a firewall match.
 
-1.  Go to your FTP for this site and create a "forceoff" file by [following the steps outlined in this guide here](/guides/regain-access/check-who-can-restore-access/).
-    
-    This will keep Shield active, allowing you to get back in and change plugin settings.
-    
-2.  Log into your site
-3.  Go to the Investigate section > IP Rules table and [remove your IP from the blacklist](/components/ip-blocking/investigate-ip-rules/).
-4.  Go to your [WP Activity Log Viewer](/components/logs/review-site-activity/) to find the firewall block (explained above)
-5.  Whitelist the parameter, or turn off the firewall offending rule (option) (explained above)
-6.  Remove a "forceoff" file
+If no administrator can sign in and normal recovery fails, the site owner can [follow the emergency recovery guide](/guides/regain-access/check-who-can-restore-access/). Using `forceoff` suspends protection and normal logging for everyone. If you already know the cause, correct it as soon as you get in. **Remove `forceoff` immediately after the attempt, even if sign-in fails.** Never leave it in place while troubleshooting.
+
+Confirm protection is back on. Keep any working session open while you retest sign-in in a private window without a Shield bypass. Once you're back in, follow Steps 1 and 2 above to investigate the block and retest the original action with protection on.
 
 To learn more about the Shield's Firewall, [read this article here](/components/firewall/firewall-overview/).

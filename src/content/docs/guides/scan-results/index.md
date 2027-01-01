@@ -15,7 +15,7 @@ Check which files changed and whether the change coincided with a WordPress upda
 - [Assess suspected malware](/guides/scan-results/assess-suspected-malware/)
 - [Check unfamiliar WordPress files](/guides/scan-results/check-unfamiliar-wordpress-files/)
 - [Review false positives](/guides/scan-results/review-false-positives/)
-- [Understand files ignored by ShieldNET](/guides/scan-results/understand-files-ignored-by-shieldnet/)
+- [Find a missing malware result](/guides/scan-results/understand-files-ignored-by-shieldnet/)
 - [Check themes for malware](/guides/scan-results/check-themes-for-malware/)
 
 ## WordPress core files

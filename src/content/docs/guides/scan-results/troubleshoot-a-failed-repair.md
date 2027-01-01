@@ -2,16 +2,23 @@
 title: "Troubleshoot a failed repair"
 ---
 
-When creating a new release for a WordPress plugin on WordPress.org, there are a few things that are recommended as best practices. The underlying system used here is called SVN and this allows developers to update code and create new plugin releases. It is strongly recommended to use SVN Tags each time a new release is made. An SVN Tag demarcates all the files that should be included in that release.
+In **Shield → Actions Queue**, open the file finding and record the path, installed version, warning and any repair error. Before retrying, back up the files and database and preserve a private copy of any suspect file outside the web root. Don't run it. If you [suspect malware](/guides/scan-results/assess-suspected-malware/), involve your host or a security specialist before making further changes.
 
-**Example**: SG Optimizer plugin
+## If Repair is missing
 
-They have taken a bad step by creating a release, tagging it as 5.4.3, and then coming back a bit later and updating a file inside that release.
+**Repair** restores a missing core file or replaces a modified file with the original for the installed version. It can overwrite customisations. A malware match or an unrecognised file alone doesn't qualify.
 
-This is bad practice because it means no-one can accurately state what the exact status of each file is for that release. It means that people who upgraded to 5.4.3 before they updated that Rest.php file, will stay on 5.4.3 with an "older" version of that file, without the fix they applied later on. It's bad practice, and shouldn't be done... it's not difficult to release 5.4.4 if you spot a bug later - we do it sometimes with Shield. It's normal.
+- **WordPress core** — Shield must recognise the file as part of WordPress. Repair is unavailable for development builds.
+- **Plugins** — Shield must recognise a WordPress.org plugin that uses SVN tags to identify releases.
+- **Themes** — Shield must be able to find the installed theme version on WordPress.org. Child themes aren't eligible.
 
-Since you upgraded later on, and our hashes are based on the original release, that's why you're seeing a difference. You can't repair it, it'll keep showing up in the scan results.
+For both plugins and themes, Shield also needs a checksum for that file in its list of release files. If **Repair** is unavailable, don't substitute **Repair or delete**. That action can delete a file that can't be repaired. If you've confirmed the file needs restoring, [test a manual replacement on staging](/guides/scan-results/clean-up-wordpress-manually/).
 
-So, what you will want to do is click to ignore this file for now, and you may want to drop an email to their support and ask them not to do this again since you're relying on other services that expect use of SVN Tags to be consistent. They probably wont listen, but it's worth saying to them.
+## If repair fails or the warning returns
 
-**Note**: You can report it to us as well. We'll clear our cache of the hashes for that plugin so this should reduce the problem for other people, too.
+1. Get the installed version from WordPress.org or the publisher. If the path is absent from the package, leave the finding open and ask the publisher or your developer to identify the file. If both copies exist, compare the entire file. If the publisher changed a file without updating the version number, earlier and later downloads can differ. Ask the publisher to verify any unexplained difference before acting.
+2. If the publisher confirms your exact file is genuine for that version and path, keep it. If you've [verified a false positive](/guides/scan-results/review-false-positives/), you can select **Ignore** for that file. This can hide later changes at the same path.
+3. If the file needs replacing and repair failed, ask your host to check whether the site can retrieve the original and write it to the correct location. Preserve any legitimate customisations before using **Repair** again.
+4. After replacement, verify the file against the trusted copy, test the site and [run a new scan](/components/scans/run-a-manual-scan/) with the affected area enabled.
+
+If the warning persists or the publisher confirms a false positive, give [Shield support](https://getshieldsecurity.com/support/) the version, relative path, error and comparison result.

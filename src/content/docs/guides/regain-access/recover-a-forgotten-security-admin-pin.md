@@ -2,57 +2,44 @@
 title: "Recover a forgotten Security Admin PIN"
 ---
 
-[Security Admin](https://getshieldsecurity.com/blog/shield-wordpress-security-plugin-part-2-super-admin/) is a powerful security layer that restricts access to the WordPress Shield Security plugin preventing unauthorized changes to your security settings. 
+The [Security Admin](https://getshieldsecurity.com/blog/shield-wordpress-security-plugin-part-2-super-admin/) PIN protects settings after you sign in to WordPress. If you can't sign in, [check the message on the login screen](/guides/regain-access/regain-access-to-your-site/) first.
 
-Once activated, it will lock down access to the settings of the Shield Security plugin to only those administrators that know the [Security Admin PIN](/components/security-admin/turn-security-admin-on-or-off/).
+If another Security Admin can open Shield, ask them to [set a new PIN](#restore-and-test-security-admin). On ShieldPRO, an administrator listed under **Security Admins** can do this without entering the old PIN.
 
-**Note**: Security PIN is a password that you create. It can be anything you want. You must remember it as if you do not, you will not be able to access the setting of the WordPress Shield Security plugin.
-
-If you have either forgotten your security admin PIN, or you don't remember setting it, you can switch off the Security Admin restrictions by
-
-1.  using the Allow Email Override option; or
-2.  using a 'forceoff' file.
+Otherwise, try email recovery first. If that's unavailable, the site owner can use a `forceoff` file as a last resort.
 
 <a id="How-to-use-the-Allow-Email-Override-option-IDp4g"></a>
 
 ## How to use the Allow Email Override option
 
-This option allows the use of verification emails to override and switch off the Security Admin restrictions.
-
-**Important**: Please ensure that this option is previously enabled in your Security Admins configuration, located under the main sidebar menu > Configure > **Security Admins**.
+Open Shield in your WordPress administrator account. On Multisite, use **Network Admin**. **Disable Security Admin via Email** appears on the PIN prompt only if **Allow Email Override** was already on under **Configure → Security Admins → Security Admin**.
 
 [![Allow Email Override is enabled below the Security Admin PIN and timeout settings.](/downloads/b9a7a8d483a15cfdf7d9.jpg)](/downloads/b9a7a8d483a15cfdf7d9.jpg)
 
-Access to Allow Email Override option
-
-So, when the [Security Admin system is enabled](/components/security-admin/turn-security-admin-on-or-off/), each time you log into your site and try to access Shield Security plugin features, you'll be prompted to supply your security admin PIN. To override and switch off the Security Admin restrictions, please click a little link for sending the verification email first (Disable Security Admin via Email option).
+On the PIN prompt, check that you can access the masked address below **Disable Security Admin via Email**. Shield sends the link to the [Report Email](/components/reports/reports-overview/) address, or the site administrator's email if no report address is set. An administrator with access can check **Reports → Reporting & Alerts Configuration → Email notifications**.
 
 [![Forgotten PIN prompt offering to disable Security Admin by email.](/downloads/4515cfc8dbaeb1e187dd.jpg)](/downloads/4515cfc8dbaeb1e187dd.jpg)
 
-Disable Security Admin via Email option link
+**Confirming removal turns off Security Admin and clears both the PIN and the list of persistent Security Admins.** Check which administrators should regain access before continuing.
 
-Once you've done this, you'll receive an email to confirm the Security Admin restrictions removal. 
+1. Select **Disable Security Admin via Email** and confirm the request.
+2. Look for **Please Confirm Security Admin Removal**. Check that you requested it and that the username in the message is yours.
+3. Open the link in the same browser while signed in to the WordPress account that requested it. Once the restrictions are removed, [restore Security Admin immediately](#restore-and-test-security-admin).
 
-**Important**: The email will be sent to the email address specified in the Reports section > Reports tab > [Report Email](/components/reports/reports-overview/)).
-
-The email subject will be 
-
-_"\[your site name\] Please Confirm Security Admin Removal"_
-
-Then, just click the link provided in this email to confirm the removal of the Security Admin restrictions. 
-
-**Important**: This link must be opened in the same browser that was used to make this original request. You also have to be logged into that site. Otherwise, you'll get a warning: 
-
-_The link you followed has expired._
-
-The Security Admin will be switched off and your security PIN will be removed for you automatically. Then, you can set a new security PIN if you want.
+If Shield rejects the link, you may see “Unexpected data. Please try again.” Check that you're signed in to the account that requested it and reopen the link. If it still fails, request a new one.
 
 <a id="How-to-use-a-forceoff-file-to-switch-off-the-Security-Admin-restrict-8VEeQ"></a>
 
 ## How to use a 'forceoff' file to switch off the Security Admin restrictions
 
-To do this,
+Use this only if no Security Admin can help and the email option is missing or doesn't work. The `forceoff` file [suspends Shield protection](/guides/regain-access/check-who-can-restore-access/#temporarily-suspend-shield-restrictions) for everyone and pauses normal logging.
 
-1.  log into your FTP manager for that site and create a "forceoff" file by [following the guide outlined in the article here](/guides/regain-access/check-who-can-restore-access/)
-2.  go to your [Security Admin system](/components/security-admin/turn-security-admin-on-or-off/) configuration and update your security PIN
-3.  then, remove a "forceoff" file.
+1. As the site owner, open your hosting file manager or connect by SFTP. In the Shield folder, usually `wp-content/plugins/wp-simple-firewall/`, create an empty file named `forceoff` with no extension. Leave Shield active.
+2. While signed in as a WordPress administrator, reload Shield and [set the new PIN](#restore-and-test-security-admin) as in step 1 below.
+3. **Delete `forceoff` immediately, even if the change failed.** Check that the file is gone and Shield's warning has cleared before testing.
+
+## Restore and test Security Admin
+
+1. Open **Configure → Security Admins → Security Admin**. Enter and confirm a new [Security Admin PIN](/components/security-admin/turn-security-admin-on-or-off/) and select **Save changes**.
+2. On ShieldPRO, check the **Security Admins** list. Add back any authorised persistent administrators who were removed and save the changes.
+3. Keep your session open. Sign in again in a private window without an IP bypass and open Shield. Check that it prompts for the new PIN and accepts it. Persistent Security Admins skip the prompt. If you're listed, use an unlisted administrator account for this test if available.

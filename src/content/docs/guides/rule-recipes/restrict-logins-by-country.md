@@ -2,121 +2,62 @@
 title: "Restrict logins by country"
 ---
 
-At the time of writing, Shield Security for WordPress doesn't offer any IP Geolocation services, except to draw in the limited data (country code) that CloudFlare provides, if you're using CloudFlare.
+This ShieldPRO example uses two rules. The first collects country data for public IP addresses. The second stops signed-out requests to `/wp-login.php` unless the IP's country code is `GB`. It also affects password resets and other actions on that path. It doesn't cover other login paths or requests that bypass Shield.
 
-We will soon release an extension to the Shield plugin to provide this functionality for those sites that desire it.
-
-This demonstration video highlights an important technique when creating rules for your security requirements: you should create rules to perform a single task and use multiple, separate rules together to achieve the results you need.
-
-The goal in this case was to restrict access to the WordPress login page to a specific country. In order to get there we had to create 2 separate rules:
-
--   A rule to store IP Geolocation data for all HTTP requests (Shield doesn't do this by-default)
--   A rule to prevent requests from completing for all requests to the login page outside of a specific country.
-
-Watch the video: [Login country restrictions](https://vimeo.com/908609951).
-
-**Please note**: The video in this article was recorded using an older version of ShieldPRO. The steps and features shown are accurate, but the interface may look slightly different from the current version.
+Watch the older ShieldPRO video [Login country restrictions](https://vimeo.com/908609951). Check the data source and test the rules below before using them on your site.
 
 <a id="Restrict-Access-To-WordPress-Login-Page-Using-Geo-IP-Country-Data-Rule-YVn7E"></a>
 
 ## Restrict Access To WordPress Login Page Using Geo IP Country Data Rule Summary
 
-As a general rule, we don't think it's a good idea to use Geolocation data to perform large restrictions on the site. This is because these data can be manipulated, invalid, incorrect or not quite accurate.
+**Missing or incorrect country data can lock you out.** Inverting a match for `GB` also rejects a request when Shield has no country code. If you need to allow unknown locations, don't use this rule. An IP's country can be inaccurate and doesn't prove where the user is.
 
-However, we provide some rules to help you perform some Geolocation specific rules.
+Ask your host to confirm that Shield sees the visitor's public IP. If you use Cloudflare, check that only your trusted proxy can supply the country header. Otherwise, you'll need a developer or an integration to supply country data through the `shield/get_ip_geo_data` filter. Without a trusted source, stop here.
 
 <a id="Setting-Up-Rules-Steps-Aimup"></a>
 
 ### Setting Up Rules Steps
 
-To get started, we navigate to "Create New Rule" page and then create x2 rules.
+Test on a staging site that uses the same country data source as your live site. Keep an administrator signed in and check [who can restore access](/guides/regain-access/check-who-can-restore-access/) before creating either rule. New rules activate immediately.
 
-**Important**: We cannot do anything with Geolocation data until were told Shield to collect it first.
+For each rule, open **Configure → Custom Rules Manager → Create New Rule**. Enter a distinct rule name and description, keep Shield's existing whitelisting rules and exceptions enabled, accept the responsibility warning and select **Create New Rule** to save.
 
 **#1 Rule: Collect Geo IP data**
 
-1.  Select specific condition
-    
-    **IF**
-    
-    1.  Is Valid Public IP Address
-
-  
-
-1.  Select response
-    
-    **THEN**
-    
-    1.  Update Geo IP data
-    2.  Confirm using Cloudflare as our data source
-        
-        **Note**: If you're not using Cloudflare on your site, then this isn't going to work for you until we release our Geolocation extension for ShieldPRO.
-        
-
-**The summarized #1 rule is as follows**
-
--   **IF** a request comes from a public IP address; **THEN**
--   collect Geo IP data from Cloudflare.
+1. Under **If**, select **Is Valid Public IP Address**.
+2. Under **Then**, select **Update IP Geo Data**. Tick **Use CloudFlare As Geo Data Source?** only if your host confirmed the Cloudflare setup. Save the rule.
+3. Visit the site from known UK and non-UK public IPs. Make sure neither test IP nor the login path bypasses Shield. In **Investigate → WP Activity Log**, select a recorded IP address to open **Investigate IP**. Use **IP Lookup** to select each test IP. Under **Overview → IP Identity**, check **Country**. If the code is wrong or shows **Unknown** for either known location, resolve that before proceeding.
 
 **#2 Rule: Restrict Access To WordPress Login Page from outside a specific country**
 
-1.  Select specific condition
-    
-    **IF**
-    
-    1.  Is Valid Public IP Address; **AND**
-    2.  Is Logged In Normal; **Invert**
-        
-        The "Invert" option means "do the opposite of what this condition states".
-        
-        In this case we use this option because we don't want to restrict the logged-in users but the non-logged in only.
-        
-    3.  ;**AND**
-    4.  Match Request Path
-        
-        d1. Match type: Equals
-        
-        d2. Path To Match: /wp-login.php
-        
-    5.  ;**AND**
-    6.  Match Request Country Code: add GB; **Invert**
-        
-        We need to invert this condition.
-        
-        **THEN** (select response)
-        
-    7.  PHP Die
-        
-        a1. User Display Message: You are not the correct country to access this page
-        
-        **Note**: PHP Die isn't great for user experience. We use this just as demonstration of this rule.
-        
+Under **If**, use **Add Another Condition** to join all four conditions with **AND**.
 
-**The summarized #2 rule is as follows**
+1. **Is Valid Public IP Address** — **As-Is**.
+2. **Is Logged In Normal** — **Invert** to match signed-out visitors.
+3. **Match Request Path** — **As-Is**. Set **Match Type** to **Equals** and **Path To Match** to `/wp-login.php`. Check the actual login path on your site. Case and trailing slashes matter. A query string doesn't change the path.
+4. **Match Request Country Code** — enter `GB` in **Country Code** and select **Invert**.
 
--   **IF** a request comes to the site from a public IP address; and
--   the user is not logged-in; and
--   the request path is equal to /wp-login.php (login page); and
--   the request is not coming from the country GB; **THEN**
--   terminate the request.
-
-3.  Give a rule name: Prevent WP Login Access Outside GB
-4.  Give a rule description: Prevent access to the wp-login page from outside GB for non-logged-in users
-5.  Check both confirmation checkboxes
-6.  Click to create the new rule
+Under **Then**, select **PHP Die**. Enter a **User Display Message** such as “Login is unavailable from this connection. Contact the site administrator.” Save the rule as **Prevent WP Login Access Outside GB** with a description of who it affects.
 
 <a id="Ordering-Of-The-Rules-XdzxT"></a>
 
 ### Ordering Of The Rules
 
-If we want to prevent access to the wp-login page from outside GB, then we have to ensure that it's from GB and in this case, we need to collect the Geo IP data. If the order of these x2 rules under the Manage page is reversed, it'll be backwards - we are trying to prevent access to the wp-login page _without_ knowing the origin of request.
+In **Custom Rules Manager**, put the collection rule above the restriction rule. Drag the rows to reorder them if needed. Ordering alone can't supply missing data.
 
-So, we ensure that the order is correct:
+Test signed out on staging without a bypass. Include a first visit from an IP that Shield hasn’t seen before, as Shield can reuse stored country data.
 
-1.  Collect IP geo data
-2.  Prevent WP login access outside GB
+| Country for the test IP | Expected result at `/wp-login.php` |
+| --- | --- |
+| `GB` | The login form opens and you can sign in with a valid account. |
+| Another country | The rule displays your message. |
+| Unknown | The rule displays your message, even for a UK visitor. |
 
-In case you lock yourself out of your own site because of your rules, please use a [forceoff method outlined here](/guides/regain-access/check-who-can-restore-access/) and then disable that rule.
+Check that other pages still open and signed-in users are unaffected by this rule. If you can't verify these results, switch off the restriction in **Custom Rules Manager** and leave it off the live site.
+
+If the tests pass, keep an administrator signed in on the live site. Set up the collection rule there and verify the country codes before adding the restriction. Repeat the tests without a bypass and switch off the restriction if any result differs.
+
+If you lose access, [follow the recovery guide](/guides/regain-access/check-who-can-restore-access/) and deactivate the restriction.
 
 We also recommend you to read:
 

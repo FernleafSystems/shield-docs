@@ -2,14 +2,21 @@
 title: "Restrict access to uploads"
 ---
 
-For whatever reason, you may want to restrict access to browse certain WordPress directories. The most obvious directory to prevent browsing is `/wp-content/uploads/`  .
+If you want to stop visitors browsing `/wp-content/uploads/`, ask your host to disable directory listings. If the files themselves must be private, ask your host to restrict direct access to them too. Hiding a listing still leaves individual file URLs accessible to anyone who knows them unless you restrict access separately.
 
-Most web servers, Apache or nginx, provide restrictions for this by default, but sometimes this sort of restriction isn't in-place. You can either reach out to your web hosting provider, or you could use a Custom Security Rule to apply restriction in a way that suits your situation.
+**Shield can only act on requests that reach WordPress.** If the web server or a CDN serves a directory listing or an uploaded image directly, a custom rule can't block it.
 
-In this example, we set up a rule such that any web request sent to `/wp-content/uploads/`  is blocked with a message. You can respond however you think is best.
+This optional ShieldPRO rule displays a message only when WordPress handles the uploads directory path itself. Test it on staging first.
 
-Here are some important points to note about this rule:
+1. Open **Configure → Custom Rules Manager → Create New Rule**.
+2. Under **If**, select **Match Request Path**. Set **Match Type** to **Equals** and **Path To Match** to `/wp-content/uploads/`. Use the actual path on your site, including the trailing slash.
+3. Under **Then**, select **PHP Die** and enter a **User Display Message** such as “Directory browsing is unavailable.”
+4. Enter a rule name and description. Keep Shield's existing whitelisting rules and exceptions enabled, accept the responsibility warning and select **Create New Rule**.
 
--   This rule will not impact your site's ability to access images uploaded to your WordPress site. The reason is that if an image file exists on the path specified in the web request, it'll be returned by the server. It is only when the file doesn't exist that WordPress is loaded, and then Shield's Custom Security Rule is applied.
--   In our example we simply `die()`  , but you may chose to redirect the request, increment the IP offense counter for the visitor, or do any number of things. It's up to you.
--   Always, always, always test your rules to ensure that they work for your site without interrupting your normal visitor experience or site functionality.
+Sign out and check each case. Make sure neither your IP address nor the uploads path is whitelisted. A bypass means Shield skips this rule even when the path matches.
+
+- Open the directory URL. If WordPress handles the request, expect your message. **PHP Die** doesn't set a 403 status itself. If you see a file listing, ask your host to turn it off. A **403 Forbidden** response means only that this request was refused. If in doubt, ask your host to confirm which directories and files are protected.
+- Open an existing file directly. Confirm that public images still load and that visitors can't open files you intended to keep private.
+- Try a missing file under the directory. Expect your site's usual response, typically **404 Not Found**. The rule matches only the exact directory path, so it won't show your message for a child path or for the path without its trailing slash.
+
+If the result is unexpected, switch off the rule in **Custom Rules Manager** and check with your host how the request is served.

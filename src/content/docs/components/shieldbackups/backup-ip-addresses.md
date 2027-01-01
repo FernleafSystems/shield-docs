@@ -6,68 +6,29 @@ title: "Backup IP addresses"
 
 ## What is the purpose of this page?
 
-Our backup servers can send a lot of requests to your site in order to process and complete a full site backup. These requests can trigger firewalls and simple rules on the web hosting platform and trigger an IP Block.
+A fixed list of [ShieldBACKUPS](/components/shieldbackups/shieldbackups-overview/) IP addresses here could go out of date. Ask [ShieldPRO support](/start-here/getting-help/contact-shieldpro-support/) for the current IPv4 and IPv6 addresses for your site. If a backup fails, check for evidence of a block before changing any access rules.
 
-If you want your sites to be backed up by [ShieldBACKUPS](/components/shieldbackups/shieldbackups-overview/), these IP addresses should be whitelisted so that they never encounter a block and can process backups quickly and successfully.
+1.  Note the backup time and time zone. Ask your host to check its firewall logs for a matching request, source IP address and rule.
+2.  Check [Investigate → WP Activity Log](/components/logs/review-site-activity/) at the same time. A host firewall can block requests before they reach WordPress. Requests that reach Shield still need to pass its backup key and IP checks.
+3.  If you see **Backup Request Refused: Unknown IP**, the key matched but Shield didn’t recognise the address. This alone doesn’t prove the key was exposed. Don’t add an exception for that IP. Report unexpected requests to ShieldPRO support promptly. Never send the key.
+4.  If there’s no matching event and your host finds no block, report the backup time and error to ShieldPRO support before changing access rules. Omit keys and other private data.
 
 <a id="Understanding-IP-Jurisdications-d33g3"></a>
+<a id="understanding-ip-jurisdications"></a>
 
-## Understanding IP Jurisdications
+## Where are my backups processed?
 
-Due to compliance and privacy regulations, some businesses require that data is processed within a specific region. E.g. GDPR requirements effectively prohibits data processing outside of the EU.
-
-For this reason we provide servers and storage in 2 primary regions. Inside the EU, and outside the EU. When more are required, they can be added.
-
-Expanding upon these 2 regions, we currently support 3 primary jurisdictions
-
-1.  **United Kingdom \[U.K.\]** - these servers are based in the UK and will process sites with a UK jurisdiction, but will also process sites within the E.U.
-2.  **European Union \[E.U.\]** \- these servers are based in the E.U. and will process backups within the EU and the UK.
-3.  **United States & Other \[U.S.\]** - these servers are based in the U.S. and will process all backups for sites not within the U.K./E.U.
-
-U.K adheres to EU GDPR regulations, so the U.K. is essentially a subset of the EU. We provide UK so that clients with strict UK requirements can do so, but for most purposes, UK can be regarded as EU.
-
-There is the option to strictly assign any site to any given jurisdiction. This will however potentially limit backup processing as the available servers will be naturally limited. Please contact us if you need strict jurisdictional assignment.
-
-Please note, regardless of strictness, only UK/EU servers will process sites with UK/EU jurisdictions, and only US servers will process sites outside of the UK/EU.
+A request’s IP address doesn’t tell you where your backups are stored. If your data must stay in a particular region, confirm processing and storage locations with ShieldPRO support before enabling backups.
 
 <a id="IP-Addresses-To-Whitelist-LEJnU"></a>
-
-### IP Addresses To Whitelist
-
+<a id="ip-addresses-to-whitelist"></a>
 <a id="ShieldBACKUPS-IPv4-NCCyE"></a>
-
-### ShieldBACKUPS IPv4
-
--   \[**UK**\] 134.122.111.242 (**new**)
-    
-      
-    
--   \[**EU**\] 159.89.12.179 (**new**)
-    
-      
-    
--   \[**US**\] 157.245.85.9 (**new**)
--   \[**US**\] 159.89.235.171 (**new**)
--   \[**US**\] 161.35.119.42 (**new**)
--   \[**US**\] 138.197.226.226 (**new**)
--   \[**US**\] 142.93.7.138 (**new**)
-
-  
-
-Normally the above IP address are sufficient, but if you're dealing with an server/application that uses IPv6 addresses, please also use:
-
+<a id="shieldbackups-ipv4"></a>
 <a id="ShieldBACKUPS-IPv6-XXBju"></a>
+<a id="shieldbackups-ipv6"></a>
 
-### ShieldBACKUPS IPv6
+## Which IP addresses should my host allow?
 
--   \[**UK**\] 2a03:b0c0:1:e0::4330:d001 (**new**)
+If your host confirms a block, give [ShieldPRO support](/start-here/getting-help/contact-shieldpro-support/) the time, time zone, blocked address and rule name. Ask them to verify the address before your host makes an exception.
 
-  
-
--   \[**EU**\] 2a03:b0c0:3:f0::7eac:d000 (**new**)
-
-  
-
--   \[**US**\] 2604:a880:400:d1:0:1:7d3:8001 (**new**)
--   \[**US**\] 2604:a880:400:d1:0:1:802:2001 (**new**)
--   \[**US**\] 2604:a880:400:d1:0:1:b41:d001 (**new**)
+Ask your host to limit any exception to the verified backup traffic and the rule that blocked it. Keep the firewall enabled. [Request a manual backup](/components/shieldbackups/scheduled-and-manual-backups/) and confirm it finishes successfully. If it still fails, review the new log entries with support before changing any more rules.

@@ -2,38 +2,21 @@
 title: "Outbound connections"
 ---
 
-[ShieldPRO](https://getshieldsecurity.com/) makes a few outbound connections in the course of operations on the site. This article will outline all of these and briefly explain the purpose.
+If your host restricts outbound HTTPS connections, allow the hostnames for the Shield features you use. These are common destinations for Shield 22.6.0. Your site may need others depending on your configuration.
 
-> **#1 License Verification (Keyless Activations)**
+| Hostname | Purpose |
+| --- | --- |
+| `api.getshieldsecurity.com` | Verify a [ShieldPRO](https://getshieldsecurity.com/) license using keyless activation. |
+| `net.getshieldsecurity.com` | Contact ShieldNET for File Locker keys and decryption, IP reputation checks, WPHashes access tokens, license activation with an API key, translations and SureSend two-factor emails. Shield also sends plugin telemetry here when ShieldPRO is active or when you turn on **Anonymous Usage Statistics** in Shield Free. |
+| `api.orlesecurity.com` | Use WPHashes to get reference file hashes, download malware patterns and check plugins and themes for known vulnerabilities. |
+| `raw.githubusercontent.com` | Download the comment spam list and fetch malware signatures if WPHashes doesn't supply a complete set. |
+| `api.aptoweb.com` | Identify premium plugins and check the server clock in Debug Info. |
+| `api.yubico.com` | Verify one-time passwords when YubiKey authentication is enabled. |
+| `wphashes.com` | Convert a security report to PDF. |
+| `api.pwnedpasswords.com` | Check for leaked passwords using the first five characters of the password hash. |
+| `api.crowdsec.net` | Send signals to CrowdSec and retrieve blocking decisions. |
+| `switches.orlesecurity.com` | Check whether Shield Backups is paused. |
 
-Domain:
+For [Network Sync](/guides/import-export/network-sync/), allow each client to contact the master's hostname and the master to contact each approved client's hostname.
 
--   api.getshieldsecurity.com
-
-The purpose of these outbound connections is to verify the ShieldPRO license. Which one it uses depends on the version of the plugin, but ultimately they lead to the same location.
-
-> **#2 ShieldNET Operations**
-
-Domains:
-
--   net.shieldsecurity.io
-
-ShieldNET is a general term, encompasing operations and network intelligence for the ShieldPRO plugin. This is typically used by the FileLocker system and other ShieldPRO features.
-
-> **#3 WPHashes API**
-
-Domains:
-
--   wphashes.com
-
-WPHashes is an API we use (and we created) to gather information and data used in many ShieldPRO operations. This API also helps assume and replace processing and computation operations that the ShieldPRO plugin would otherwise need to perform.
-
-> **IP Whitelisting?**
-
-There are no outbound IPs available to whitelist, as we make use of the CloudFlare reverse proxy across our entire infrastructure. This means our inbound IP addresses are changeable.
-
-> **Future Updates**
-
-You will need to check back here in order to ensure your outbound whitelists are kept up-to-date. You can use the date below to determine whether you need to review your settings.
-
-Domains List Last Updated: 2021-05-11
+Use hostnames because IP addresses can change. After changing the firewall rules, retry the affected feature. If it still fails, ask your host to check the outbound firewall logs for blocked requests, including redirects. Verify any additional destination before allowing it.

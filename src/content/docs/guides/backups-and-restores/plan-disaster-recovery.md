@@ -2,58 +2,60 @@
 title: "Plan disaster recovery"
 ---
 
-Even well-maintained WordPress sites can face unexpected problems — whether due to plugin errors, malware attacks, or hosting failures. ShieldBACKUPS ensures you always have a reliable backup ready to restore your site quickly. Here are some real-world examples of how ShieldBACKUPS can help:
+ShieldBACKUPS stores backups off-site. Recovery is manual, so plan how you’ll download and restore a working copy if a plugin fails, your site is hacked or your server goes offline.
+
+-   Check that you can access your ShieldPRO account, email, hosting and DNS settings if WordPress is offline. If you can’t reach the WordPress dashboard, use your hosting control panel or ask your host for help accessing the files and database.
+-   Confirm that you can download a recent, successful [scheduled or manual backup](/components/shieldbackups/scheduled-and-manual-backups/). Decide how much new data you could afford to lose and how you’ll recover changes since that backup.
+-   Set up a separate test site with its own database. Ask your host to block public access to that site before you [test a restore](/guides/backups-and-restores/restore-a-site/). Time the download, restore and checks. If that takes longer than you can afford to be offline, agree a faster recovery plan with your host.
+
+Here are four examples of how to respond.
 
 <a id="1---Plugin-Update-Causes-Site-Crash-VPQlP"></a>
 
 ## #1 - Plugin Update Causes Site Crash
 
-**What happened:**
+**What happened**
 
 An eCommerce site updated a payment gateway plugin and encountered a fatal error, making the site inaccessible.
 
-**How ShieldBACKUPS helped:**
+**How to recover**
 
-Because ShieldBACKUPS runs scheduled automatic backups, the site owner was able to restore the last working backup with a single click via the Shield Security PRO interface. This minimised downtime and prevented lost sales.
-
-> **Note**: Backups are not triggered automatically by plugin updates; they rely on [regular scheduled backups or manual initiation](/components/shieldbackups/scheduled-and-manual-backups/).
+Ask your host or developer whether it’s safe to roll back just the affected plugin to its previous version. If a site restore is needed, choose a successful backup from before the failed update. Don’t assume the update triggered a backup. If you restore the database, [reconcile newer orders and payments](/components/shieldbackups/woocommerce-support/) before reopening checkout.
 
 <a id="2---Malware-Infection-zkz87"></a>
 
 ## #2 - Malware Infection
 
-**What happened:**
+**What happened**
 
 Malicious code injected by a vulnerable plugin altered site files and redirected visitors to malicious sites.
 
-**How ShieldBACKUPS helped:**
+**How to recover**
 
-A clean backup taken before the infection was restored after malware cleanup. This saved hours of manual repair and got the site back to normal quickly.
-
-> **Note**: ShieldBACKUPS does not automatically create backups before malware removal; you must have a recent backup available from the [scheduled backups or manual backups](/components/shieldbackups/scheduled-and-manual-backups/).
+Ask your host to block public access to the affected site. Preserve a private copy for investigation. Choose a backup from before the suspected compromise. Have a security specialist check it in isolation, fix the cause of the infection and replace exposed credentials before bringing the site back online. If you can’t establish when the infection began, don’t assume an older backup is clean.
 
 <a id="3---Hosting-Server-Crash-f_Am8"></a>
 
 ## #3 - Hosting Server Crash
 
-**What happened:**
+**What happened**
 
 The hosting provider’s server failed, resulting in data loss and site downtime.
 
-**How ShieldBACKUPS helped:**
+**How to recover**
 
-Since backups are stored offsite on Shield Security’s secure data storage systems unaffected by the hosting environment, the site owner could download the backup archive and [restore the entire site](/guides/backups-and-restores/restore-a-site/) on a new server.
+If the original host is unavailable, download a known working backup and [restore it on a new server](/guides/backups-and-restores/restore-a-site/). Recover any missing changes from separate records and test the site before pointing the domain to the new server.
 
 <a id="4---Manual-Code-Edit-Error-niw6g"></a>
 
 ## #4 - Manual Code Edit Error
 
-**What happened:**
+**What happened**
 
 Editing the _functions.php_ file caused the site to show a white screen error.
 
-**How ShieldBACKUPS helped:**
+**How to recover**
 
-A recent backup was available to download from the Shield Security PRO interface. The site owner downloaded the backup and [restored the site manually](/guides/backups-and-restores/restore-a-site/) — no need for complex recovery processes or developer intervention.
+Keep a copy of the edited file. If that was the only change, use your host’s file manager to replace just that theme’s `functions.php` with a known working copy from the same theme version. Test the site and dashboard. A [full restore](/guides/backups-and-restores/restore-a-site/) could overwrite unrelated changes.
 
 For detailed ShieldBACKUPS setup instructions and activation steps, see our [Quick Start Guide here](/guides/backups-and-restores/get-started-with-shieldbackups/).

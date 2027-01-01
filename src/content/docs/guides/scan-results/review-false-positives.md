@@ -2,52 +2,40 @@
 title: "Review false positives"
 ---
 
-We sometimes hear that some people are not satisfied with the numbers of false positives in their malware scan results.
-
-Firstly, we want to say that we aren't ignorant of this and don't disregard this issue. We have put in an immense amount of effort to eliminate false positives as much as possible. But there is room for improvement. In this article we'll outline what and why, and where improvements can be made, with your help.
-
 <a id="Why-do-you-get-false-positives-7jLun"></a>
 
 ## Why do you get false positives?
 
-False positives are where the scanner spots content in a file that matches a typical malware **pattern**. It may be malware, and it may not be malware.
-
-If it's not malware, then this is a "false positive".
+A malware pattern can also occur in legitimate code. When the scanner flags harmless code as potential malware, that's a false positive. A repeated warning alone doesn't tell you whether the file is safe.
 
 <a id="How-does-Shield-handle-false-positives-U2zmZ"></a>
 
 ## How does Shield handle false positives?
 
-Shield will try to automatically remove irrelevant false positives from your results so you never have to be bothered by them.
+Shield can skip malware matching when a file matches a trusted original, for example from [WordPress.org](https://wordpress.org/). Where your plan includes MALai assessments, Shield can filter out a malware finding classified as **Confirmed clean**. Check any separate warning about a changed file.
 
-The main method is to examine the original contents of files from [WordPress.org](https://wordpress.org/) plugins and themes to determine whether the code is the same as the original, or not.  This is to say that if the file from the scan result is identical to the file originally released in that plugin/theme from WordPress.org, then we can safely disregard this false positive and never show it to you.
-
-That's great for [WordPress.org](https://wordpress.org/) plugins and themes (because we can examine the original code). Shield is doing this automatically every time you do a scan.
-
-If Shield can't verify the original file content, it can't hide the result.
-
-This is particularly true of **premium plugins and themes**. Since we can't verify original files from premium plugins and themes, we can't hide those false positive results.
+Shield hides **Predicted clean** findings by default. The prediction can change. To review these findings in the **PHP Malware** table, select **Display results → Show Predicted Clean Results**.
 
 <a id="What-other-ways-do-we-have-of-removing-False-Positives-I067j"></a>
+<a id="what-other-ways-do-we-have-of-removing-false-positives"></a>
 
-## What other ways do we have of removing False Positives?
+## How do I check a finding?
 
-When an admin clicks to "Ignore" a false positive, this gets sent to us and we record it. Each time it happens, we build up a knowledgebase of false positives (and also results that aren't - i.e when an admin clicks to repair or delete).
-
-So we have a measure called "False positive confidence" - a confidence level where the "network" says this result is a false positive.
-
-The higher the confidence score, the more likely the file is "okay". The lower the score, the less we know about the file's contents and you should investigate it using the links/tools in the scan results table.
+1. In **Shield → Actions Queue → Fix now**, open the **PHP Malware** results and select **View details** for the file. Note its path, the detected pattern if shown and the installed version of the software it belongs to.
+2. [Compare the entire file](/guides/scan-results/assess-suspected-malware/) with the same file in a trusted copy of that version. Don't run the suspect file. Even if the files match, check that the file belongs on your site and the flagged code has a legitimate purpose.
+3. If the file differs or is missing from the package, ask the developer to explain why. Leave any unverified finding open. If you confirm malware, contact your host or a security specialist for help containing it.
 
 <a id="What-can-we-do-about-premium-plugins-and-themes-FhfaO"></a>
 
 ## What can we do about premium plugins and themes?
 
-We add premium plugins and themes to our database so we can help to eliminate false positives for them also. 
-
-We do this with [our WP Hashes project](https://wphashes.com/) and scan everything where possible. 
+[WP Hashes](https://wphashes.com/) supports some premium plugins and themes. Whether Shield can verify your file depends on your plan, the product and its installed version. Get the matching package from the publisher or ask them to verify the file. For custom code, use your developer's trusted copy.
 
 <a id="What-if-youre-really-sick-of-the-false-positive-results-RFpOY"></a>
+<a id="what-if-youre-really-sick-of-the-false-positive-results"></a>
 
-## What if you're really sick of the false positive results?
+## How do I hide a verified false positive?
 
-Sadly, then, your only option is to switch off the feature.
+Use **Ignore** on that file alone and keep scanning enabled. This hides the finding on your site. It doesn't classify the file as clean. [Reporting samples to MALai](/components/scans/malware-scanner/) is separate.
+
+The finding can stay hidden even if the file changes at that path. To review it again, select **Display results → Show Ignored Results**, then **Unignore** for that file. [Run a new scan](/components/scans/run-a-manual-scan/) and check the current contents.

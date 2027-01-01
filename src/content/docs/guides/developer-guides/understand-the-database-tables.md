@@ -2,69 +2,63 @@
 title: "Understand the database tables"
 ---
 
-Shield uses a number of MySQL Database tables to manage all the features of the plugin, at the time of writing these are called:
+Shield table names start with your WordPress database prefix followed by `icwp_wpsf_`. For example, with the prefix `wp_`, the request log table is `wp_icwp_wpsf_req_logs`.
 
--   wp\_icwp\_wpsf\_`ips`  (IP Addresses)
--   wp\_icwp\_wpsf\_`ip_meta`  (IP Address Meta Data) (depends on `ips`  )
--   wp\_icwp\_wpsf\_`ip_rules`  (IP Rules) (depends on `ips`  )
--   wp\_icwp\_wpsf\_`botsignal`  (IP Bot Signals) (depends on `ips`  )
--   wp\_icwp\_wpsf\_`crowdsec_signals`  (CrowdSec Signals)
+Shield 22.6.0 defines the following tables. The tables present on your site can vary by version and feature.
 
-  
-
--   wp\_icwp\_wpsf\_`req_logs`  (Request/Traffic Logs) (depends on `ips`  )
--   wp\_icwp\_wpsf\_`at_logs`  (Activity Logs) (depends on `req_logs`  )
--   wp\_icwp\_wpsf\_`at_meta`  (Activity Logs Meta) (depends on `at_logs`  )
--   wp\_icwp\_wpsf\_`snapshots`  (Activity Snapshots)
-
-  
-
--   wp\_icwp\_wpsf\_`scans`  (Scans)
--   wp\_icwp\_wpsf\_`scanitems`  (Scan Items) (depends on `scans`  )
--   wp\_icwp\_wpsf\_`scanresults`  (Scan Results Sets) (depends on `scans`  )
--   wp\_icwp\_wpsf\_`resultitems`  (Scan Results Items) (depends on `scans`  )
--   wp\_icwp\_wpsf\_`resultitem_meta`  (Scan Results Item Meta Data) (depends on `resultitems`  )
--   wp\_icwp\_wpsf\_`malware`  (Malware entries)
--   wp\_icwp\_wpsf\_`file_locker`  (File Locker)
-
-  
-
--   wp\_icwp\_wpsf\_`rules`  (Security Rules)
--   wp\_icwp\_wpsf\_`event`  (Events)
--   wp\_icwp\_wpsf\_`user_meta`  (User Meta Data)
--   wp\_icwp\_wpsf\_`mfa`  (2FA registrations)
--   wp\_icwp\_wpsf\_`reports`  (Reports)
-
-Important: New tables may be added, or tables may be removed. This is not a live list of tables and we'll do our best to keep it up-to-date.
-
-That's around 20 tables. This does not slow your site. You could have a 1000 additional tables and it won't slow your site.
+| Table suffix | Stores | References |
+| --- | --- | --- |
+| `ips` | IP addresses | — |
+| `ip_meta` | IP address metadata | `ips` |
+| `ip_rules` | IP rules | `ips` |
+| `botsignal` | Bot signals | `ips` |
+| `crowdsec_signals` | CrowdSec signals | — |
+| `req_logs` | Web requests | `ips` |
+| `at_logs` | Activity logs | `req_logs` |
+| `at_meta` | Activity log metadata | `at_logs` |
+| `snapshots` | Site snapshots | — |
+| `scans` | Scans | — |
+| `scanitems` | Scan items | `scans` |
+| `scanresults` | Scan result sets | `scans`, `resultitems` |
+| `resultitems` | Scan result items | — |
+| `resultitem_meta` | Scan result item metadata | `resultitems` |
+| `malware` | Malware file records | — |
+| `malware_chunks` | Malware sample chunks | `malware` |
+| `file_locker` | File Locker data | — |
+| `rules` | Security rules | — |
+| `event` | Events and statistics | — |
+| `user_meta` | User metadata | `ips` |
+| `mfa` | Two-factor authentication records | — |
+| `reports` | Security reports | — |
+| `importexport_profiles` | Sync profiles | — |
+| `importexport_sites` | Client sites | — |
 
 <a id="Tables-Linked-By-Foreign-Keys-MDTsi"></a>
 
 ## Tables Linked By Foreign Keys
 
-We also use foreign keys to link some tables together, to reduce data duplication. For example, the table: "ips" is a store of all the IP addresses used on the site. It is linked to from the traffic requests (`req_logs`  ), activity log (`at_logs`  ), ip rules (`ip_rules`  ), bot signals (`botsignal`  ) tables.
-
-The tables that deal with scans and scan results (`scans`  , `scanresults`  , `scanitems`  , `resultitems`  and `resultitem_meta`  ) are all also interlinked.
-
-This means that if, for any reason, you want to delete a table, you may not be permitted to do so unless you also delete the linked tables.
+The **References** column lists the targets of each table's foreign keys. For example, an activity entry in `at_logs` points to a request in `req_logs`, which points to an address in `ips`. Deleting a request directly can also delete linked activity entries and their metadata.
 
 <a id="How-To-Delete-all-the-traffic-logs-sTkFv"></a>
+<a id="how-to-delete-all-the-traffic-logs"></a>
 
-## How-To: Delete all the traffic logs
+## Traffic log cleanup
 
-There's no way to do this from within the plugin, but if you wanted to delete all the traffic logs, you could simply `truncate`  the traffic log table: `req_logs`
+Neither **Web Request Log** nor **WP Activity Log** has a button to clear all entries. Don't use `TRUNCATE` to clear either log. MySQL can reject it when another table references the log, and clearing a table can destroy investigation history.
 
-Bear in mind that the Activity Logs table is linked to the request logs and so when you delete any entry in the traffic log table, the corresponding Activity Log that is linked to it will also be deleted.
+Shield checks for expired logs hourly. It keeps a request while any activity entry still refers to it, even after the request's usual retention period ends. To change how long Shield keeps logs, see the [retention periods and developer filters](/components/logs/#how-long-shield-keeps-logs).
 
 <a id="How-To-Delete-all-the-Activity-Logs-wymQp"></a>
+<a id="how-to-delete-all-the-activity-logs"></a>
 
-## How-To: Delete all the Activity Logs
+## Activity log cleanup
 
-Just as with the traffic logs, you can delete the Activity Logs, too. Simply truncate the `at_logs`  table. Corresponding activity log meta entries in the `at_meta`  table will also be deleted as they are linked.
+Shield removes expired activity entries according to the event type. It then checks which expired requests can be removed. If a cleanup run reaches its time limit, the next run continues the work.
 
 <a id="Deleting-Tables-Me5tb"></a>
 
 ## Deleting Tables
 
-Shield will cache the state of its Database tables so that it doesn't need to check it on every WP page load. If you delete the tables directly on the database, the Shield plugin will not know about that and when you load WordPress you'll start seeing PHP errors relating to the fact that Shield is attempting MySQL queries on tables that don't exist. This cache is around 60 seconds, so you can expect the see the log errors disappear as Shield catches up.
+MySQL can prevent you from dropping a table if another table references it through a foreign key. Don't drop Shield tables manually, even when Shield is inactive. Deactivating Shield clears scan results and File Locker's saved copies.
+
+**Back up the database before maintenance.** If Shield offers **Run Database Repair**, the repair can delete tables containing logs, IP rules and scan results. Repair won't recover lost records.

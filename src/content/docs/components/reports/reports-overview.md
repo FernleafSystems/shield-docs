@@ -2,41 +2,23 @@
 title: "Reports overview"
 ---
 
-Reports section is a central "Alerts" and "Info" reporting system.
+Open **Reports → Reporting & Alerts Configuration → Email notifications** to choose which reports and alerts you receive and where Shield sends them.
 
-For example, rather than 1 email per scan, you'll get 1 email per site, as often as you prefer.
+1. [**Security summary**](/components/reports/security-summary/) covers site activity and outstanding issues. Both Free and ShieldPRO offer **Weekly** (default) and **Disabled**. **Daily** requires ShieldPRO.
+2. Under [**Security Alerts**](/components/reports/alert-options/), choose which events and scan findings trigger an email. A scan alert requires at least one new finding. It can group several findings and show how many earlier ones remain open.
 
-And, you'll only ever be notified once per item/result. No more, no less. So you can act on it there and then, or not, but you'll not hear about it again via email.
-
-This section is accessible from within the main navigation menu > Reports > **Reporting & Alerts Configuration.**
-
-[![Reports page with shortcuts to security reports, alert configuration and charts.](/downloads/47ca44eb401b8d974af2.jpg)](/downloads/47ca44eb401b8d974af2.jpg)
-
-Access to Reports
-
-Reports are composed of the 2 parts:
-
-1.  [**Security Summary Reports Frequency**](/components/reports/security-summary/) - How often should you be sent information reports
-2.  [**Security Alerts**](/components/reports/alert-options/) - Receive instant alert email reports to critical security events that occur on your WordPress site.
-
-**Important**: Depending on your settings and cron timings, the report may contain a combination of alerts, statistics and other information.
-
-To view these reports or create your own custom security reports, [read this article here](/components/reports/manage-security-reports/).
-
-Apart from the Reports options, there is also Report Email option.
+Changing the summary schedule doesn't change your alerts. To view saved reports or create a custom report on an eligible plan, see [Manage security reports](/components/reports/manage-security-reports/).
 
 <a id="How-to-use-Report-Email-option-s9v6n"></a>
 
 ## How to use Report Email option
 
-You can use this option to see or configure where all email reports and admin notifications for the Shield plugin will be sent.
-
-If you leave this filed empty, it'll default to the site administration email address which will be displayed for you in the option description.
-
-To access this option, go to the Reports section > Reporting & Alerts Configuration > **Email Notifications**.
+Under **Email notifications**, enter an address you monitor in **Report Email** and select **Save changes**. This sets the recipient for reports and admin notifications. Expand the field description to check the site's default administration email address.
 
 [![The Report Email field is expanded under Reporting &#38; Alerts Configuration to explain the default address.](/downloads/fab8370176bec2a4dba8.jpg)](/downloads/fab8370176bec2a4dba8.jpg)
 
-Access to Report Email option
+Leaving **Report Email** blank doesn't turn off email. Shield uses the site administration address by default.
 
-If you don't want these emails to be sent to the default - site admin email address, you can customise it by entering the email address you want. The all emails sent by the plugin will be sent to that email address.
+Shield holds scheduled summaries and alerts about scan findings, File Locker changes and hidden plugins until you choose an address or **24 hours have passed since installation**. Other admin notifications can go out immediately.
+
+After the hold ends, Shield sends pending alerts the next time it processes them. If the field is still blank, they go to the site administration address.
