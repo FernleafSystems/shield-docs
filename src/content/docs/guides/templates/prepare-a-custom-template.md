@@ -2,7 +2,7 @@
 title: "Prepare a custom template"
 ---
 
-Starting with Shield 9.1, we'll be offering the ability to change the content shown to users through the use of custom templates.
+Since Shield 9.1, you can change the content shown to users through the use of custom templates.
 
 Please note that this is a [Premium feature only](https://getshieldsecurity.com/). 
 
@@ -18,7 +18,7 @@ The Shield Security support team **will not create customized templates for you
 
 ### **Guideline #1**
 
-Templates may only be created, edited and stored within your active theme directory.  If you edit the templates within the Shield plugin, you'll lose these customizations with each Shield plugin upgrade.
+Create, edit and store your custom templates within your active theme directory, not within the Shield plugin.  If you edit the templates within the Shield plugin, you'll lose these customizations with each Shield plugin upgrade.
 
 _You must store your custom templates in your theme directory_. (unless you use the WP filter provided. See Guideline #10)
 
@@ -26,15 +26,15 @@ _You must store your custom templates in your theme directory_. (unless you use 
 
 ### **Guideline #2**
 
-Custom templates for the Shield Security plugin are only stored within the \` `shield_templates` \` directory inside your active theme.  They cannot be stored anywhere else (at this time).
+By default, custom templates for the Shield Security plugin are stored within the `shield_templates` directory inside your active theme.  To store them anywhere else, see [Guideline #10](#Guideline-10--JKH9).
 
-For example, if your theme is 'twentyeleven\`, then the custom templates directory will be:
+For example, if your theme is 'twentyeleven', then the custom templates directory will be:
 
 ~~~
 /wp-content/themes/twentyeleven/shield_templates/
 ~~~
 
-If you have a child theme (highly recommended), use your child theme directory, not the parent theme, for the same reasons as outlined in Guideline #1.
+If you have a child theme (highly recommended), use your child theme directory, not the parent theme, because updating the parent theme can overwrite your templates.
 
 <a id="Guideline-3-mqrMR"></a>
 
@@ -44,7 +44,7 @@ The name of the template file must **_exactly match_** the name of the origin
 
 For example, all email templates are in a subfolder: `email`
 
-Extending the example from Guideline #2, if you wish to extend email template "my\_email.twig", the full path to the custom template would be:
+Extending the example from Guideline #2, if you wish to customize email template "my\_email.twig", the full path to the custom template would be:
 
 ~~~
 /wp-content/themes/twentyeleven/shield_templates/email/my_email.twig
@@ -64,9 +64,9 @@ It also means you cannot embed PHP directly into the template files. Trying to d
 
 Some templates use important variables. If you don't include the necessary variable, then you will likely break your installation and things won't run as you expect.
 
-If you try to include or access non-existent variable, the system will generate a fatal error while trying to render the template.
-
 An example of this is the 2-Factor Authentication email... if you don't output the variable for your 2FA code, then your email won't contain the 2FA code and your users wont be able to login.
+
+If you try to output a variable that doesn't exist, it will normally appear blank, without an error, so check the names carefully.
 
 We'll make it clear in the documentation for each template which elements are important. If you retain those elements exactly as-is from the original template, then you won't go wrong.
 
@@ -74,11 +74,11 @@ We'll make it clear in the documentation for each template which elements are im
 
 ### **Guideline #6**
 
-TWIG is a templating language and if you don't follow the syntax, it'll break processing with a fatal error, just like with PHP. If you have any doubts, refer to the original template for the syntax.
+TWIG is a templating language and if you don't follow the syntax, Shield can't render the template and will output an error message instead of its content. If you have any doubts, refer to the original template for the syntax.
 
 For example, to print a variable, you'd use the double braces syntax:   **{{ variable\_name }}** 
 
-This syntax must be precise. You must use double-braces and the precise name of a variable (that exists). If you get the variable name wrong, it'll break. If you use single-braces, it'll break.
+This syntax must be precise. You must use double-braces and the precise name of a variable (that exists). If you get the variable name wrong or use single-braces, its value won't be output, and you normally won't see an error message.
 
 <a id="Guideline-7-HkoGt"></a>
 
@@ -86,7 +86,7 @@ This syntax must be precise. You must use double-braces and the precise name of 
 
 As stated, Shield uses TWIG templates. To make things easier, we use inheritance and most templates extend other templates. This allows us to compose templates more quickly without needing to re-write and repeat common code and content.
 
-You must include all the extra "bits and pieces" in the templates or you may break functionality, particularly the " **extend**" command and "**block**"s.
+You must include all the extra "bits and pieces" in the templates or you may break functionality, particularly the "**extends**" command and "**block**"s.
 
 As always, if you hit an error, you can simply copy in the original template and start editing from there once again.
 
@@ -94,7 +94,7 @@ As always, if you hit an error, you can simply copy in the original template and
 
 ### **Guideline #8**
 
-Not all emails and pages are template-ready. Please check the documentation on which templates are available to customize.
+Not all emails and pages are template-ready. Please check [the documentation](/guides/templates/) on which templates are available to customize.
 
 Please do feel free to reach out to us if there's an element you'd like to see templated for customisation and we'll do what we can to help.
 
@@ -102,7 +102,7 @@ Please do feel free to reach out to us if there's an element you'd like to see t
 
 ### **Guideline #9**
 
-All original Shield Security templates are found in the twig-templates directory inside the Shield Security plugin:
+All original Shield Security templates are found in the `templates/twig` directory inside the Shield Security plugin:
 
 ~~~
 /wp-content/plugins/wp-simple-firewall/templates/twig/
@@ -124,9 +124,11 @@ To start creating your customised version of this template, remember Guideline #
 
 So you then need to:
 
-1.  Create a directory "email" inside your "shield\_templates" directory within your theme.
+1.  Create a directory "email" inside your "shield\_templates" directory within your theme. Create "shield\_templates" first if it doesn't exist.
 2.  Copy the file (do not delete or move it) "lp\_2fa\_email\_code.twig" to the new "email" directory.
 3.  Edit the new file to reflect the content you desire, remembering to respect Guideline #5
+
+For a worked example, including how to test and undo your changes, see [Edit the 2FA email](/guides/templates/edit-the-2fa-email/).
 
 <a id="Guideline-10--JKH9"></a>
 
@@ -141,4 +143,4 @@ To use this filter, the following requirements apply:
 -   An array of strings is passed to this filter which contains all available paths to Shield template directories.
 -   The callable function to attach to this filter must return an array. If not, the plugin will generate a fatal PHP type error.
 -   Simply add the path to your custom template directory, to this array. This could be in a plugin or elsewhere.
--   You will then be able to add customised templates to this new directory, just as you would if it were in your theme directory as outlined in the guidelines above.
+-   You will then be able to add customised templates to this new directory, just as you would in your theme's `shield_templates` directory, as outlined in the guidelines above.

@@ -2,22 +2,32 @@
 title: "Custom login forms"
 ---
 
-If you use custom login form, (e.g. ListingPro theme), and you:
+If your theme or a plugin provides its own login, registration or lost password form, Shield's bot checks can block automated submissions only if the form does one of the following:
 
--   Can't login/sign up;
--   "I'm a human" checkbox doesn't work; etc.
+-   Uses WordPress's standard login, registration or lost password process. If you're not sure, ask the form's developer whether it runs WordPress's `authenticate`, `registration_errors` or `lostpassword_post` hook.
+-   Comes from a plugin that Shield integrates with, such as WooCommerce. This requires ShieldPRO.
 
-... then problem will most likely be that because you're using a custom login form, the necessary calls that WordPress login forms normally make are not being processed.
+The checks run in the background, so there's no checkbox for users to tick.
 
-Unfortunately custom login forms need dedicated, custom code to work with systems like Shield that hook into them.
+## Turn on bot checks for the form
 
-Also, if the form uses Social login... this is also not support by Shield as any necessary login protection provided by social logins are not compatible with WordPress logins.
+1.  Go to **Configure → Login → Bot protection on forms**.
+2.  Under **Protected Forms**, select the types of form to check. Only **Login** is selected by default.
+3.  Under **User Forms Bot Detection**, keep **WordPress** selected, which is the default. If the plugin that provides your form is listed, select it too.
+4.  Select **Save changes**.
 
-If you intend to use custom login forms for your users, then you will most likely not be able to use Shield's login protection system.
+Some integrations cover only certain forms. For example, the BuddyPress integration checks registration only, while WooCommerce covers login, registration and checkout. Read more about [user forms bot detection](/components/integrations/bot-checks-for-custom-forms/).
 
-WooCommerce provides custom login forms, and we support this, but this is because they provide the mechanisms to do this... unfortunately this isn't very common with custom-built forms.
+Contact forms have a separate setting under **Configure → Spam → Contact forms**. Read more about [contact forms SPAM detection](/components/integrations/protect-a-contact-form/).
 
-We do have most popular 3rd party login/registration/lost password/contact forms integrated. You can find these settings under the Integrations section:
+## If your form isn't covered
 
-1.  [Contact forms SPAM detection](/components/integrations/protect-a-contact-form/)
-2.  [User forms (login, register, lost password, checkout) forms bot detection](/components/integrations/bot-checks-for-custom-forms/)
+To have Shield's bot checks, use the standard WordPress form or a covered form from a supported plugin. ShieldPRO customers can also [ask support](/start-here/getting-help/contact-shieldpro-support/) about adding an integration.
+
+Shield has no bot check integration for social logins, such as signing in with Google.
+
+## If a genuine user can't log in or register
+
+-   If the form says **Bot Check Failed**, [resolve the failed bot check](/guides/troubleshooting/resolve-a-failed-bot-check/).
+-   If it says **Cooldown in effect**, attempts were too close together. [Follow the login cooldown steps](/guides/regain-access/remove-a-login-cooldown/).
+-   If it shows neither message, open **Investigate → WP Activity Log** and look for **User Bot Check Fail** or **Cooldown Fail** at the time of the attempt. If you find one, follow the matching guide above. If not, ask the user to try the standard WordPress login or registration page. If that works, contact the custom form's developer. If it doesn't, [check the other causes of a lockout](/guides/regain-access/regain-access-to-your-site/).

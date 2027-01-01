@@ -2,10 +2,6 @@
 title: "Feature Policy"
 ---
 
-Feature Policy is a new HTTP security header.
+Shield has no setting for the Feature Policy header, now called [`Permissions-Policy`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy). This HTTP header allows or denies browser features, such as camera access, on a site's pages.
 
-This header allows site authors to selectively enable and disable use of various browser features and APIs.
-
-Feature Policy header is best explained [here](https://developers.google.com/web/updates/2018/06/feature-policy).
-
-We also suggest you to read blog post by Scott Helme [here](https://scotthelme.co.uk/a-new-security-header-feature-policy/).
+For the headers Shield can set, see [Basic security headers](/components/http-headers/basic-security-headers/) and [Content Security Policy](/components/http-headers/content-security-policy/).

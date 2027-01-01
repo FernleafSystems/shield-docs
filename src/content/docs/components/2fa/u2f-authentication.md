@@ -1,17 +1,13 @@
 ---
-title: "U2F authentication"
+title: "U2F authentication (retired)"
 ---
 
-FIDO U2F is a standardised protocol designed to enable [“relying parties to offer a strong cryptographic 2nd factor option for end user security”](https://fidoalliance.org/specs/u2f-specs-master/fido-u2f-overview.html).
-
-We dig into the topic of U2F Authentication in much [more detail on our blog, here](https://getshieldsecurity.com/blog/wordpress-u2f-authentication/).
+U2F (Universal 2nd Factor) is an older standard for confirming a password login with a physical security key. It has been replaced by WebAuthn, the standard behind passkeys.
 
 <a id="U2F-No-Longer-Supported-IpUNp"></a>
 
 ## U2F No Longer Supported
 
-Sometime around 2021, most popular modern web browsers started deprecating support for U2F Authentication. By 2023, support for the protocal has all but disappeared completely.
+Shield no longer supports U2F registration, and it doesn't use old U2F registrations when you log in.
 
-The intention is to make way for WebAuthn support. This is functionally similar to U2F (as far as the end user is concerned), but the underlying protocol has been updated.
-
-Shield Security, as of v18.5 onwards, [does offer support for WebAuthn devices and Passkeys](/components/2fa/passkeys-and-webauthn/).
+With ShieldPRO, you can use passkeys instead, including on compatible FIDO2 security keys. To use a passkey, you need to register one, even if you have an old U2F registration. See [Passkeys and WebAuthn](/components/2fa/passkeys-and-webauthn/).

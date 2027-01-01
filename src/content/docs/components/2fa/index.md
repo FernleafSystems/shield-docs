@@ -35,7 +35,7 @@ Review the site-wide verification settings, then choose how users will confirm t
 ## Passkeys and security keys
 
 - [Passkeys and WebAuthn](/components/2fa/passkeys-and-webauthn/)
-- [U2F authentication](/components/2fa/u2f-authentication/)
+- [U2F authentication (retired)](/components/2fa/u2f-authentication/)
 - [YubiKey overview](/components/2fa/yubikey-overview/)
 - [Register a YubiKey](/components/2fa/register-a-yubikey/)
 - [Use a YubiKey](/components/2fa/use-a-yubikey/)

@@ -69,11 +69,11 @@ There are a few things to bear in mind when you’re rate limiting your traffic.
     
 2.  **Rate limiting the WordPress API**
     
-    If your WordPress site uses the WP REST API extensively, consider [excluding the API from your Request Logging](/guides/discontinued/request-log-exclusions/) (and your rate limiting). Or, if you’re confident with how it works and what sort of API usage you expect or want to allow, Shield’s Rate Limiting feature will be highly effective in throttling REST API access.
+    If your WordPress site uses the WP REST API extensively, set your ‘Max Request Limit’ high enough to allow for normal API use from each IP address.
     
 3.  **Start by being generous**
     
-    If you’re unsure of how your traffic really looks, set your rate limiting options more generously than you might at-first think. To do this, you would set your ‘Max Request Limit’ higher and your ‘Time Interval’ lower. Doing both or either of these will reduce the chances that legitimate visitors don’t get blocked.
+    If you’re unsure of how your traffic really looks, set your rate limiting options more generously than you might at-first think. To do this, you would set your ‘Max Request Limit’ higher and your ‘Time Interval’ lower. Doing both or either of these will reduce the chances that legitimate visitors get blocked.
     
 4.  **Don’t forget about AJAX**
     

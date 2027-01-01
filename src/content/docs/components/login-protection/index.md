@@ -24,7 +24,7 @@ Choose the login form your visitors use. For a hidden login page, check the expe
 
 - [Third-party login support](/components/login-protection/third-party-login-support/)
 - [Custom login forms](/components/login-protection/custom-login-forms/)
-- [Checkbox styles](/components/login-protection/checkbox-styles/)
+- [Login checkbox styles (retired)](/components/login-protection/checkbox-styles/)
 
 ## Troubleshoot sign-in problems
 

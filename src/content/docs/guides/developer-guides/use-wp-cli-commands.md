@@ -87,11 +87,11 @@ wp shield opt-get --key=<option_key>
 **Examples:**
 
 ~~~
-# Get the value of a specific option
-wp shield opt-get --key=enable_firewall
+# Check whether the firewall is set to block directory traversals
+wp shield opt-get --key=block_dir_traversal
 
-# Check login protection setting
-wp shield opt-get --key=enable_login_gasp
+# List the WordPress forms selected for bot protection
+wp shield opt-get --key=bot_protection_locations
 ~~~
 
 <a id="opt-set-JwBKQ"></a>
@@ -120,11 +120,11 @@ wp shield opt-set --key=<option_key> --value=<new_value>
 **Examples:**
 
 ~~~
-# Enable a feature (Y/N for checkboxes)
-wp shield opt-set --key=enable_firewall --value=Y
+# Turn on firewall blocking of directory traversals
+wp shield opt-set --key=block_dir_traversal --value=Y
 
-# Disable a feature
-wp shield opt-set --key=enable_firewall --value=N
+# Keep Shield's settings when the plugin is deactivated
+wp shield opt-set --key=delete_on_deactivate --value=N
 
 # Set a numeric value
 wp shield opt-set --key=login_limit_interval --value=10
