@@ -3,9 +3,9 @@ title: Back up settings to a file
 description: Download a copy of your ShieldPRO configuration and restore it from the Import/Export File tab.
 ---
 
-Download a copy of your Shield settings before you change them, so you can import the saved values later. You'll still need a separate site backup for WordPress files and database content.
+**[ShieldPRO only](/start-here/shieldpro/compare-shieldpro-features/)**
 
-You need a ShieldPRO plan that includes file import and export, both to download the file and to restore it. If your plan includes it, you'll see **Export settings** and **Import settings** on the **Import/Export File** tab.
+Download a copy of your Shield settings before you change them, so you can import the saved values later. You'll still need a separate site backup for WordPress files and database content.
 
 ## Download your settings
 
@@ -27,7 +27,7 @@ The file also includes up to 100 manual IP bypass rules. These let requests from
 1. On the **Import/Export File** tab, choose your saved file under **Import settings**. Check that it's the right file.
 2. Tick **I understand existing options will be overwritten.**
 3. Select **Import Options** and look for **Options imported successfully**. If you see an error instead, follow its message before trying again.
-4. If your plan includes Network Sync, open the **Network Sync** tab and check that the switch and master site are what you want now. To stop a master overwriting the restored settings, [disconnect this site from it](/guides/import-export/network-sync/#stop-automatic-imports).
+4. Open the **Network Sync** tab and check that the switch and master site are what you want now. To stop a master overwriting the restored settings, [disconnect this site from it](/guides/import-export/network-sync/#stop-automatic-imports).
 5. Open a setting you changed after saving the file and check that it has its saved value. If it doesn't, it may be [excluded from imports](#find-import-exclusions).
 6. The import adds back any bypass rules from the file that you've deleted since saving it, with labels starting **Imported-**. It keeps any you've added since. Check **Investigate → IP Rules** and [delete any you don't want](/components/ip-blocking/investigate-ip-rules/#How-to-remove-IP-from-the-bypasswhitelist-vxlIG).
 

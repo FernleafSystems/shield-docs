@@ -13,13 +13,9 @@ title: "Get started with ShieldBACKUPS"
 
 ## ShieldBACKUPS Requirements
 
-Before you activate backups, check that:
-
--   Your site is running Shield 21.0 or later.
--   Your ShieldPRO account is on the [Plus plan](https://getshieldsecurity.com/pricing/).
--   Your license is active on the site. In WordPress, open the Shield Dashboard and check that Shield’s own sidebar shows **Shield Pro License**. If you see **Upgrade to Shield Pro** instead, [activate your license](/start-here/shieldpro/activate-a-license/) first.
--   Your site is online and can be reached from the internet.
--   Your site has a valid SSL/TLS certificate. Sites with missing, expired or self-signed certificates can’t be backed up.
+-   Run the latest version of Shield with your [ShieldPRO Plus](https://getshieldsecurity.com/pricing/) license [active on this site](/start-here/shieldpro/activate-a-license/).
+-   Make sure your site is online and can be reached from the internet.
+-   Use a valid SSL/TLS certificate. Sites with missing, expired or self-signed certificates can’t be backed up.
 
 <a id="ShieldBACKUPS-Activation-5Ks-H"></a>
 
@@ -36,7 +32,7 @@ You don’t need to install another plugin or set a schedule. Backups then [run 
 
 Activation doesn’t confirm that a backup has worked. Check the next day:
 
-1.  Open the Shield Dashboard, select **Shield Pro License** in Shield’s own sidebar and find the **ShieldBACKUPS** card. The card only appears once a backup has started. If there’s no card, or your Shield version is older than 22.3, go to step 3.
+1.  Open the Shield Dashboard, select **Shield Pro License** in Shield’s own sidebar and find the **ShieldBACKUPS** card. The card only appears once a backup has started. If there’s no card, go to step 3.
 2.  Check **Result**:
     -   **Success**: the backup service reported that the backup finished.
     -   **In Progress**: the backup is still running. Check again later.

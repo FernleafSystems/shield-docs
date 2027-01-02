@@ -3,7 +3,7 @@ title: Import/Export
 description: Choose between a settings backup, a one-time transfer and automatic synchronisation in ShieldPRO.
 ---
 
-A settings backup or one-time transfer needs a ShieldPRO plan that includes file import and export. Keeping several sites in sync needs a ShieldPRO plan that includes Network Sync. Each guide explains how to check.
+**[ShieldPRO only](/start-here/shieldpro/compare-shieldpro-features/)**
 
 File imports and Network Sync both overwrite Shield settings on the receiving site. This can't be undone, so [save a copy of that site's settings](/guides/import-export/back-up-settings/) first.
 

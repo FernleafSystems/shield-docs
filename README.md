@@ -1,6 +1,6 @@
 # Shield Security documentation
 
-The Shield Security documentation includes 358 articles, 34 topic overviews and a homepage. The Markdown in `src/content/docs/` is the source of truth for page content. See the [migration guide](migration/README.md) for the Help Scout mapping and import workflow. The [deployment guide](DEPLOYMENT.md) covers redirects and publishing.
+The Shield Security documentation includes 358 articles, 34 topic overviews and a homepage. The Markdown in `src/content/docs/` is the source of truth for page content. Before writing or editing an article, read the [editorial guide](EDITORIAL.md). See the [migration guide](migration/README.md) for the Help Scout mapping and import workflow. The [deployment guide](DEPLOYMENT.md) covers redirects and publishing.
 
 ## Run locally
 

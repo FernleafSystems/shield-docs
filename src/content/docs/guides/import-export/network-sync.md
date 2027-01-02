@@ -3,7 +3,9 @@ title: Set up automatic network sync
 description: Set up a sync profile on the master site and connect clients to receive its settings.
 ---
 
-You can share Shield settings from one **master site** with other WordPress sites, called **clients**. Each site needs a ShieldPRO plan that includes Network Sync. To check, open **Configure → Import/Export → Network Sync** in Shield on each site. If you see the **Automatic Network Import/Export** switch, the site's plan includes it.
+**[ShieldPRO required on each site](/start-here/shieldpro/compare-shieldpro-features/)**
+
+You can share Shield settings from one **master site** with other WordPress sites, called **clients**.
 
 Clients receive the settings saved in the master's **sync profile**, which is separate from the master's own settings. Saving settings on the master alone won't update clients. To update them, [change the sync profile](#choose-which-settings-stay-in-sync).
 

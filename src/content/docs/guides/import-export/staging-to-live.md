@@ -3,9 +3,9 @@ title: Copy settings from staging to live
 description: Apply a tested ShieldPRO configuration to your live WordPress site with a one-time file transfer.
 ---
 
-Use a file to copy your Shield settings once. If you change staging later, you'll need to export and import again. To keep selected settings up to date across several sites, use [Network Sync](/guides/import-export/network-sync/) instead.
+**[ShieldPRO required on both sites](/start-here/shieldpro/compare-shieldpro-features/)**
 
-Both sites need a ShieldPRO plan that includes file import and export. If a site's plan includes it, you'll see **Export settings** and **Import settings** under **Configure → Import/Export → Import/Export File**.
+Use a file to copy your Shield settings once. If you change staging later, you'll need to export and import again. To keep selected settings up to date across several sites, use [Network Sync](/guides/import-export/network-sync/) instead.
 
 ## Export from staging
 
@@ -22,7 +22,7 @@ The file includes staging's other Shield settings too, not only the ones you cha
 
 > Importing overwrites the live site's Shield settings and can't be undone. Any settings the live site excludes from imports keep their current values.
 
-1. Check that you're on the live site and ShieldPRO is active there. [Back up its current settings](/guides/import-export/back-up-settings/) before continuing, and keep that file separate from the staging one.
+1. Check that you're on the live site. [Back up its current settings](/guides/import-export/back-up-settings/) before continuing, and keep that file separate from the staging one.
 2. Note the live site's values for these settings, as staging's can replace them. Importing your backup later would restore them, but would also overwrite the settings you copied from staging.
    - **Security Admin PIN**, set under **Configure → Security Admins → Security Admin**, and **hidden login address**, set under **Configure → Hide Login**: make sure you know both sites' values, as you may need staging's after the import. If either is blank on staging, the import removes the live site's.
    - **IP Source**, under **Configure → Shield → General**: staging's choice can be wrong for the live site, for example if only the live site uses Cloudflare.
