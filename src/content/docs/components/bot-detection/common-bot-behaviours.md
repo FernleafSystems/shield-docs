@@ -2,34 +2,35 @@
 title: "Common bot behaviours"
 ---
 
-Shield Security is focused on helping you detect characteristics and behavior commonly associated with illegitimate bots. To achieve this, we use bot detection rules, or ["bot signals"](https://getshieldsecurity.com/blog/bot-signals/).
-
-Signals are just behaviours that bots have which indicate that they could be a bot. With enough of these behaviours, we can detect whether a particular bot is legitimate (good bot) or not.
+A [bot signal](https://getshieldsecurity.com/blog/bot-signals/) is something a visitor does that suggests it may be a bot, such as trying to log in with a username that doesn't exist. One signal isn't proof, because genuine visitors can trigger some of them too. Repeated signals make a bot more likely.
 
 <a id="How-to-detect-behaviors-common-to-bots-TdRly"></a>
 
 ## How to detect behaviors common to bots
 
-Shield's Bot Actions component provides the following effective options to achieve this:
+You can configure 7 bot signals. This list shows what a visitor does to trigger each one, with links to the full guides:
 
-1.  [**Detect and capture login bots**](/components/bot-detection/login-bots/)
-2.  [**Detect and capture probing bots**](/components/bot-detection/probing-bots/)
-3.  [**Detect and capture bad bots with Mouse Trap**](/components/bot-detection/mouse-trap/)
-4.  [**Detect fake web crawler and empty user agents**](/components/bot-detection/fake-crawlers-and-empty-user-agents/)
+-   [**Login bots**](/components/bot-detection/login-bots/)
+    -   **Failed Login**: tries to log in with a real username but the wrong password.
+    -   **Invalid Usernames**: tries to log in with a username that doesn't exist.
+-   [**Probing bots**](/components/bot-detection/probing-bots/)
+    -   **XML-RPC Access**: sends a request to XML-RPC, which some apps and services use to connect to your site.
+    -   **404 Detect**: requests a page that doesn't exist.
+    -   **Link Cheese**: follows an invisible, fake link that Shield adds to your pages. This feature is also called Mouse Trap. Read the [Mouse Trap guide](/components/bot-detection/mouse-trap/) before you turn it on, because it doesn't work on every site.
+    -   **Invalid Script Load**: loads WordPress through a file that isn't normally used for that, such as `wp-load.php`.
+-   [**Fake web crawlers**](/components/bot-detection/fake-crawlers-and-empty-user-agents/)
+    -   **Fake Web Crawler**: claims to be a known crawler, such as Googlebot, but Shield can't confirm it.
 
-You can decide how you want Shield to respond. You’ll have 4 options to choose from:
+Failed Login and Invalid Usernames are under **Shield → Configure → Login → Password guessing**. The other signals are under **Shield → Configure → Attacks → Bot signals**.
 
--   **Activity Log Only**. This option lets you see the activity of these bots on the Activity Log before applying any offenses or blocks to offenders. It’ll let you test-drive the signal before making it take effect.
--   **Increment Offense (by 1)**. This option puts another black mark against an IP. As always with the offense system, once the limit is reached for an IP address, it is blocked from accessing the site.
--   **Double Offense (by 2)**. We’ve added the ability to give weight to certain behaviours. By allowing the offense counter to increment by 2, the IP will reach the limit more quickly, and be blocked sooner.
--   **Immediate block**. If you decide that a particular signal on your site is severe enough, you can have Shield immediately mark that IP as blocked.
+Choose how Shield responds to each signal, then click **Save changes**:
 
-Read more about the [offense limit here](/components/ip-blocking/offence-limit/) and the [Automatic IP Blacklist System here](/components/ip-blocking/automatic-ip-blocking/).
+-   **Disabled**. Shield doesn't detect or log this signal.
+-   **Activity Log Only**. Shield records the signal in the [WP Activity Log](/components/logs/review-site-activity/) without adding an offense. Use this to check that genuine visitors aren't being caught before choosing a stronger response.
+-   **Increment Offense Counter**. Adds 1 offense to the visitor's IP address. When its offenses reach your [Offense Limit](/components/ip-blocking/offence-limit/), Shield blocks the address from your site.
+-   **Double-Increment Offense Counter**. Adds 2 offenses, so the address reaches the limit sooner.
+-   **Immediate IP Block**. Blocks the IP address the first time, without waiting for it to reach the limit. That includes a genuine visitor who triggers the signal once.
 
-**Hint**: You may also want to use [Web Request Log](/components/logs/review-http-requests/) to review all logs of HTTP requests made to your WordPress site.
+By default, Failed Login is set to Increment Offense Counter and Link Cheese is set to Disabled. All the other signals are set to Activity Log Only.
 
-We also recommend you to read:
-
--   [Am I Being Attacked By Bots?!](https://getshieldsecurity.com/blog/ask-paulie-anything-episode-6/)
-
-> **Note**: ShieldPRO is required for the certain Bot Signals options. To find out what the extra ShieldPRO features are and how to purchase, please [follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
+Signals only add offenses or block IP addresses while [automatic IP blocking](/components/ip-blocking/automatic-ip-blocking/) is on, which it is by default.

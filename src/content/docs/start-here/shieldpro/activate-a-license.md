@@ -2,55 +2,43 @@
 title: "Activate a license"
 ---
 
-When you go Pro, you wont ever need a license key. That means you don't have to worry about upgrading 1 site, then upgrading another, and being left with a stack of different keys to sort out.
-
-We've given this innovation an obvious name: [Keyless Activation](https://getshieldsecurity.com/blog/keyless-activations/).
+ShieldPRO doesn't use license keys. Instead, you add your site's URL to your ShieldPRO account. We call this [Keyless Activation](https://getshieldsecurity.com/blog/keyless-activations/).
 
 <a id="How-to-activate-your-Pro-license-jpqmd"></a>
 
 ## **How to activate your Pro license**
 
-Firstly, make sure that you have Shield Security plugin installed on this site. If you don't, please follow these steps:
+Before you start, [install and activate Shield Security](/start-here/basics/meet-shield-security/#Shield-Installation-Instructions-ZJBT_) on your site if you haven't already.
 
-1.  Log in to your WordPress site dashboard.
-2.  Go to Plugins section > Add New.
-3.  Search for Shield Security.
-4.  Click Install, then Activate.
+1.  Log in to your [ShieldPRO account](https://getshieldsecurity.com/account/) and open [Sites Manager](https://getshieldsecurity.com/account/sites/).
+2.  [Add the URL of your WordPress site to your account](/start-here/shieldpro/manage-site-licenses/#how-to-add-site-license). The linked guide shows which URL to use.
 
-**Note**: If for any reason you can't install it in that way, you can install it from a .zip file by downloading the plugin directly from [WordPress repository here](https://wordpress.org/plugins/wp-simple-firewall/).
+Shield should then activate Pro automatically. This runs in the background, so it may not happen straight away. When Pro is on, Shield's own sidebar shows **Shield Pro License**.
 
-Once you've have it installed, then you simply
+## **Check the license on your site**
 
-1.  Log into your ShieldPRO account here:
-    
-    [https://getshieldsecurity.com/account/](https://getshieldsecurity.com/account/)
-    
-2.  Select 'Sites Manager' section here:
-    
-    [https://getshieldsecurity.com/account/sites/](https://getshieldsecurity.com/account/sites/)
-    
-3.  [Add the URL of your WordPress site to your account](/start-here/shieldpro/manage-site-licenses/)
-4.  The Pro license should be automatically activated on your site, but if it doesn't, log into your site and go to the Shield main sidebar menu > Dashboard > select "Shield Pro License (Go PRO!)"
-5.  Hit the "Check License Now" button.
+Do this if Pro hasn't activated or you don't want to wait.
 
-Use the screenshot below as a guide for this step.
+1.  Log in to your site and open the Shield Dashboard.
+2.  In Shield's own sidebar, select **Upgrade to Shield Pro**. If you see **Shield Pro License** instead, Pro is on and you're finished. But if you've copied the site or changed its URL, follow **Copied site or changed URL** below.
+3.  Click **Check Licence Now**.
 
-[![Keyless license activation instructions highlighting Check Licence Now beneath the masked site URL.](/downloads/2d5e7bf4bf46bc7d6a5a.jpg)](/downloads/2d5e7bf4bf46bc7d6a5a.jpg)
+    [![Keyless license activation instructions highlighting Check Licence Now beneath the masked site URL.](/downloads/2d5e7bf4bf46bc7d6a5a.jpg)](/downloads/2d5e7bf4bf46bc7d6a5a.jpg)
 
-Access to Check License button
+If Shield finds your license, the page reloads and shows **Licence Active**. If it doesn't, see [If Shield can't find your license](#if-shield-cant-find-your-license).
 
-Pro features will be automatically licensed on the site within 30 seconds.
+Leave at least a minute between checks. The page says 20 seconds, but Shield won't check again sooner than a minute.
 
-**Please note** that licenses may only be checked once in every 20 seconds. Checks more frequent than this will automatically be skipped.
+**Copied site or changed URL:** Shield can still show Pro as on from the old URL. Make sure the site's current URL is [in your account](/start-here/shieldpro/manage-site-licenses/), then select **Shield Pro License** and click **Check License**.
 
-If you have any trouble with activation, just click a little "Debug" link beneath the "Check License Now" button and send us an error you see. 
+**Expired license:** once you've renewed, select **Upgrade to Shield Pro** and click **Check License**.
 
-In case you get this error,
+## **If Shield can't find your license**
 
-~~~
-stream_socket_client(): SSL operation failed with code 1. OpenSSL Error messages:\nerror:14077410:SSL routines:SSL23_GET_SERVER_HELLO:sslv3 alert handshake failure\nstream_socket_client(): Failed to enable crypto\nstream_socket_client(): unable to connect to ssl://onedollarplugin.com:443 (Unknown error)
-~~~
+1.  Compare the site's URL in [Sites Manager](https://getshieldsecurity.com/account/sites/) with **URL To Activate** on the license page. They must match. If they don't, add the URL shown on the license page to Sites Manager.
+2.  Check the license again, at least a minute after your last check.
+3.  If that doesn't work, click **Debug**, near the check button. The message tells you whether your site can reach our license server:
+    - **Successfully connected to license server**: the connection works. [Contact support](/start-here/getting-help/contact-shieldpro-support/).
+    - **Could not resolve host IP address** or **Failed to connect to license server**: ask your web host to check that your site can connect to `api.getshieldsecurity.com`. Once they've fixed it, check the license again. If they find no problem, [contact support](/start-here/getting-help/contact-shieldpro-support/).
 
-please contact your web host and let them know of it. The problem is that your PHP installation is not up-to-date and cannot initiate outgoing SSL connection to our site.
-
-Our site does not support the insecure SSLv3 and your site is trying to use this. Only your host can resolve this error.
+When you contact support, include the Debug message and your site's URL. Remove passwords and other private details from any screenshots or logs you send.

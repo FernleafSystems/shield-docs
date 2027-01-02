@@ -2,107 +2,85 @@
 title: "Protect a contact form"
 ---
 
-Contact forms are a common target for spam. Shield Security can protect your forms in the background, so your real users/visitors can send messages as normal, while bots are blocked silently.
-
-This guide shows how to configure Shield and then connect it to your contact forms, so Shield silentCAPTCHA antibot system can start protecting them against spam.
-
-We will do this in three parts:
-
--   first, configure **silentCAPTCHA**
--   then, enable **Contact Form SPAM Checking** for your form plugin
--   last, review and monitor your **WP Activity Logs.**
+This guide is for form plugins on the [list of supported plugins](/components/integrations/contact-form-support/), which also shows any version limits. Checking their submissions for spam requires a [ShieldPRO](/start-here/shieldpro/compare-shieldpro-features/) plan that includes third-party forms. [Easy Form Builder](/components/integrations/easy-form-builder/) and [Everest Forms](/components/integrations/everest-forms/) don't need ShieldPRO and have their own guides.
 
 <a id="1-configure-silentcaptcha"></a>
 
 ## #1 - Configure silentCAPTCHA
 
-silentCAPTCHA is Shield’s antibot system. It checks visitors quietly in the background and scores how likely they are to be bots.
+silentCAPTCHA is Shield’s antibot system. It scores how likely each visitor is to be human, and treats anyone below your minimum score as a bot.
 
-1.  Log into your WordPress dashboard.
-2.  Go to Shield Security > Configure > Bots and IPs zone.
-3.  Click Configure next to the silentCAPTCHA component.
+1.  Go to **Shield → Configure → Attacks → silentCAPTCHA**.
+2.  Check these two options. The defaults are a good place to start:
+    -   [**silentCAPTCHA Bot Minimum Score**](/components/bot-detection/minimum-bot-score/): 45. Don't set it to 0, because that turns off the check for your forms too.
+    -   [**silentCAPTCHA Complexity**](/components/bot-detection/silentcaptcha-complexity/): Medium. This is how hard the visitor's browser must work in the background.
+3.  If you change anything, click **Save changes**.
 
-Here, you will see the following options:
-
--   [**silentCAPTCHA Complexity**](/components/bot-detection/silentcaptcha-complexity/)
--   [**silentCAPTCHA Bot Minimum Score**](/components/bot-detection/minimum-bot-score/)
--   [**High Reputation Bypass**](/components/bot-detection/high-reputation-bypass/)
-
-**Tip**: You can always click the small icon to expand the description beside each option. This explains what the option does and links to the relevant help article if you want to learn more.
-
-For most sites, you can start with these recommended values:
-
--   silentCAPTCHA Complexity: Adaptive
--   Minimum Score: 40
--   High Reputation Bypass: 200
-
-After setting the values, click Save Settings.
-
-[![Adaptive silentCAPTCHA complexity, minimum bot score and reputation bypass settings](/downloads/96c992164e386058d6a8.jpg)](/downloads/96c992164e386058d6a8.jpg)
-
-silentCAPTCHA options configuration & example description, info/blog help links
+[![The silentCAPTCHA settings under Attacks, with Bot Minimum Score at 45 and Complexity at Medium](/downloads/315e9d12a7e7dd3a7e7e.png)](/downloads/315e9d12a7e7dd3a7e7e.png)
 
 <a id="2-enable-contact-form-spam-checking"></a>
 
 ## #2 - Select contact form for spam checking
 
-Once silentCAPTCHA is configured, you need to tell Shield which contact form plugin you use. Shield will then use silentCAPTCHA to check submissions coming from that plugin.
+Shield uses silentCAPTCHA to check submissions from all of the selected plugin's forms. You can select the plugin yourself, or let Auto-Integrations do it.
 
-1.  Go to **Shield Security > Configure > Integrations**.
-2.  Select **Contact Form SPAM Checking tab**.
-    
-    You will see a list of supported contact form providers.
-    
-3.  Tick the checkbox next to the contact form plugin you are using.
-4.  Click Save Settings.
+1.  Go to **Shield → Configure → Spam → Contact forms**.
+2.  Under **Contact Form SPAM**, select the contact form plugin you use.
+3.  Click **Save changes**.
 
-[![Contact Form Spam Checking settings with Contact Form 7 selected.](/downloads/4a3dda90acc6e8a2e415.jpg)](/downloads/4a3dda90acc6e8a2e415.jpg)
+[![The Spam settings in Shield's Configure area, with Contact forms listed below Comment spam](/downloads/0c2e83bfe14bcf512801.png)](/downloads/0c2e83bfe14bcf512801.png)
 
-Example: Contact Form 7
+Contact forms is below Comment spam in the list
 
-Alternatively, you can use automatic selection for active forms. This is a general option that controls how contact form integrations are handled.
+Alternatively, [turn on Auto-Integrations](/components/integrations/automatic-integrations/) under **Shield → Configure → Integrations** and click **Save changes**. Shield then selects every supported contact form plugin that is active on your site, now and when you add one later. It also selects supported plugins that have their own login or registration forms, such as WooCommerce, and can check those forms for bots too.
 
-If you enable this, Shield will automatically select all active contact forms from supported plugins on your site. This is useful if you have many forms and do not want to configure each one manually.
+[![The Integrations screen in Shield's Configure area, with the Auto-Integrations switch below MainWP Integration](/downloads/2178993f6924fd40e371.png)](/downloads/2178993f6924fd40e371.png)
 
--   Turn on the option that automatically selects active contact forms.
--   Save your settings.
+Auto-Integrations can take a moment to select your plugin. Check that your form plugin is selected under **Shield → Configure → Spam → Contact forms**.
 
-[![Automatic integrations enabled in the Shield integrations panel](/downloads/948db86fd90faaab7845.jpg)](/downloads/948db86fd90faaab7845.jpg)
-
-Access to Auto-Integrations option
-
-> **Important points to note**
-
-Only contact form providers that are on the list of integrated forms, and that you have selected there, can be protected. If your form is not on that list of supported providers, please [reach out to us](/start-here/getting-help/contact-shieldpro-support/) and we will be happy to discuss adding an integration for it.
-
-Please also note that this is a [Premium feature only](https://getshieldsecurity.com/). 
+If your form plugin isn't on the list, [contact us](/start-here/getting-help/contact-shieldpro-support/) to ask about adding an integration for it.
 
 <a id="What-this-means-for-your-users-6yWSC"></a>
 
 ### **What this means for your users**
 
-After you configure silentCAPTCHA and enable Contact Form SPAM Checking for your form provider:
+Real visitors use the form as usual and do not see any extra fields or CAPTCHAs. You don't have to change the form itself.
 
--   Shield starts protecting your contact forms automatically.
--   silentCAPTCHA runs in the background on each submission.
--   Automated bots that probe or attack your forms are blocked.
--   Real visitors, even if they are not tech‑savvy, use the form as usual and do not see any extra fields or CAPTCHAs.
-
-You don't have to change the form itself. The protection happens inside Shield, based on the settings you configured in this guide.
+If a visitor's silentCAPTCHA score is too low when they submit a form, Shield tells your form plugin that the submission is spam. What happens next depends on the plugin. For example, Contact Form 7 shows the visitor a spam message, while Gravity Forms marks the entry as spam.
 
 <a id="3---Monitor-your-WP-Activity-Logs-IzpQs"></a>
 
-## #3 - Monitor your WP Activity Logs
+<a id="3---monitor-yourwp-activity-logs"></a>
 
-To check that Shield is protecting your contact forms, you can monitoring your [WP Activity Log](/components/logs/review-http-requests/) like your personal assistant, it records what is happening on your site, including contact form submissions and spam checks.
+## #3 - Monitor your WP Activity Logs
 
-For example, you can filter logs by event name to see silentCAPTCHA (spam) checks for your forms, including Contact Form 7 (CF7). You'll see entries such as **silentCAPTCHA Pass** **or silentCAPTCHA Fail**. These events show when Shield’s silentCAPTCHA spam protection is checking and handling form submissions.
+Go to **Shield → Investigate → [WP Activity Log](/components/logs/review-site-activity/)** and search for **SPAM** or **silentCAPTCHA** to find these events:
 
-When you see a silentCAPTCHA Fail event, that usually means the submission was from a bot. In the log entry you can click the IP address to open up Investigate IP dialog and look at the Overview tab. For example, a Total Reputation Score of **_\-105_** with bad bot probability _**100%**_ is a strong sign this was an automatic bad bot that Shield has blocked for you.
+| Event | What it means |
+| --- | --- |
+| **SPAM Check Fail** | Shield treated a form submission as spam. The message names the form plugin, for example: "'Contact Form 7' submission failed SPAM check." |
+| **silentCAPTCHA Fail** | The visitor scored below your minimum. The message shows their score. |
+| **silentCAPTCHA Pass** | The visitor met your minimum, so they are probably human. |
 
-When you see a silentCAPTCHA (spam) Pass event, that almost always means the submission came from a real visitor. This shows that Shield is allowing legitimate visitors through while still blocking bad bots in the background.
+Shield also records the two silentCAPTCHA events for other checks, such as logins and comments, so compare the time with the form submission.
 
-Together, these entries confirm that your contact form integration is working and that Shield is actively protecting your forms.
+### Test your form
+
+Send a test message through your form, then look for **silentCAPTCHA Pass** at that time. If there's no **silentCAPTCHA Pass** or **silentCAPTCHA Fail**, check that:
+
+-   **silentCAPTCHA Bot Minimum Score** is above 0
+-   your form plugin is selected under **Shield → Configure → Spam → Contact forms**
+-   your [IP address isn't whitelisted](/components/ip-blocking/scope-of-ip-exceptions/). Shield skips these checks for whitelisted addresses.
+-   Shield supports your form plugin's version. Most need to be up to date, but for Support Candy and wpForo, Shield only checks [older versions](/components/integrations/contact-form-support/#version-limits).
+-   another spam filter didn't catch the message first. If one did, Shield may skip its own check.
+
+If you see **silentCAPTCHA Fail** instead, the check is running but it treated you as a bot. See [how to resolve a failed bot check](/guides/troubleshooting/resolve-a-failed-bot-check/). That guide covers login forms, but the same silentCAPTCHA score is used here.
+
+### Investigate a failed check
+
+A **SPAM Check Fail** usually means the submission was from a bot. Click the IP address in the log entry to open the [Investigate IP](/components/ip-blocking/investigate-ip-rules/) panel and look at the **Overview** tab. **Signal Score** is the visitor's score before Shield limits it to between 0 and 100, so it can be negative. For example, a **Signal Score** of **-105** with a **Bot Risk** of **100%** is a strong sign of a bot.
+
+A failed form check doesn't block the IP address by itself. If a genuine visitor keeps failing, you can [reset their visitor score](/components/bot-detection/minimum-bot-score/#how-to-reset-ip-reputation-score).
 
 You may also want to read
 

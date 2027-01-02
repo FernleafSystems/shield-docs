@@ -2,87 +2,62 @@
 title: "Set an admin idle timeout"
 ---
 
-Shield Security already has [the option to force-logout any user](/components/users-and-sessions/session-options/) that has been idle for a certain length of time. This option allows you only to specify for how long the session has been idle, and no other parameters.
+Shield's built-in [**Idle Timeout**](/components/users-and-sessions/session-options/#Option-Idle-Timeout-kr7E6) logs out every inactive user after the same number of hours. To reduce the risk that an admin session is misused, this recipe uses a [custom security rule](/components/custom-rules/create-a-custom-rule/) to log out administrators after 1 hour without activity. The built-in limit, if on, still applies to everyone.
 
-There is no way to customise the idle session feature to any other feature of the user account or session. For example, to reduce the risk that an admin session is compromised, you may want to provide a stricter idle timeout limit for administrator only.
+Custom security rules need ShieldPRO.
 
-This Custom Security Rules recipe will demonstrate exactly how you can do this.
-
-Watch the video: [Idle admin timeout](https://vimeo.com/908557006).
-
-**Please note**: The video in this article was recorded using an older version of ShieldPRO. The steps and features shown are accurate, but the interface may look slightly different from the current version.
+The video [Idle admin timeout](https://vimeo.com/908557006) shows an older version of ShieldPRO. Use the steps below for the current version.
 
 <a id="Logout-Idle-Admins-Rule-Summary-sdgun"></a>
 
 ## Logout Idle Admins Rule Summary
 
-As you can see in this video, we illustrate how to set up a custom security rule for implementing the [Shield's Idle Timeout feature](/components/users-and-sessions/session-options/) in WordPress. This rule will automatically log out admins if their login session remains inactive for a certain period of time.
+-   **IF** a request comes from a valid public IP address; and
+-   the user is logged in; and
+-   the user is an admin; and
+-   the session has been idle for more than 1 hour; **THEN**
+-   log out the current user session.
 
-Remember, when creating security rules, always be as specific as possible.
+Shield checks this when the browser next contacts your site. An open WordPress admin page regularly contacts the site in the background, which counts as activity. An administrator who leaves one open may not be logged out.
 
 <a id="Setting-Up-Rule-Steps-xoM45"></a>
 
 ### Setting Up Rule Steps
 
-The first step is to navigate to "Create New Rule" page and then
+**Before you start**, check [how to regain access](/guides/regain-access/check-who-can-restore-access/) in case a mistake in the rule locks you out. The rule takes effect as soon as you save it, so try it on a staging site first if you have one.
 
-1.  Select conditions
-    
-    **IF**
-    
-    1.  Is Valid Public IP Address; **AND**
-    2.  Is Logged In Normal; **AND**
-    3.  Is User Admin Normal; **AND**
-    4.  Shield Session Parameter Value Matches
-        
-        d1. Session Parameter: Idle Interval (seconds)
-        
-        d2. Match Type: Greater Than
-        
-        d3. Compare Parameter Value To: 3600 seconds
-        
+1.  Open **Configure → Custom Rules Manager** and select **Create New Rule**.
+2.  Under **If**, add these four conditions, selecting **Add Another Condition** before each new one. Leave each set to **As-Is** and join them with **AND**.
+    -   **Is Valid Public IP Address**, so the rule won't log out administrators on local or private addresses
+    -   **Is Logged In Normal**
+    -   **Is User Admin Normal**
+    -   **Shield Session Parameter Value Matches**, with these settings:
+        -   **Session Parameter**: **Idle Interval (seconds)**
+        -   **Match Type**: **Greater Than**
+        -   **Compare Parameter Value To**: `3600` (1 hour). Enter the number only.
+3.  Under **Then**, select **User Session Logout Current**.
+4.  In **Rule Name**, enter "Logout Idle Admins".
+5.  In **Description**, enter "Logout idle admins after 1hr".
+6.  Leave the [whitelisting checkbox](/components/custom-rules/rules-builder-reference/#whitelisting-checkbox) ticked, so that Shield skips this rule for exempt requests, such as those from bypassed IPs. Then tick the box to accept responsibility for the rule.
+7.  Select the **Create New Rule** button below the form.
 
-  
-
-2.  Select response
-
-**THEN**
-
-1.  User Session Logout Current
-
-**The summarized rule is as follows**
-
--   **IF** a request comes from a valid public IP address; and
--   the user is logged-in; and
--   the user is an admin; and
--   the session parameter for idle interval is greater than 1 hour; **THEN**
--   logout the current user session.
-
-3.  Give a rule name: Logout Idle Admins
-4.  Give a rule description: Logout idle admins after 1hr
-5.  Check both confirmation checkboxes
-6.  Click to create the new rule
-
-If we go to the Manage page, we can see that we have the rule there and automatically activated.
+The rule now appears in **Custom Rules Manager**, already switched on under **Active**.
 
 <a id="Rule-Testing-lbt3Q"></a>
 
 ### Rule Testing
 
-The best thing you can do to test this is
+Test from a public IP address that isn't on [Shield's bypass list](/components/ip-blocking/investigate-ip-rules/#How-to-reviewmanage-whitelisted-IPs-4tusD). Check that the built-in **Idle Timeout** is **Off** or longer than 1 hour. Otherwise, it could be what logs you out. If you change it for the test, restore it afterwards.
 
-1.  Stay logged-in as an admin
-2.  Close your browser
-3.  Come back after 1hr
-4.  Try to re-access your existing session
-5.  You should be automatically logged out with a message:
+1.  Log in as an admin.
+2.  Close every tab that has your site open, but keep the browser running. Closing the browser can log you out even if the rule isn't working.
+3.  Wait about 65 minutes without opening the site in that browser.
+4.  Open your site's `/wp-admin/` address in the same browser.
 
-[![WordPress notice asking the user to log in again after an idle session](/downloads/8d75f0969740f687ff51.jpg)](/downloads/8d75f0969740f687ff51.jpg)
+You should see the WordPress login page instead of the dashboard. It doesn't say that your session was idle. If you use [**Hide Login**](/components/login-protection/behaviour-of-hidden-login-pages/), you'll see a 404 page, or the page you've chosen to redirect to. Log in again at your custom login address.
 
-**Important**: In case you lock yourself out of your own site because of your rules, please use a [forceoff method outlined here](/guides/regain-access/check-who-can-restore-access/) and then disable that rule.
+If you still see the dashboard, check that your IP address is public and not bypassed, and that no tab had the site open. Also check the rule's conditions and that it's switched on.
 
-We also recommend you to read:
+If the rule locks you out, follow [the recovery steps](/guides/regain-access/check-who-can-restore-access/). Once you're in, switch the rule off under **Active** in **Custom Rules Manager**.
 
--   [What Is The Custom Rules Builder And How To Use it?](/components/custom-rules/create-a-custom-rule/) (+Video)
--   [A collection of examples for building your own custom security rules](/guides/rule-recipes/) (+Videos)
--   [A Complete Guide To The Shield's Custom Rules Builder](/components/custom-rules/rules-builder-reference/)
+For other examples, see [Custom rule recipes](/guides/rule-recipes/).

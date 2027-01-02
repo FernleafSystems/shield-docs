@@ -2,21 +2,17 @@
 title: "User configuration pages"
 ---
 
-The standard place to manage your 2FA settings is within your WordPress User Profile page. 
+By default, users manage their own 2FA settings on their WordPress user profile page. You can choose to offer a separate page in the WordPress admin area instead, or both.
 
-Now you have options to specify pages available to users to configure 2FA on their account.
+-   **WP User Profile Page** (default): adds a **Multi-Factor Authentication** section to each user's **Profile** page.
+-   **Dedicated WP Admin Page**: adds a **Login Security** page to the WordPress admin menu, under **Users** for administrators and under **Profile** for users who can't manage other users. It makes 2FA settings easier to find than on the longer profile page.
 
-The options (pages) available are
+**Before you turn off WP User Profile Page**: turning it off also removes the **Multi-Factor Authentication** section that administrators see when they edit another user's profile. Administrators need that section to remove that user's 2FA, for example [when the user is locked out](/components/2fa/remove-google-authenticator/#help-a-locked-out-user). The **Login Security** page only manages your own 2FA.
 
-1.  **WP User Profile Page**
-2.  **Dedicated WP Admin Page** (Login Security)
-
-These options are located under the main Shield sidebar menu > Configure > Users > Advanced options > **2FA User Config Page**.
+Go to **Shield → Configure → Users → Advanced options**. Find **2FA User Config Page**, select one or both, then select **Save changes**.
 
 [![Advanced user options with both the profile and dedicated admin pages enabled for 2FA setup](/downloads/71f9a5a24cc2c81be0dc.jpg)](/downloads/71f9a5a24cc2c81be0dc.jpg)
 
-Access to 2FA User Config Page options
+If you clear both options, Shield switches **WP User Profile Page** back on.
 
-Please note that at least 1 option must be provided and defaults to the user profile page within the WP admin area.
-
-**Note**: You can always [use the shortcode](/components/2fa/embed-2fa-controls/) (SHIELD\_USER\_PROFILE\_MFA) to embed the 2FA settings within any page on your site to provide the most flexible screens for your users.
+**Note**: With ShieldPRO, you can also [add the 2FA settings to a page on your site](/components/2fa/embed-2fa-controls/) for logged-in users, using a shortcode.

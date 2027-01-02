@@ -2,45 +2,75 @@
 title: "Offence limit"
 ---
 
-The Offense Limit option lets you control how many times a visitor may trip one of the security plugin's defenses before being blocked by the plugin altogether.
-
-<a id="What-are-all-the-actions-that-count-as-offenses-mDRN4"></a>
-
-### What are all the actions that count as offenses?
-
-We only monitor actions taken that trigger the Shield plugin itself. The following actions will result in an increase in the offenses counter:
-
--   Attempt to login with an invalid username/password combination
--   Any attempt to login while the login cooldown system is in-effect
--   Any login attempt that trips the Bot Login protection system
--   Any login attempt with a username that doesn't exist
--   Any attempt to access /wp-admin/, /login/, or wp-login.php while the Hide WP Login Page setting is active
--   Any comment that gets labeled as SPAM by the plugin
--   Failed attempt to authenticate with the plugin's Security Admin system
--   Any trigger of a Firewall block rule
+Each time a visitor does something that [counts as an offense](#What-are-all-the-actions-that-count-as-offenses-mDRN4), Shield records it against their IP address. When the number of offenses reaches your **Offense Limit**, Shield temporarily blocks that IP address from accessing the site, for [at least 1 hour by default](/components/ip-blocking/block-expiry/). With the default limit of 10, the 10th offense triggers the block. Everyone using the same IP address shares its offenses and its block.
 
 <a id="Offense-Limit-option-configuration-1Rtqu"></a>
 
 ### Offense Limit option configuration
 
-A black mark is set against an IP address each time a visitor trips the defenses of the Shield plugin. When the number of these offenses exceeds the specified limit, they are automatically blocked from accessing the site.
+**Shield → Configure → Attacks → Automatic IP blocking**
 
-To configure Offense Limit option in Shield, you may go to the main sidebar menu > Configure > Attacks > **Automatic IP Blocking**. Here, you can set the offense limit by entering the number into the Offense Limit option.
+Move the **Offense Limit** slider, then click **Save changes**. A lower limit blocks attackers sooner, but also makes it easier for genuine visitors to get blocked, for example after mistyping their password.
 
-[![Automatic IP blocking settings with the offense limit set to six.](/downloads/5501c59040f8e97799ff.jpg)](/downloads/5501c59040f8e97799ff.jpg)
+The option's help text says to set 0 to turn off automatic blocking, but the slider doesn't offer 0, so you can't turn it off here.
 
-Access to Offense Limit option
+[![Automatic IP blocking settings with the Offense Limit slider showing 6 offenses.](/downloads/5501c59040f8e97799ff.jpg)](/downloads/5501c59040f8e97799ff.jpg)
+
+<a id="What-are-all-the-actions-that-count-as-offenses-mDRN4"></a>
+
+### What are all the actions that count as offenses?
+
+With Shield's default settings, each of these adds 1 offense:
+
+-   Attempt to log in with an existing username and the wrong password
+-   Any attempt to log in while the [login cooldown](/components/login-protection/login-cooldown/) is in effect, even with the correct password
+-   Any login attempt that fails Shield's [bot check](/components/login-protection/bot-checks-on-login/)
+-   A failed login with an [application password](/guides/compatibility/use-application-passwords/)
+-   Entering an incorrect 2FA code
+-   Entering an incorrect [Security Admin](/components/security-admin/security-admin-overview/) PIN
+-   Any request blocked by a [Firewall](/components/firewall/firewall-overview/) rule
+-   Any request blocked by **Block Username Fishing**, which stops visitors looking up usernames by author ID
+-   A comment that you mark as spam in WordPress. The offense goes to the commenter's IP address.
+
+One login attempt can add 2 offenses. If the cooldown or bot check refuses an attempt with an existing username, it also counts as a failed login.
+
+Other features add offenses only if you turn them on. These include:
+
+-   [**Block Bot SPAM**](/components/comment-spam/silentcaptcha-for-comments/) and [**Block Human SPAM**](/components/comment-spam/human-spam-filters/), when Shield detects a spam comment
+-   **Disable XML-RPC**, when a visitor tries to use XML-RPC
+-   [Rate limiting](/components/firewall/traffic-rate-limiting/) (ShieldPRO)
+
+Trying to open /wp-admin/, /login/ or wp-login.php while your [login page is hidden](/components/login-protection/behaviour-of-hidden-login-pages/) is only logged and doesn't count as an offense.
+
+By default, login attempts with a username that doesn't exist and visits to pages that don't exist (404s) are **only logged**, unless you change these settings:
+
+-   **Invalid Usernames**, under **Shield → Configure → Login → Password guessing**. You can also change how wrong passwords count here, with **Failed Login**.
+-   **404 Detect**, under **Shield → Configure → Attacks → Bot signals**. The [other bot signals](/components/bot-detection/common-bot-behaviours/) here don't add offenses by default either.
+
+To make one of these count, choose:
+
+-   **Increment Offense Counter** - adds 1 offense.
+-   **Double-Increment Offense Counter** - adds 2 offenses.
+-   **Immediate IP Block** - blocks the IP address the first time, unless a limit of 0 saved earlier has turned off automatic blocking.
 
 <a id="How-it-works-kGN2K"></a>
 
 ## How it works
 
-Lets' say a visitor tries to log in with a wrong username and password. That counts as **1** offense. They then try to post a comment that triggers Shield's Spam Protection, bringing them to **2** offenses. Next, they attempt to load a page that doesn't exist, triggering Shield's 404 detection. That's **3** offenses, and so on...
+Different kinds of offense count toward the same limit. For example, with a limit of 3, a visitor reaches it by entering the wrong password for an existing username once, then sending 2 requests that the Firewall blocks.
 
-If the visitor keeps triggering security rules, whether by repeating the same action or setting off different protections, their offense count keeps climbing. Once they exceed your set Offense Limit, Shield blocks them from accessing your site completely. At that point, the [Auto Block Expiration](/components/ip-blocking/block-expiry/) timer starts, and the block is managed automatically from there.
+From their next request, Shield shows them a block page instead of your site. The block is removed automatically after at least the [Auto Block Expiration](/components/ip-blocking/block-expiry/) time (1 hour by default). Each visit from that IP address while it's blocked restarts that time.
 
-The IP Rules table will show the current status of the blocked IP at a glance. You can see the IP address, the total number of offenses recorded, and the block status. Use this table to quickly check whether an IP is fully blocked or not.
+If an IP address stays below the limit, its offenses are cleared after at least the Auto Block Expiration time without a new offense.
 
-For example, the table can show 5 offenses for an IP that is still below the Offense Limit and hasn’t been blocked.
+To see an IP address's offenses and whether it's blocked, go to **Shield → Investigate → IP Rules**. You can also [block, unblock or whitelist IP addresses](/components/ip-blocking/investigate-ip-rules/) there.
 
-**Note**: IP Rules feature also gives you the ability to [manage blacklisted and whitelisted IP addresses](/components/ip-blocking/investigate-ip-rules/).
+### Who isn't blocked
+
+Reaching the limit doesn't block:
+
+-   [Whitelisted IP addresses](/components/ip-blocking/scope-of-ip-exceptions/)
+-   Search engines and other services that Shield recognises and trusts
+-   Visitors whose score, which measures how likely they are to be human, is high enough for [High Reputation Bypass](/components/bot-detection/high-reputation-bypass/). The IP Rules table shows "Blocked/High Reputation" for these.
+
+Being logged in doesn't prevent a block, even for administrators. If you're locked out, [follow the steps to clear an IP block](/guides/regain-access/clear-an-ip-block-and-prevent-repeats/).

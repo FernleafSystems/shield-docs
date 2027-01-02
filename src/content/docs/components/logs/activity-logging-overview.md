@@ -2,22 +2,22 @@
 title: "Activity logging overview"
 ---
 
-The WordPress Activity Log system is designed to give you full insight into significant actions taken on your site. It will let you see exactly what has been happening on your site so you can easily look back on events and analyse what happened and what may have gone wrong. 
+The WP Activity Log records certain events on your site, such as plugin updates, post edits and blocked logins. Use it to look back at what happened and work out what may have gone wrong.
 
-This system is accessible from within the Investigate section > **WP Activity Log**.
+To view it, open **Investigate → WP Activity Log**. To search and filter entries, see [Review site activity](/components/logs/review-site-activity/).
 
 <a id="How-does-the-WordPress-Activity-Log-work-qvBNv"></a>
 
 ## How does the WordPress Activity Log work?
 
-The WP Activity Log monitors your WordPress site and for certain specific actions that take place, it will record it in the database for your review, if necessary. 
+By default, Shield saves two kinds of event in your site's database: notices, such as plugin updates and post edits, and warnings, such as blocked logins. [Older entries are removed automatically](/components/logs/#how-long-shield-keeps-logs).
 
-It also identifies the actual PHP file used to send emails (so you can track it better) and also identifies Post types when posts are updated.
+The log records changes to posts and pages, but not to custom post types.
 
-The dashboard also shows a live activity feed so you can see what’s happening on your site as you work. If something unusual starts happening in real time, you’ll catch it immediately.
+Shield can also record attempts to send email, including the PHP file that made each one, so you can trace where it came from. By default, it saves these only when WordPress debug mode is on. To save them without debug mode, a developer can use the [`shield/activity_logs/db_write_levels` filter](/components/logs/#how-long-shield-keeps-logs).
 
-You can use the WP Activity Log Viewer to [review your activity logs](/components/logs/review-site-activity/). 
+To spot unusual activity as you work, go to Shield's **Dashboard** and select **Live Monitor** in the sidebar. Its **WP Activity** list shows recent plugin, theme and WordPress core changes, blocked logins, firewall blocks, blocked IP addresses, and [offenses](/components/ip-blocking/offence-limit/), the actions that count towards an IP block. It doesn't show every event in the log.
 
-In case you'd like to extend Activity Log with Custom Events, please [use this guide here.](/guides/developer-guides/add-custom-activity-events/)
+With ShieldPRO, developers can [add custom activity events](/guides/developer-guides/add-custom-activity-events/).
 
-To learn more about the Shield's WP Activity Log, [read the blog article here](https://getshieldsecurity.com/blog/wordpress-security-audit-log/).
+To learn more about Shield's WP Activity Log, [read the blog article](https://getshieldsecurity.com/blog/wordpress-security-activity-log/).

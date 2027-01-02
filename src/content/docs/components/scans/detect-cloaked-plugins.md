@@ -2,80 +2,49 @@
 title: "Detect cloaked plugins"
 ---
 
-Shield's Cloaked Plugin Detection identifies plugins that are installed on your site but hidden from the WordPress Plugins interface.
+Shield's Cloaked Plugin Detection finds plugins that are installed on your site but hidden from the WordPress **Plugins** page. It also covers [must-use plugins](https://developer.wordpress.org/advanced-administration/plugins/mu-plugins/), which WordPress runs automatically.
 
 This matters because hidden plugins are easy to overlook and may be difficult to review, update, deactivate, or remove. Some may be legitimate, but attackers can also use them to conceal backdoors, malware, or other unwanted code.
 
-When Shield finds a cloaked plugin, it alerts you immediately and surfaces it in the Actions Queue, so you can review it and take the appropriate action.
+Detection is included in the free plugin and needs WordPress 6.3 or later. There's nothing to turn on. Shield checks every hour, and whenever a plugin is installed, activated, updated or deleted. Some hidden plugins can only be detected when an administrator opens the **Plugins** page (in Network Admin on a multisite network), so open that page to check for those.
 
 ## Where Can I Find Detected Cloaked Plugins?
 
-Shield reports cloaked-plugin detections in several places.
-
-<a id="alert-email"></a>
-
-### 1) Alert Email
-
-Shield sends an [instant alert email](/components/reports/alert-options/) when it detects a cloaked plugin.
-
-<a id="actions-queue"></a>
-
-### 2) Actions Queue
-
-Go to Shield Security > Actions Queue.
-
-When Shield detects one or more cloaked plugins, you will see a Cloaked Plugins list in the Fix Now section.
-
-[![Actions Queue highlighting cloaked plugins and the Ignore and Always ignore controls.](/downloads/39304b6fa4937c783082.jpg)](/downloads/39304b6fa4937c783082.jpg)
-
-Example: Cloaked plugins list
-
-<a id="wp-activity-log"></a>
-
-### 3) WP Activity Log
-
-Shield also records an event in the WP Activity Log when it detects a cloaked plugin.
-
-To review this event:
-
-1.  Go to Shield Security > Investigate > WP Activity Log.
-2.  Look for the cloaked-plugin detection event.
-
-The WP Activity Log lets you review important activity and security events on your site, including cloaked plugin detections.
-
-**Important Notes**
-
--   A cloaked-plugin detection does not automatically mean that the plugin is malicious. However, you should always investigate a plugin that is present on your site but hidden from the WordPress Plugins interface.
--   Before you ignore, manage, or deactivate a cloaked plugin, make sure you understand what it does and why it is installed. If you are unsure, take a full backup of your site before making changes.
--   Cloaked Plugin Detection is part of Shield’s plugin and theme integrity monitoring. It is not a separate scan and does not require separate configuration.
+-   <a id="alert-email"></a><a id="1-alert-email"></a>**Alert email** - Shield emails you when it detects a cloaked plugin. This alert is called **Hidden plugins** in your [alert options](/components/reports/alert-options/) and is on by default. On a new installation, it [can be held for up to 24 hours](/components/reports/reports-overview/#How-to-use-Report-Email-option-s9v6n). Shield doesn't send reminders, so check the Actions Queue too.
+-   <a id="actions-queue"></a><a id="2-actions-queue"></a>**Actions Queue** - Go to **Shield → Actions Queue → Fix now**. Detected plugins are listed under **Cloaked Plugins**.
+-   <a id="wp-activity-log"></a><a id="3-wp-activity-log"></a>**WP Activity Log** - Go to **Shield → Investigate → WP Activity Log** and look for a **Cloaked Plugin Detected** event to see when Shield detected a plugin.
 
 <a id="review-and-take-action"></a>
 
 ## How To Review Cloaked Plugins And Take Action
 
-To review cloaked plugins and take action:
+A detection doesn't automatically mean that the plugin is malicious, but you should always find out why it's hidden.
 
-1.  Go to Shield Security > Actions Queue.
-2.  Under Fix Now, select the Cloaked Plugins card.
-3.  Review the table of cloaked plugins detected by Shield.
-4.  Review the available details for each plugin.
-5.  Choose the appropriate action for each plugin.
-
-Every cloaked plugin includes an Ignore option. Use it only when you recognise the plugin and have confirmed that it's expected on your site.
-
-Depending on the plugin and its current status, Shield may also provide the following options:
-
--   Manage Plugin
-    
-    Use this option to manage the plugin.
-    
--   Deactivate Plugin
-    
-    This option is available only when the cloaked plugin is active. Use it to deactivate a plugin that you do not recognise, no longer need, or want to investigate further.
-    
+1.  Go to **Shield → Actions Queue → Fix now** and select the plugin's name under **Cloaked Plugins** to open its details.
+2.  Note the file's **Path** and when it was **Last changed**, to share with the people you ask. **Why Shield flagged it** shows how the plugin was hidden, not whether it's safe. The author and description come from the plugin's own file and could be false, so don't rely on them.
+3.  Ask anyone else who manages the site, your developer and your web host whether they installed it, and why it's hidden.
+4.  Decide what to do:
+    -   **You know what it is and why it's hidden, and want to keep it** - [Ignore it](#ignore-an-expected-plugin).
+    -   **You know what it is and why it's hidden, but don't need it** - [Remove it](#remove-a-plugin-you-dont-need).
+    -   **Nobody recognises it, or nobody can explain why it's hidden** - Don't ignore it. It could be part of a break-in, and removing it may not remove everything an attacker added. Contact your web host or a security specialist before you change anything, even if the plugin's details suggest deactivating or removing it. See [Assess suspected malware](/guides/scan-results/assess-suspected-malware/).
 
 [![Cloaked Plugin details explaining why Site Kit was flagged and showing options to ignore it](/downloads/9d569537b2d6b4fc8e67.jpg)](/downloads/9d569537b2d6b4fc8e67.jpg)
 
-Example: View and manage cloaked plugin
+### Ignore an expected plugin
 
-**Note**: Not all cloaked plugins will have the same available actions. Every detected plugin can be ignored, but the Manage Plugin and Deactivate Plugin options are only available where they apply to that individual plugin.
+Ignoring hides the finding. It doesn't change the plugin.
+
+-   **Ignore** - Hides the finding until the plugin's main file changes, for example in an update. Shield then lists the plugin and alerts you again.
+-   **Always ignore** - Only available in the plugin's details. Hides the finding while the plugin stays at the same path, even if its file changes. Use **Ignore** unless you're sure you don't need to know when the file changes.
+
+To undo either one, select the **ignored** count beside the **Cloaked Plugins** heading in the **Actions Queue**, then select **Stop ignoring** for that plugin.
+
+### Remove a plugin you don't need
+
+Shield doesn't deactivate or remove cloaked plugins for you. If you're not used to working with your site's files, ask your developer or web host to do this.
+
+1.  Take a full backup of your site, and check that nothing on the site depends on the plugin.
+2.  If the plugin's details show that it's active, deactivate it. Because it's hidden from the **Plugins** page, your developer or web host may need to do this. Must-use plugins can't be deactivated, so go to the next step.
+3.  Using SFTP or your host's file manager, move the file shown under **Path** to your computer or a folder outside your website's files, and keep it. If its folder contains only that plugin, move the whole folder. Don't move the `plugins` or `mu-plugins` folder itself.
+4.  Check that your site still works. If it doesn't, put the files back and ask your developer or web host for help.
+5.  Reopen the **Actions Queue**. The plugin should no longer be listed. If it is, check that you moved the right file, or ask your developer or web host for help.

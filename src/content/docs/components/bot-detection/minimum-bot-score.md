@@ -2,63 +2,44 @@
 title: "Minimum bot score"
 ---
 
-The silentCAPTCHA Bot Minimum Score option is a part of the [silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/). You can use it to set the bot minimum score (percentage).
+**silentCAPTCHA Bot Minimum Score** sets the lowest score a visitor needs to pass Shield's bot check, [silentCAPTCHA](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/). The default is 45, which is a good place to start.
+
+Shield works out a separate visitor score for each IP address, based on its activity on your site. Scores run from 0 (highly likely to be a bot) to 100 (almost certainly human).
+
+When a visitor tries to log in or post a comment, Shield compares their score with your minimum. A score equal to the minimum passes. If the score is lower, Shield refuses the login. For a comment, it applies your [Bot SPAM Action](/components/comment-spam/silentcaptcha-for-comments/) setting. [Logins are checked by default](/components/login-protection/bot-checks-on-login/#choose-which-forms-are-checked), but comments only if **Block Bot SPAM** is on.
+
+Choose a higher minimum to catch more bots, with more risk of stopping genuine visitors. Choose a lower minimum to reduce that risk, but let more bots through. Setting it to 0 turns off this score check.
 
 <a id="Bot-Minimum-Score-configuration-lrsuc"></a>
 
 ## Bot Minimum Score configuration
 
-To configure silentCAPTCHA Bot Minimum Score in Shield, you may go to the Shield main sidebar menu > Configure > Attacks > **silentCAPTCHA**. Here, you'll see all options for the silentCAPTCHA AntiBot technology, including silentCAPTCHA Bot Minimum Score.
+Go to **Shield → Configure → Attacks → silentCAPTCHA**. Move the **silentCAPTCHA Bot Minimum Score** slider, then click **Save changes**. This setting applies to the whole site.
 
 [![The silentCAPTCHA Bot Minimum Score slider is set to 45.](/downloads/f20242131a7fcefd1e4d.jpg)](/downloads/f20242131a7fcefd1e4d.jpg)
 
-Access to silentCAPTCHA Bot Minimum Score option
-
-Every IP address accessing your site gets its own unique visitor score - the higher the score, the better the visitor i.e. the more likely it's human.
-
-A score of '0' would mean it's almost certainly good - likely a human.
-
-A score of '100' means it's highly likely to be a bad bot.
-
-When a bot tries to login, or post a comment, we test its visitor score. If the visitor score fails to meet your minimum bot score, we prevent the request. If its higher, we allow it.
-
-This means: choose a higher minimum score to be more strict and capture more bots (but potentially block someone that appears to be a bot, but isn't). Or choose a lower minimum score to perhaps allow through more bots (but reduce the chances of accidentally blocking legitimate visitors).
-
 <a id="How-to-reset-Bot-Minimum-Score-0-8ku"></a>
 
-### How to reset IP Reputation Score
+<a id="how-to-reset-ip-reputation-score"></a>
 
-If you need to reset IP Reputation Score for a specific IP address, the easiest way is via the IP Analysis dialog.
+### How to reset a visitor score
 
-In the IP Rules table (under Investigate), click the IP address you want.
+Lowering the minimum affects every visitor. If one genuine visitor keeps failing the check, reset their score instead. First, [confirm the failure and find their IP address](/guides/troubleshooting/resolve-a-failed-bot-check/).
 
-When the Investigate IP dialog opens, choose Local Reputation > Reset option. Offense limit and bot signals will reset to zero.
+A reset deletes the [bot signals](https://getshieldsecurity.com/blog/bot-signals/) recorded for that IP address, its [offenses](/components/ip-blocking/offence-limit/) and any automatic block. The deleted signals include ones that raise the score, such as completed silentCAPTCHA checks. The reset doesn't remove manual or CrowdSec blocks, or change your minimum score setting.
+
+To reset the score, go to **Shield → Investigate** and click the IP address in **WP Activity Log** or **IP Rules**. The [Investigate IP dialog](/components/ip-blocking/investigate-ip-rules/) opens on the **Overview** tab. Click **Reset** beside **Local Reputation**.
+
+Ask the visitor to reload the page before they retry. The silentCAPTCHA checks can then run again, and completing them raises the score. A passing score isn't guaranteed.
+
+The dialog's **Bot Risk** and **Local Reputation** percentages run the opposite way to the visitor score: higher means more likely to be a bot. A visitor score of 45 appears as 55%. The large **Signal Score** is the visitor score without the 0–100 limit, so it can be negative or above 100.
 
 <a id="silentCAPTCHA-Bot-detection-scoring-improvements-SEoGc"></a>
 
-### silentCAPTCHA Bot detection scoring improvements
+<a id="silentcaptcha-bot-detection-scoring-improvements"></a>
 
-ShieldPRO‘s new [silentCAPTCHA system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) has been a great success so far with its ability to detect bad bots without any CAPTCHAs. As with anything new, there will always be room for enhancement, tweaking and optimising to ensure it works better on more sites.
+### What changes a visitor's score
 
-Some of improvements we’ve made include:
-
--   **Improved Bot Scoring Logic**
-    
-    We’ve adjusted a lot of scoring logic to help ensure legitimate users don’t get flagged as bots.
-    
-    We've also improved the system's ability to pick up on past user sessions, which helps improve silentCAPTCHA scores for administrators.
-    
--   **silentCAPTCHA Cookie**
-    
-    silentCAPTCHA uses a small cookie, icwp-wpsf-notbot, to track which visitors have completed the silentCAPTCHA checks.
-    
--   **Faster silentCAPTCHA JS Execution**
-    
-    Originally, we thought loading the silentCAPTCHA JS in the page footer, after the page had loaded, was a wise optimisation. In fact, it belongs in the page header. The code is a small AJAX request that runs in the background and doesn't block page rendering for visitors. With the script in the footer, an admin would sometimes try to log in before the silentCAPTCHA JS had run, and would appear to be a bot. To fix this, the silentCAPTCHA JS now loads in the page's head section and runs immediately.
-    
--   **Better Bot Score Reset**
-    
-    Sometimes it was necessary to reset a bot score through the Shield interface. Previously, when you reset the score it would immediately look to the Block List and pick-up [negative signals for the IP](https://getshieldsecurity.com/blog/bot-signals/) and you’d be back to square 1. Not any longer – when you reset the bot score, it’ll also remove the IP from the Block List if it’s there.
-    
-
-**Note**: You can use the [IP Management and Analyse tool](/components/ip-blocking/investigate-ip-rules/) to see all information pertaining to an IP address in 1 place. Here, you can also reset Bot Score for that IP address.
+-   Completing the silentCAPTCHA checks raises the score. They run automatically in the visitor's browser. Shield uses a small cookie, icwp-wpsf-notbot, to track which visitors have completed them, unless you turn on [Cookie-free silentCAPTCHA](/components/bot-detection/cookie-free-silentcaptcha/).
+-   Past successful logins from the IP address raise the score.
+-   [Bot-like behaviour](https://getshieldsecurity.com/blog/bot-signals/) lowers the score.

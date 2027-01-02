@@ -2,47 +2,45 @@
 title: "Repair core files"
 ---
 
-When you receive a notice about the existence of a WordPress core file that is discovered to be different from the original, or missing, you have a choice.
+When Shield reports that a WordPress core file is different from the original, or missing, find out why before you replace it. Core files should match the WordPress.org originals for your installed version, and an unexplained change can be a sign that the site has been compromised.
 
-You can:
+## Repair a file from the scan results
 
-1.  Immediately repair the file (i.e. replace its content with the original WordPress.org source)
-2.  Investigate and repair the file manually so it is aligned with WordPress.org
-3.  Set the scanner to automatically repair files when the scan next runs
-4.  Completely ignore the notice and continue to receive the same email each day when the scan runs again
+1.  <a id="How-to-identify-a-specific-file-reported-as-a-threat--2lWf"></a><a id="how-to-identify-a-specific-file-reported-as-a-threat"></a>Go to **Shield → Actions Queue → Fix now → WordPress Files** and find the file. Its status is **Modified** or **Missing**. Check the full path, which starts at the top of the WordPress directory. For example, `index.php` and `wp-admin/index.php` are different files.
+2.  For a modified file, select **View File Details** and open **Changes (Diff)** to compare it with the WordPress.org original.
+3.  If you can't explain why the file changed or went missing, [assess it as suspected malware](/guides/scan-results/assess-suspected-malware/) before you repair it.
+4.  [Back up the site files and database](https://developer.wordpress.org/advanced-administration/security/backup/). For a modified file, also use **Download file** in the file details to keep a private copy.
+5.  If someone changed the file on purpose, ask your developer to move any change you still need out of it. Repair replaces the whole file with the WordPress.org original, so any custom changes in it are lost.
+6.  Select **Repair** for that file. If you'd rather not use Shield's repair, replace the file yourself, or ask your host or developer to do it. Use the copy at the same path in the [WordPress.org ZIP](https://wordpress.org/download/releases/) for your installed version and language. For a translated version, use the releases page on your language's WordPress.org site.
+7.  Check that your site works. If it doesn't, restore your backup. This also undoes the repair, so ask your developer or host to help fix the original problem. If your site works, [run a new scan](/components/scans/run-a-manual-scan/). The file should no longer be listed.
 
-Clearly we don't want option #4. So to resolve this issue, you must do #1, #2 or #3.
-
-The plugin provides the built-in option to _automatically_ repair any files that are discovered to be different/missing. 
+If **Repair** isn't available, or the file is reported again, see [Troubleshoot a failed repair](/guides/scan-results/troubleshoot-a-failed-repair/).
 
 <a id="How-to-access-the-Automatic-File-Repair-options-8LJxz"></a>
+<a id="how-to-access-the-automatic-file-repair-options"></a>
+<a id="how-to-access-theautomatic-file-repair-options"></a>
 
-## How to access the Automatic File Repair options
+## Repair core files automatically
 
-Automatic File Repair options are located under the Shield main navigation menu > Configure > Scans > **WordPress File Scanner**.
+With ShieldPRO, Shield can try to repair open findings for modified or missing core files after each scheduled scan. This is off by default.
+
+Shield replaces the files without asking you first, so you won't get the chance to check what changed. It doesn't keep a copy of the old ones. Don't use automatic repair if anyone has modified core WordPress files and you still need those changes.
+
+1.  Review any open core file findings and back up your site.
+2.  Go to **Shield → Configure → Scans → File scanning**. Make sure the **WordPress File Scanner** switch is on and **WordPress core** is selected under **File Scan Areas** (shown as "WP core files" in the screenshot).
+3.  Under **Automatic File Repair**, select **WP Core** and save your changes.
 
 [![Automatic File Repair disabled for WordPress core, plugins and themes](/downloads/8c01302e7d0b8daecaba.jpg)](/downloads/8c01302e7d0b8daecaba.jpg)
 
-Access to the Automatic File Repair options
+Automatic repair doesn't:
 
-This is by-far the easiest method and approach to the issue and you should only be scared about doing this if you have the practice of modifying core WordPress files - which is frankly not very wise.
+-   Run after scans you start yourself
+-   Repair findings you've hidden with the **Ignore** action
+-   Try a finding again if the repair fails. See [Troubleshoot a failed repair](/guides/scan-results/troubleshoot-a-failed-repair/)
+-   Delete [unrecognised files](/components/scans/unrecognised-file-scanner/), which are extra files that aren't part of WordPress
 
-If you don't like this automatic approach and you prefer manual labour, you can dig in and find what the differences are.
-
-Our opinion is this: Your files should ALL be identical to the WordPress core files. If they're not, they should be immediately replaced to be so.  Your role as a WordPress administrator is to resolve this discrepancy. You can do it manually, or you can trust the website has been constructed in line with WordPress best practices and have the plugin automatically fix this for you.
-
-The choice is entirely up to you, which is why we don't enable the automatic file repair by default.
-
-<a id="How-to-identify-a-specific-file-reported-as-a-threat--2lWf"></a>
-
-## How to identify a specific file reported as a threat
-
-If you get information about the i.e. index.php file modification in the scan results and you want to identify the specific index,php file being reported on, please look for it at the top of the WordPress directory.
-
-The paths start at the top of the WordPress directory. So if that file hasn't got any subfolders, it's at the top of the WordPress installation.
-
-We also recommend you to read:
+## Further reading
 
 -   [A Complete Guide To The Shield Security Scans](/components/scans/guide-to-all-scans/)
--   [The Core File Scanner reports files are different, but they aren't!!](/guides/scan-results/investigate-unexpected-core-differences/)
+-   [Investigate unexpected core differences](/guides/scan-results/investigate-unexpected-core-differences/)
 -   [What is the WordPress Core File Scanner and how does it work?](/components/scans/core-file-scanner/)

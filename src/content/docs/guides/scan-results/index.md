@@ -7,7 +7,7 @@ Open **Shield → Actions Queue** to see which files were flagged. Review the fi
 
 ## Review findings
 
-- [Identify irrelevant files](/guides/scan-results/identify-irrelevant-files/)
+- [Why empty PHP files aren't in scan results](/guides/scan-results/identify-irrelevant-files/)
 - [Show ignored or repaired results](/guides/scan-results/show-ignored-or-repaired-results/)
 
 ## Investigate suspected malware

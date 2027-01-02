@@ -2,29 +2,28 @@
 title: "Firewall limits"
 ---
 
-It's important to understand what the [Shield Security's Firewall](/components/firewall/firewall-overview/) does not do.
-
-Since this is an application level firewall, it can only deal with the data that is sent to the application - that is to say: WordPress.
+[Shield Security's Firewall](/components/firewall/firewall-overview/) blocks requests that contain patterns often used in attacks. It can only check requests that reach WordPress.
 
 <a id="First-a-look-at-what-it-CANT-do-U-5b6"></a>
+<a id="first-a-look-at-what-it-cant-do"></a>
 
-## First, a look at what it CAN'T do
+## What it can't do
 
 It can't:
 
--   protect against DOS/DDOS attacks.  Why?  Your web server is responsible for that.
--   protect against lax security practices. Why?  You're responsible for that.
--   protect against attacks against old out-dated software. Why? You're responsible for maintaining basic security by keeping your site up-to-date.
--   protect against poor web hosting security. Why?  Your host is responsible for that (or you, if you host your own server)
--   protect against intrusion through any other mechanism other than WordPress itself. Why?  Because this plugin, like any other security plugin only runs when WordPress itself is loaded.
+-   stop DoS/DDoS attacks, which flood your site with traffic. Each request has already reached your server and used some of its resources before Shield can check it. Ask your host what protection they provide.
+-   protect against lax security practices, such as sharing passwords. Signing in with a shared password looks like a normal login. You're responsible for keeping passwords private.
+-   make outdated software safe. It may block some attacks, but it doesn't fix the weaknesses they target. You're responsible for keeping your site up to date.
+-   protect against poor web hosting security. Your host is responsible for that (or you, if you host your own server).
+-   protect against intrusion that doesn't go through WordPress, such as through FTP or your hosting control panel, because Shield only runs when WordPress is loaded.
 
 <a id="Now-a-look-at-what-it-doesnt-do-9-asS"></a>
+<a id="now-a-look-at-what-it-doesnt-do"></a>
 
-## Now, a look at what it doesn't do
+## What it doesn't change
 
-It doesn't:
+The firewall doesn't modify WordPress core files or your `.htaccess` files.
 
--   modify any core WordPress system files.
--   modify or write to your .htaccess files.
+Other parts of Shield can change files. For example, you can use Shield to [repair WordPress core files](/guides/scan-results/repair-core-files/). See also [when Shield writes to `.htaccess` files](/start-here/basics/common-questions-about-shield/#Is-Shield-interfering-with-301-redirects-and-the-htaccess-wrW5P).
 
-To learn how the Shield's Firewall works, [read the blog article here](https://getshieldsecurity.com/blog/shield-security-plugin-part-3-firewall/).
+Read more about [how Shield's Firewall works](https://getshieldsecurity.com/blog/shield-security-plugin-part-3-firewall/).

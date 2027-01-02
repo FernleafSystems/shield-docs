@@ -2,16 +2,10 @@
 title: "Check automatic renewal"
 ---
 
-When you purchase [ShieldPRO](https://getshieldsecurity.com/) for the first time, you'll have the opportunity to let your subscription to auto-renew, or to cancel the auto-renewal.
+1. Sign in to your [ShieldPRO account](https://getshieldsecurity.com/account/) and open [Subscriptions](https://getshieldsecurity.com/account/subscriptions/).
+2. Check each subscription's status and next renewal date.
+3. To stop a subscription renewing automatically, cancel it on the Subscriptions page before its renewal date.
 
-Please understand that we always send emails that let you know in advance that auto-renewal is happening. The renewal emails are sent 2 weeks and again 1 day prior the auto-renewal. If you'd like to cancel the renewal, please do so before the auto-renewal happens. 
+If you're not sure whether a subscription will renew, or what will change if you cancel it, [contact Shield support](https://getshieldsecurity.com/support/).
 
-If you want to cancel your subscription auto-renewal, please log into your Shield Security Pro account here first:
-
-[https://getshieldsecurity.com/account/](https://getshieldsecurity.com/account/)
-
-Once you're logged in, you may go to the My Subscriptions page here:
-
-[https://getshieldsecurity.com/account/subscriptions/](https://getshieldsecurity.com/account/subscriptions/)
-
-Here you'll see all your ShieldPRO subscriptions. You can look at your subscriptions and cancel any that you either no longer need, or do not wish to automatically renew.
+We email renewal reminders to your registered email address 14 days and 1 day before an automatic renewal. Please keep that address up to date.

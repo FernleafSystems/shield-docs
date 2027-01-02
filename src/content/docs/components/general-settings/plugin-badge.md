@@ -2,61 +2,61 @@
 title: "Plugin badge"
 ---
 
-[Shield Security Plugin Badge](https://getshieldsecurity.com/blog/feature-plugin-badge/) is a completely 100% optional plugin option and it does not come enabled on your site by default.
+The Shield Security plugin badge is optional and is turned off by default.
 
 <a id="What-is-it-ST7PN"></a>
 
 ## What Is It?
 
-It is a means of promoting the Shield Security plugin to visitors who may not be using a WordPress security plugin.
+It promotes Shield Security to visitors who may not be using a WordPress security plugin.
 
-You can simply enable this option and it will place a small badge on the bottom-left of your website. This badge contains the logo of the plugin along with a link to further information.
+When you turn it on, a small floating badge appears in the bottom-left corner of your site's public pages and the WordPress login page. It shows the plugin logo, and expands to show "Protected By" and the plugin name when a visitor points to it. Clicking it opens a page about Shield on our website in a new tab.
+
+Visitors can close the floating badge with the **x** that appears when it expands. It then stays hidden in that browser for 24 hours.
 
 <a id="Why-would-you-use-it-egjXb"></a>
 
 ## Why Would You Use It?
 
-There are 2 main reasons for using this plugin badge:
+1.  To introduce your visitors to the free Shield plugin. Many people aren't aware of WordPress security as an issue, and the badge helps to share that knowledge.
+2.  To show your visitors that you take security seriously, and that you have put measures in place to protect your site.
 
-1.  To help promote and share the plugin with other users. Many people aren't even aware of WordPress security as an issue, and this helps to share the knowledge about it, as well as promote the free plugin.
-2.  To show your visitors that you take security seriously, and that you have put in place measures to protect your site and that they can feel safer knowing your site is much less likely to be hacking them.
+## Turn the Badge On or Off
+
+1.  Go to **Configure → Shield → General** and find **Plugin Badge**.
+2.  Select **Light** or **Dark** to show the floating badge in that style, or **Disabled** to remove it.
+3.  Select **Save changes**.
+
+[![Dark Shield Security PRO badge, expanded in the lower-left corner of a photo gallery, with a close button.](/downloads/14a951c7a9840a7d118b.jpg)](/downloads/14a951c7a9840a7d118b.jpg)
+
+You can also [adjust the badge's text and design](/guides/developer-guides/adjust-the-plugin-badge/) with code. If you use White Label to put your own brand on Shield, the badge takes its name, logo and link from your [White Label settings](/components/tools/white-label-options/#Custom-Plugin-Badge-Ijb6h).
 
 <a id="Is-this-SPAM-zSDrv"></a>
 
 ## Is This SPAM?
 
-<span>No.</span> This plugin is completely 100% free and the option to enable the badge is disabled by default.
+No. Shield doesn't add the badge to your site unless you choose to show it.
 
-For this badge to appear, you will have had to have manually enabled it under the Configure > Shield > General > **Plugin Badge**.
-
-To turn it on, select the option ”Light” or “Dark” badge style as desired.
-
-When enabled, the plugin badge will appear in the bottom left corner of your site pages.
-
-[![Protected by Shield Security PRO badge in the lower-left corner of a photo gallery.](/downloads/14a951c7a9840a7d118b.jpg)](/downloads/14a951c7a9840a7d118b.jpg)
-
-Example: Dark style Plugin Badge frontend
-
-You can also select either a light or dark Shield plugin badge design. or [adjust it](/guides/developer-guides/adjust-the-plugin-badge/) if you want.
-
-To learn more about the Shield Security plugin badge, read the blog article [here](https://getshieldsecurity.com/blog/feature-plugin-badge/).
+To learn more, read the blog article [WordPress Shield Security Badge](https://getshieldsecurity.com/blog/feature-plugin-badge/).
 
 <a id="Plugin-Badge-Shortcode-j8GUi"></a>
 
 ## Plugin Badge Shortcode
 
-You can place the plugin badge directly into any of your posts by using the following shortcode:
+To show the badge within your own content, add this shortcode to any post or page:
 
 ~~~
  [SHIELD_BADGE /]
 ~~~
 
+This badge sits in your content and has no close button. It's separate from the floating badge, so it still appears when **Plugin Badge** is set to **Disabled**. It uses the Dark style if you've selected **Dark**, and the Light style otherwise.
+
 <a id="Using-Shield-plugin-badge-for-affiliate-rewards-SRUkj"></a>
 
-### Using Shield plugin badge for affiliate rewards
+## Using Shield plugin badge for affiliate rewards
 
-[ShieldPRO](https://getshieldsecurity.com/) members are able to earn affiliate commissions (15%) when they recommend Shield to other people.
+[ShieldPRO](https://getshieldsecurity.com/) customers can register for affiliate rewards, to earn from recommending Shield to other people. If a visitor clicks your badge and goes on to buy ShieldPRO, your affiliate reference in the badge's link identifies you as the referrer.
 
-To make it even easier, we’ve automatically integrated your affiliate referral IDs in the Shield Plugin Badge, so that for any visitor that clicks the badge on your sites and goes on to purchase Shield, you’ll get the affiliate reward for this.
+Shield adds the reference to the link in both the floating badge and the shortcode automatically, once it's attached to your site's ShieldPRO licence. If White Label is turned on, the badge uses your White Label link instead, without the affiliate reference. To check, copy the badge's link address: it contains `ref=` when the reference is in place. If you've registered, White Label is off and it's missing, [contact support](/start-here/getting-help/contact-shieldpro-support/).
 
-[We go into all details here](https://getshieldsecurity.com/blog/introducing-affiliate-rewards/). Also, unlike other referral schemes that only give you once-off rewards, our referrals are for life.
+For how to register, reward rates, renewals and payout conditions, read [Introducing Affiliate Rewards For Shield Security PRO](https://getshieldsecurity.com/blog/introducing-affiliate-rewards/). That article says rates may change, so check the current terms when you register.

@@ -2,33 +2,35 @@
 title: "Headers overview"
 ---
 
-Shield's HTTP Headers feature protects visitors to your site from a wide range of attacks (including ClickJacking, Cross-Site Scripting, Cross-Site Injection) by implementing increased HTTP Security Response Headers. 
+Shield's HTTP Headers feature helps protect visitors to your site from attacks such as clickjacking and cross-site scripting (XSS) by adding [HTTP Security Response Headers](/components/http-headers/security-response-headers/) that tell browsers how to handle your pages.
 
-It's accessible from within the main Shield sidebar menu > Configure > > **HTTP Headers**.
+Go to **Shield → Configure → Hardening**. The settings are in two sections:
 
-[![The Configure dashboard highlights the HTTP Headers settings card.](/downloads/b547e102a219e8c4b72d.jpg)](/downloads/b547e102a219e8c4b72d.jpg)
+1.  [**Browser security headers**](/components/http-headers/basic-security-headers/): iFrame blocking (X-Frame-Options), XSS protection (X-XSS-Protection), Mime-Sniff prevention (X-Content-Type-Options) and the referrer policy (Referrer-Policy). Shield sends these headers by default.
+2.  [**Content Security Policy**](/components/http-headers/content-security-policy/) (ShieldPRO): your own rules for which sources your pages may load. It's off by default.
 
-Access to HTTP Headers feature
+[![The Hardening tab in Configure, with Browser security headers open and Content Security Policy listed below it.](/downloads/ed4df6d600b307f5a591.png)](/downloads/ed4df6d600b307f5a591.png)
 
-With HTTP Headers feature you have the ability to set certain [HTTP Security Response Headers](/components/http-headers/security-response-headers/).
+**Recommendation**: Start with the default settings. The one to consider changing is **Referrer Policy**, because its default asks browsers to share your full page addresses with other websites. See the [privacy note](/components/http-headers/basic-security-headers/#security-header-referrer-policy).
 
-HTTP Headers feature is composed of the following parts:
+Test your site rigorously after any change. These headers can stop parts of a site working, such as pages shown in frames or, with a Content Security Policy, scripts and images. If something breaks, restore the previous setting.
 
-1.  [Advanced Security Headers](/components/http-headers/basic-security-headers/)
-2.  [Content Security Policy Header](/components/http-headers/content-security-policy/)
+To see the headers your site sends, scan it at [securityheaders.com](https://securityheaders.com/) before and after you change a setting. Tick **Hide results** before each scan to keep your result off the service's public lists. If Shield is active, your first scan should already show the headers it's set to send. If you use page caching, clear the cache before the second scan, or you may see the old headers.
 
-**Recommendation**: Leave the settings at default for the most compatible configuration. You should rigorously test your site once this is activated as one size definitely does not fit all. You can test your site and see your Security Headers here:
+If a scan shows a different value from your Shield setting, check whether another plugin, your web server or your CDN also sets or changes that header.
 
-[https://securityheaders.com](https://securityheaders.com/)
-
-Scan your site both before and after you activate the HTTP Headers feature to see the difference. Here is an example of the site tested: 
+Here are two sample reports, from before and after Shield's security headers were turned on. Your results will depend on your settings and server.
 
 **BEFORE**
 
 [![A security headers report gives an F grade and lists the missing headers.](/downloads/c36b4d281be17ae26d0d.png)](/downloads/c36b4d281be17ae26d0d.png)
 
+The sample site sends none of the six headers checked. Shield can send four of them: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options and Referrer-Policy. It doesn't set [Strict-Transport-Security](/components/http-headers/hsts-support/) or [Permissions-Policy](/components/http-headers/feature-policy/).
+
 **AFTER**
 
 [![Security header report with an A grade and five passing header checks.](/downloads/2b03701b5a86bf40f98e.png)](/downloads/2b03701b5a86bf40f98e.png)
 
-For further reading on the HTTP Headers feature, [read the blog article here](https://getshieldsecurity.com/blog/http-security-headers/).
+Shield can send all five headers shown, including X-XSS-Protection, which the first report doesn't list. Content-Security-Policy needs ShieldPRO and your own rules.
+
+For further reading, see our [introduction to HTTP security headers](https://getshieldsecurity.com/blog/http-security-headers/).

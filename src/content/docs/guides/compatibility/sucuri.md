@@ -2,14 +2,18 @@
 title: "Sucuri"
 ---
 
-[Much like Wordfence](/guides/compatibility/wordfence/), you'll get a lot of "false" reports with Sucuri if you combine it with Shield.
+If you run the Sucuri plugin alongside Shield, it can report activity that Shield has already blocked, [much like Wordfence](/guides/compatibility/wordfence/). Don't rely on Sucuri's reports to tell you what Shield did.
 
-This is an artifact of using 2+ systems that hook into the same places to monitor activity.
+For example, when Shield's bot check blocks a login, WordPress treats it as a failed login. Sucuri records failed logins, and emails you about them if you've turned on those alerts. The report means someone tried to log in. It doesn't mean they got in.
 
-If you want to understand how Shield is handling requests to your site, use the [Activity Log](/components/logs/review-site-activity/) within Shield itself. But do not use both Shield and Sucuri and then rely on the reports you receive from Sucuri about things that Shield is supposedly blocking... these are not reliable reports.
+## Check what happened to a request
 
-Shield does not send out reports about requests that are blocked because this type of security mitigation does not scale. Imagine you had 100+ websites all doing the same thing...
+1. Note the time, IP address and any username in the Sucuri alert, or in its entry under **Sucuri Security → Events Reporting → Audit Logs**.
+2. In Shield, open **Investigate → [WP Activity Log](/components/logs/review-site-activity/)** and look for an event from the same IP address at about the same time. Hover over a date to see the exact time.
+3. Check the event name. **Login Blocked** means Shield blocked the login. **Firewall Block** means its firewall blocked the request, and the message gives the reason. For any other event, read the message, because not every event means that Shield blocked something. To see which URL was requested, select the icon in the **Meta** column.
 
-Shield is built to scale and to leave you alone unless you really need or want to know something. Otherwise, best to leave it to do its job and monitor it using the Activity Log if you need to.
+If you can't find a matching event, Shield may not have acted on the request, or may not have recorded it. If something still looks strange, [contact Shield support](https://getshieldsecurity.com/support/).
 
-If you really still think there is something strange going on that needs investigating, please contact us. For the best place to start with your support ticket submission, please follow this link [here](https://getshieldsecurity.com/support/).
+## What Shield emails you about
+
+Sucuri may email you about a request when Shield doesn't. Shield doesn't email you about every blocked request by default, because an attack could fill your inbox. Its weekly [security summary](/components/reports/security-summary/) includes totals for firewall and IP blocks. If you do want an email for each firewall block, turn on [**Firewall Blocks**](/components/reports/alert-options/#how-the-firewall-blocks-option-works). There's no similar alert for blocked logins.

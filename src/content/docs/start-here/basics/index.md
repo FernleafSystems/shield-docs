@@ -9,14 +9,16 @@ description: Check your WordPress site before installation and choose a starting
 2. [Find your way around the dashboard](/start-here/basics/find-your-way-around-the-dashboard/) once Shield is installed.
 3. [Open the Setup Guide](/start-here/basics/open-the-guided-setup-wizard/). Choose a protection level and adjust individual settings as needed.
 
-## Profiles and common questions
+<a id="profiles-and-common-questions"></a>
 
-- [Choose a security profile (beta)](/start-here/basics/choose-a-security-profile-beta/)
+## Protection levels and common questions
+
+- [Choose a protection level](/start-here/basics/choose-a-security-profile-beta/)
 - [Common questions about Shield](/start-here/basics/common-questions-about-shield/)
 
 ## Reuse existing settings
 
-Already configured ShieldPRO on another site? [Import/Export](/guides/import-export/) lets you reuse those settings.
+Already configured ShieldPRO on another site? [Import/Export](/guides/import-export/) lets you reuse those settings if ShieldPRO is active on both sites.
 
 ## Setup and compatibility
 

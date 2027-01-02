@@ -2,28 +2,17 @@
 title: "Traffic rate limiting"
 ---
 
-The Traffic Rate Limiting feature helps you to put a stop to bots and visitors that abuse your website and your hosting resources.
+The Traffic Rate Limiting feature helps you to put a stop to bots and visitors that abuse your website and your hosting resources. It requires [ShieldPRO](/start-here/shieldpro/compare-shieldpro-features/).
 
-Traffic rate limiting is where you restrict the number of requests a single visitor can make against your site, within a certain period of time.
+You set a limit on the number of requests from a single IP address within a certain period of time. Shield doesn't refuse the extra requests. Once an IP address goes over the limit, it gets an offense for each further request that uses an application password or comes from a visitor who isn't logged in. When its offenses reach your [Offense Limit](/components/ip-blocking/offence-limit/), Shield blocks the IP address.
 
 **Important**: Use this feature with care. You could block legitimate visitors who load too many pages in quick succession on your site.
-
-There are 2 important factors in Rate Limiting your WordPress site:
-
-1.  How many requests are allowed in the time period.
-2.  How long a time period will you count the number of requests.
-
-The options available are as follows:
 
 <a id="Option-Max-Request-Limit-QMqrU"></a>
 
 ### Option: Max Request Limit
 
-This is the maximum number of requests that are allowed within the given request time limit.
-
-Any visitor that exceeds this number of requests in the given time period will register an offense against their IP address.
-
-Enough offenses will result in a ban of the IP address.
+This is the maximum number of requests allowed from one IP address within the **Request Limit Time Interval**.
 
 **Important**: Use a larger maximum request limit to reduce the risk of blocking legitimate visitors.
 
@@ -31,55 +20,49 @@ Enough offenses will result in a ban of the IP address.
 
 ### Request Limit Time Interval
 
-This is the time period within which to monitor for multiple requests that exceed the max request limit.
+This is the period, in seconds, over which Shield counts requests.
 
-Interval is measured in seconds.
+**Important**: Use a smaller interval to reduce the risk of blocking legitimate visitors. With the same request limit, a shorter interval gives visitors less time to reach it.
 
-**Important**: Use a smaller interval to reduce the risk of blocking legitimate visitors.
+## Set up rate limiting
+
+First, [check that the visitor IP address source is correct](/components/general-settings/visitor-ip-detection/). If it's wrong, Shield could count or block the wrong visitors.
+
+Go to **Shield → Configure → Attacks → Rate limiting**. Turn on **Enable Rate Limiting**, set the two options, then click **Save changes**.
+
+If you're unsure what to set, start with the default of 60 requests within 60 seconds, or a higher **Max Request Limit**.
+
+When you set the limit, allow for:
+
+-   **The WP REST API**: If your site uses it extensively, set the limit high enough for normal API use from each IP address. Unlike other requests from logged-in users, requests that use an [application password](/guides/compatibility/use-application-passwords/) can add offenses.
+-   **AJAX**: Some plugins and themes send AJAX requests from your public pages, so a visitor can make several requests from a single page.
+
+Once rate limiting is on, check the [Web Request Log](/components/logs/review-http-requests/) to see how often visitors make requests, then adjust the limit if needed.
 
 <a id="How-does-the-Traffic-Rate-Limiting-feature-work-k2AuS"></a>
 
 ## How does the Traffic Rate Limiting feature work?
 
-To access the options, you may go to the main Shield's navigation menu Configure > Attacks > **Rate Limiting**. Ensure that Rate Limiting in enabled.
-
-Let’s take an example where you limit to 5 requests within 15 seconds and your [offense limit](/components/ip-blocking/offence-limit/) is 6.
+Let’s take an example where you limit to 5 requests within 15 seconds and your Offense Limit is 7. These low numbers keep the example short.
 
 [![Rate limiting enabled for five requests per fifteen seconds](/downloads/731f9c222930f880f319.jpg)](/downloads/731f9c222930f880f319.jpg)
 
 Access to Rate Limiting with example settings
 
-When a visitor loads a page on your site, attempts a login, or posts a comment, this will start a counter in the rate limiting system.
+Page loads, login attempts and comments all count as requests. Images, scripts and stylesheets don't normally count, because web servers usually send them without loading WordPress. Each time a request arrives, Shield checks how many it has already recorded from that IP address in the last 15 seconds.
 
-If they make another request, perhaps browse to another blog post, they’ll add 1 more request to that counter. If they continue to load pages and they reach 5 requests within a 15 seconds, they’ll trigger Shield’s defenses and an offense will be recorded against their IP address.  If they make a further request, still within the same 15 seconds, the offense limit will be incremented, again.
+Say a visitor who isn't logged in, with no earlier offenses, sends 14 requests one after another within 15 seconds:
 
-As always with Shield, when the [number of offenses](/components/ip-blocking/offence-limit/) (in this example 6) marked against an IP address reaches your threshold, the IP address will be blocked entirely from accessing the site.
+1.  **Requests 1 to 6** add no offenses. Request 6 is over the limit, but Shield has only recorded 5 requests when it arrives.
+2.  **Request 7** adds the first offense, because Shield has now recorded 6 requests.
+3.  **Requests 8 to 12** add 1 offense each, which makes 6.
+4.  **Request 13** adds the 7th offense. This reaches the Offense Limit, so Shield blocks the IP address.
+5.  **Request 14** is refused. The visitor sees a block page instead of your site.
 
-So, with rate limiting activated, any visitors/bots that continue to send too many requests to your site, will be blacklisted.
+The request count only covers the last 15 seconds, but offenses last longer. If the visitor slows down and later goes over the request limit again, the new offenses are added to the earlier ones, unless those have [been cleared](/components/ip-blocking/offence-limit/#how-it-works).
 
-[WP Activity Log](/components/logs/review-site-activity/) shows the rate limit offenses and the final IP block.
+Logged-in users (except requests that use an application password), whitelisted IP addresses and search engines that Shield trusts don't get rate limiting offenses. Requests from logged-in users still count toward the total for their IP address, so they can use up the limit for logged-out visitors who share it. Some visitors, such as those with a high reputation, get offenses but [aren't blocked](/components/ip-blocking/offence-limit/#who-isnt-blocked).
 
-**Note**: You can review your site traffic with the [HTTP Request Log Viewer](/components/logs/review-http-requests/).
+The [WP Activity Log](/components/logs/review-site-activity/) shows the rate limit offenses and the final IP block. If a genuine visitor gets blocked, [clear the IP block](/guides/regain-access/clear-an-ip-block-and-prevent-repeats/#find-the-cause-as-an-administrator).
 
-There are a few things to bear in mind when you’re rate limiting your traffic.
-
-1.  **Ensure your visitor IP address source is correct**
-    
-    If Shield can’t detect the correct visitor IP address, this will cause lots of trouble, even before you try to limit traffic. You can’t properly rate limit traffic unless you’re sure Shield has the correct IP address for each visitor. Ensure that [the visitor IP address source is correct](/components/general-settings/visitor-ip-detection/).
-    
-2.  **Rate limiting the WordPress API**
-    
-    If your WordPress site uses the WP REST API extensively, set your ‘Max Request Limit’ high enough to allow for normal API use from each IP address.
-    
-3.  **Start by being generous**
-    
-    If you’re unsure of how your traffic really looks, set your rate limiting options more generously than you might at-first think. To do this, you would set your ‘Max Request Limit’ higher and your ‘Time Interval’ lower. Doing both or either of these will reduce the chances that legitimate visitors get blocked.
-    
-4.  **Don’t forget about AJAX**
-    
-    AJAX requests, particularly in the WordPress admin areas can be quite frequent. Some plugin use AJAX on the frontend also, so your visitors might more requests to your site than you realise.
-    
-
-To learn more about Traffic Rate Limiting feature, [read our blog article here](https://getshieldsecurity.com/blog/shield-rate-limiting-protection-wordpress/).
-
-> **Note**: ShieldPRO is required for the Traffic Rate Limiting feature. To find out what the extra ShieldPRO features are and how to purchase, please [follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
+To learn more, [read our blog article on rate limiting](https://getshieldsecurity.com/blog/shield-rate-limiting-protection-wordpress/).

@@ -2,43 +2,42 @@
 title: "silentCAPTCHA integrations"
 ---
 
-If “Learn more about Shield silentCAPTCHA” brought you here, you’re in the right place. This article explains what it is, what it does, and why it exists, without going into technical detail you don’t need.
+If a “Learn more” link in your form plugin brought you here, you’re in the right place. To use silentCAPTCHA on your form, see [where to turn it on](#How-It-Integrates-With-Your-Forms-_pMr1).
 
 <a id="What-Is-Shield-Security-71UzI"></a>
 
 ## What Is Shield Security?
 
-[Shield Security](https://wordpress.org/plugins/wp-simple-firewall/) is a highly advanced, all in one WordPress security solution designed for blocking bad bots, preventing security breaches, and keeping your site running smoothly. It combines intelligent detection, automated protection, and low friction security features so you get strong, always on defense without adding extra hassle for you or your visitors.
+[Shield Security](https://wordpress.org/plugins/wp-simple-firewall/) is a WordPress security plugin. It includes a firewall, login protection, bot detection and malicious IP blocking. The free version includes silentCAPTCHA. Shield must be installed and active on the same site as your forms.
 
 <a id="What-Is-silentCAPTCHA-UHEkR"></a>
 
 ## What Is silentCAPTCHA?
 
-Shield [silentCAPTCHA](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) is our own, built‑in anti‑bot system technology inside the Shield Security plugin for WordPress. It is designed to protect WordPress site against automated spam and malicious submissions, while keeping your forms completely free of visible CAPTCHA challenges or puzzles.
+Shield [silentCAPTCHA](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) is the anti‑bot system built into the Shield Security plugin. It helps protect your WordPress site against automated spam and malicious submissions, without showing visitors a CAPTCHA or puzzle.
 
-For your visitors, nothing new appears on the page:
-
--   no checkboxes
--   no image grids
--   no extra steps
-
-All of the work happens silently in the background, while your forms continue to look and feel exactly as they do today.
+The checks run in the background, and your forms look the same as before.
 
 <a id="What-silentCAPTCHA-Actually-Does-YARyw"></a>
 
 ## What silentCAPTCHA Actually Does
 
-When someone submits a form on WordPress site, Shield checks that request in real time using silentCAPTCHA.
+Shield keeps a score for each IP address that visits your site. The higher the score, the more likely the visitor is human. Two main things change it:
 
-Instead of asking the visitor to prove they are human, silentCAPTCHA looks at behaviour and technical signals that are typical for automated traffic. Each submission is evaluated. If it matches patterns that strongly suggest a bot or scripted tool, the request is blocked before it can complete. If it behaves like a normal human interaction, the submission is allowed through as usual.
+-   **A background challenge.** When a visitor opens a page, their browser solves a small puzzle by itself. Solving it raises the score. Bots typically don't do this work.
+-   **Activity from that IP address.** A successful login raises the score, for example. Failed logins and other [bot-like behaviour](https://getshieldsecurity.com/blog/bot-signals/) lower it.
 
-From a visitor’s perspective, the form flow stays smooth. The only difference is that fewer automated submissions ever reach WordPres site.
+When someone submits a protected form, Shield compares their score, from 0 to 100, with your [minimum score](/components/bot-detection/minimum-bot-score/), which is 45 by default. If the score is lower, Shield treats the visitor as a bot. The submission is then refused or marked as spam, depending on the form. Otherwise, it continues as usual.
+
+No bot check is right every time. A genuine visitor can sometimes fail, for example if their browser blocks JavaScript and can't solve the challenge. If that happens, see [how to resolve a failed bot check](/guides/troubleshooting/resolve-a-failed-bot-check/).
 
 <a id="How-This-Is-Different-From-Standard-CAPTCHA-Y3QDj"></a>
+<a id="Why-WordPress-Site-Admins-Choose-silentCAPTCHA-E22bv"></a>
+<a id="why-site-admins-choose-silentcaptcha"></a>
 
 ## How This Is Different From Standard CAPTCHA
 
-Standard CAPTCHA systems try to protect WordPress site by interrupting visitors: they show a challenge, wait for a correct answer, and only then let the submission continue. That approach often introduces friction and side‑effects:
+Many CAPTCHA systems interrupt visitors: they show a challenge, wait for a correct answer, and only then let the submission continue. That can cause problems:
 
 -   slower form completion and drop‑offs
 -   lower conversion rates on key forms
@@ -46,101 +45,68 @@ Standard CAPTCHA systems try to protect WordPress site by interrupting visitors:
 -   frustration when challenges are hard to solve
 -   ongoing reliance on external CAPTCHA services
 
-silentCAPTCHA takes the opposite route. It _**doesn't**_ test people at all. It focuses solely on detecting automation. Shield evaluates the request at the security layer, not in the user interface, so your forms stay clean, simple, and consistent.
-
-In practice, this means you get the benefit of an extra protection layer, without having to “put security on display” in front of every visitor.
+silentCAPTCHA _**doesn't**_ ask people to prove anything. The visitor's browser does the work, and your own site decides the result.
 
 <a id="How-It-Integrates-With-Your-Forms-_pMr1"></a>
+<a id="What-It-Means-When-You-Enable-silentCAPTCHA-6YR2X"></a>
+<a id="what-it-means-when-you-configure-silentcaptcha"></a>
 
 ## How It Integrates With Your Forms
 
-silentCAPTCHA connects directly into supported WordPress forms and login processes. Once it's enabled, Shield monitors submissions automatically, without extra fields, shortcodes, or separate API keys. We’ve also eliminated the usual page‑caching problems that can occur with traditional CAPTCHA solutions.
+silentCAPTCHA is on by default, but at first it checks only logins, on WordPress's own login form and on plugin login forms that use WordPress's standard login process. You turn it on for any other forms you want to protect. You don't need shortcodes or API keys. Where you turn it on depends on the form:
 
-Typically, you will:
+| Form | Where to turn on the check | Shield version |
+| --- | --- | --- |
+| [Easy Form Builder](/components/integrations/easy-form-builder/) and [Everest Forms](/components/integrations/everest-forms/) | In the form plugin's main settings. Everest Forms also needs it turned on in each form. | Free |
+| WordPress login, registration and lost password | In Shield: [**Protected Forms**](/components/login-protection/protected-forms/). Only **Login** is selected by default. | Free |
+| WordPress comments | In Shield: [**Block Bot SPAM**](/components/comment-spam/silentcaptcha-for-comments/) | Free |
+| [Supported contact form plugins](/components/integrations/contact-form-support/), such as Contact Form 7 | In Shield: [**Contact Form SPAM**](/components/integrations/protect-a-contact-form/) | ShieldPRO |
+| User forms from [supported plugins](/guides/compatibility/check-membership-plugin-compatibility/), and [WooCommerce](/components/integrations/woocommerce-protection/) checkout | In Shield: [**User Forms Bot Detection**](/components/login-protection/protected-forms/). Login, registration and lost password forms must also be selected under **Protected Forms**. | ShieldPRO |
 
--   enable silentCAPTCHA in Shield’s settings and/or
--   turn on a Shield silentCAPTCHA option inside your form builder for a specific form.
+Easy Form Builder and Everest Forms built silentCAPTCHA into their own plugins. They ask Shield for its verdict. You don't need to select them in Shield.
 
-After that, Shield silently checks submissions for the form types you’ve chosen, which can include:
-
--   login and registration forms
--   password reset and account‑related forms
--   comment and contact forms
--   checkout and other transactional forms (e.g. WooCommerce)
--   custom user forms supported through integrations
-
-We also work with plugin developers so that silentCAPTCHA can be built directly into their form systems, keeping everything as natural as possible inside the tools you already use.
+If you use page caching and the silentCAPTCHA cookie causes problems with it, turn on [Cookie-free silentCAPTCHA](/components/bot-detection/cookie-free-silentcaptcha/).
 
 <a id="Designed-for-Modern-Bot-Threats-2pFOd"></a>
 
 ## Designed for Modern Bot Threats
 
-Automated bots today are far more capable than older, simple scripts, and many use AI‑driven techniques to mimic human behaviour. They are often designed specifically to bypass traditional, challenge‑based CAPTCHA systems.
+Some bots can solve or bypass a visible CAPTCHA. silentCAPTCHA doesn't rely on a single test. Its score also reflects what an IP address has done elsewhere on your site, such as failed logins or requests for pages that don't exist.
 
-silentCAPTCHA is built with these modern threats in mind. Rather than relying on visible challenges, it evaluates how each request behaves and uses an internal scoring model ( ["bot signals"](https://getshieldsecurity.com/blog/bot-signals/) ) to recognise automation patterns that basic CAPTCHA checks often miss.
-
-The goal is to give you stronger, more flexible protection against bots, while keeping the experience for genuine visitors as straightforward as possible.
+This means a bot can fail the check because of its earlier behaviour, even if it fills in the form correctly.
 
 <a id="Privacy-and-GDPR-1Ih3O"></a>
 
 ## Privacy and GDPR
 
-silentCAPTCHA is built to protect both WordPress site and visitors’ privacy. It runs entirely within WordPress site and doesn't rely on any external CAPTCHA services.
+silentCAPTCHA doesn't use an external CAPTCHA service. Your own site creates the challenge, checks the answer and works out the score.
 
-In practice, this means:
+It does store some data:
 
--   No offsite requests are made to third‑party CAPTCHA providers.
--   Data used for bot detection stays on own WordPress installation.
--   Visitor information is not shared with external platforms as part of the CAPTCHA process.
+-   **On your site:** Shield stores visitors' IP addresses with the activity used to score them.
+-   **In the visitor's browser:** silentCAPTCHA sets a short-lived cookie, `icwp-wpsf-notbot`. With [Cookie-free silentCAPTCHA](/components/bot-detection/cookie-free-silentcaptcha/) turned on, it uses the browser's local storage instead.
 
-By keeping processing local and avoiding external CAPTCHA calls, silentCAPTCHA is designed to work in line with modern privacy expectations and GDPR requirements, while still giving an effective protection against automated bots.
+Two related Shield features send visitors' IP addresses elsewhere:
 
-<a id="Why-WordPress-Site-Admins-Choose-silentCAPTCHA-E22bv"></a>
+-   **CrowdSec:** this separate feature is on by default. It [reports suspicious activity to CrowdSec](/components/bot-detection/crowdsec-integration/#what-your-site-shares), such as spam caught by the comment and contact form checks you turn on in Shield. To stop this, set **CrowdSec IP Blocking** to **Disabled**. Shield then also stops blocking IP addresses on CrowdSec's list.
+-   **IP lookups:** when you investigate an IP address in Shield, it sends that address to ShieldNET, our own service, to look up its hostname.
 
-## Why Site Admins Choose silentCAPTCHA
-
-WordPress site admins turn on silentCAPTCHA because it offers protection that feels balanced:
-
--   forms remain quick and easy to use for genuine visitors
--   important conversion paths are not slowed down by extra steps
--   pages stay visually clean, without prominent security widgets
--   there are fewer support issues related to “CAPTCHA not working”
--   dependence on external CAPTCHA providers is reduced
-
-In short, it filters out automated submissions, while staying out of the way of real people.
+Using silentCAPTCHA doesn't by itself make a site GDPR compliant. Consider the points above when you write your privacy policy, and ask a legal adviser if you're unsure what applies to you.
 
 <a id="How-To-Configure-silentCAPTCHA-In-Shield-lycVz"></a>
 
 ## How To Configure silentCAPTCHA In Shield
 
-To configure silentCAPTCHA in Shield, you may go to Shield Security > Configure > Bots and IPs. When you click Configure next to the silentCAPTCHA component, you'll see all options for the silentCAPTCHA AntiBot technology, namely
+These settings control how the check works. They don't add it to a form: for that, see [where to turn it on](#How-It-Integrates-With-Your-Forms-_pMr1).
 
--   [**silentCAPTCHA Complexity**](/components/bot-detection/silentcaptcha-complexity/)
--   [**silentCAPTCHA Bot Minimum Score**](/components/bot-detection/minimum-bot-score/)
--   [**High Reputation Bypass**](/components/bot-detection/high-reputation-bypass/)
+The defaults suit most sites. To review them, go to **Shield > Configure > Attacks > silentCAPTCHA**. You'll see:
 
-You can configure these options in the way that best fits your site and your traffic.
+-   [**silentCAPTCHA Bot Minimum Score**](/components/bot-detection/minimum-bot-score/): the score a visitor needs to pass. Setting it to 0 turns the check off, including for forms in Easy Form Builder and Everest Forms.
+-   [**silentCAPTCHA Complexity**](/components/bot-detection/silentcaptcha-complexity/): how hard the background challenge is.
+-   [**Cookie-free silentCAPTCHA**](/components/bot-detection/cookie-free-silentcaptcha/): runs the checks without the cookie.
 
-[![Bots and IPs panel showing silentCAPTCHA complexity, minimum score and high reputation bypass.](/downloads/3719cd12ab4047d717da.jpg)](/downloads/3719cd12ab4047d717da.jpg)
+If you change anything, click **Save changes**.
 
-Access to silentCAPTCHA options configuration
+[![silentCAPTCHA settings under Attacks: Bot Minimum Score 45, Complexity Medium and Cookie-free silentCAPTCHA off.](/downloads/315e9d12a7e7dd3a7e7e.png)](/downloads/315e9d12a7e7dd3a7e7e.png)
 
-All silentCAPTCHA options are described in detail in [these articles here](/components/bot-detection/).
-
-For a more detailed, step-by-step guide to configuring silentCAPTCHA on your contact form, please [see this article here](/components/integrations/protect-a-contact-form/).
-
-<a id="What-It-Means-When-You-Enable-silentCAPTCHA-6YR2X"></a>
-
-## What It Means When You Configure silentCAPTCHA
-
-When you configure silentCAPTCHA options in your form builder and Shield Integrations settings, you are telling Shield to apply its invisible anti‑bot checks to that form type.
-
-You don't need to redesign the form.
-
-Your users and their site visitors don't need to learn anything new.
-
-Nothing extra is added to the visible page.
-
-Shield simply starts watching those submissions more closely in the background and works to keep automated spam and bot traffic away from your forms.
-
-That is the purpose of Shield silentCAPTCHA.
+silentCAPTCHA options with their default values

@@ -1,9 +1,9 @@
 ---
 title: ShieldBACKUPS
-description: Check site backup coverage, schedules, storage limits and support for multisite and WooCommerce.
+description: Find out about site backup coverage, schedules, storage limits and support for multisite and WooCommerce.
 ---
 
-Check which parts of your site a backup includes, how often copies are made and how long they’re kept. For a restore or migration, use the practical guides below.
+ShieldBACKUPS makes automatic, off-site backups of your WordPress files and database, and needs the [ShieldPRO Plus plan](https://getshieldsecurity.com/pricing/). If you’re new to it, begin with [Get started with ShieldBACKUPS](/guides/backups-and-restores/get-started-with-shieldbackups/).
 
 ## Coverage and scheduling
 
@@ -19,14 +19,17 @@ Check which parts of your site a backup includes, how often copies are made and 
 
 ## Site requirements and support
 
-- [Backup IP addresses](/components/shieldbackups/backup-ip-addresses/)
+- [Backup IP addresses](/components/shieldbackups/backup-ip-addresses/): what to do if your host’s firewall blocks the addresses ShieldBACKUPS connects from
 - [Multisite support](/components/shieldbackups/multisite-support/)
 - [WooCommerce support](/components/shieldbackups/woocommerce-support/)
 - [Backup FAQ](/components/shieldbackups/backup-faq/)
 
 ## Set up and recover a site
 
-- [Backups and restores](/guides/backups-and-restores/)
+- [All backup and restore guides](/guides/backups-and-restores/)
 - [Get started with ShieldBACKUPS](/guides/backups-and-restores/get-started-with-shieldbackups/)
+- [Test a backup](/guides/backups-and-restores/test-a-backup/)
+- [Restore a site](/guides/backups-and-restores/restore-a-site/)
+- [Migrate a site](/guides/backups-and-restores/migrate-a-site/)
 - [Troubleshoot backup errors](/guides/backups-and-restores/troubleshoot-backup-errors/)
 - [Plan disaster recovery](/guides/backups-and-restores/plan-disaster-recovery/)

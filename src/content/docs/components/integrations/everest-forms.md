@@ -2,68 +2,62 @@
 title: "Everest Forms"
 ---
 
-This guide shows you how to use the [silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) from Shield Security as spam protection for Everest Forms. It works as a standard CAPTCHA alternative that effectively stops bots, but with no hassle for your visitors.
+Use the [silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) from Shield Security as spam protection for Everest Forms. It checks each submission for bots without showing your visitors a CAPTCHA.
 
-**Note**: This silentCAPTCHA integration is included with Shield Security _**free**_. No PRO required.
-
-To get started, make sure you use [**Everest Forms v.3.5.0 or later**](https://wordpress.org/plugins/everest-forms/), then follow the steps below.
+This works with the _**free**_ versions of Shield Security and Everest Forms. You need [**Everest Forms 3.5.0 or later**](https://wordpress.org/plugins/everest-forms/).
 
 <a id="Step-1---Install-Shield-Security-plugin-WrMUj"></a>
 
 ### Step #1 - Install Shield Security plugin
 
-Go to Plugins > Add New, search for “Shield Security”, then install and activate the plugin from wordpress.org.
+If Shield isn't installed yet, go to **Plugins > Add Plugin** and search for “Shield Security”. Find **Shield – Multi-Layer Site Security & Expert Guidance in One**, then install and activate it.
 
-[![Access to silentCAPTCHA options](/downloads/ea2e8fb7cefbd9ae0656.png)](/downloads/ea2e8fb7cefbd9ae0656.png)
+[![Shield Security in the WordPress Add Plugins search results, with the Install Now button](/downloads/ea2e8fb7cefbd9ae0656.png)](/downloads/ea2e8fb7cefbd9ae0656.png)
 
-Search and install Shield Security from the WordPress Plugins page
+This screenshot shows the plugin's earlier name.
 
 ### Step #2 - Configure silentCAPTCHA in Shield
 
-Go to Shield Dashboard > Configure > Bots and IPs and click to configure the "silentCAPTCHA" component.
+silentCAPTCHA runs by default, so you can leave its settings as they are and go to Step #3.
 
-Here you'll need to configure the silentCAPTCHA Complexity, Bot Minimum Score, and High Reputation Bypass options [detailed here](/components/bot-detection/).
+To check or adjust them, go to **Shield > Configure > Attacks > silentCAPTCHA**. The setting that decides which submissions are blocked is [**silentCAPTCHA Bot Minimum Score**](/components/bot-detection/minimum-bot-score/). The default is 45. Visitors who score below it are treated as bots. Don't set it to 0, as that turns the check off. If you change anything, click **Save changes**.
 
-[![Bots and IPs settings show silentCAPTCHA complexity, minimum score and reputation bypass.](/downloads/bd8072c466a0b51c4cac.jpg)](/downloads/bd8072c466a0b51c4cac.jpg)
+The other silentCAPTCHA options are [covered in the bot detection guides](/components/bot-detection/).
 
-silentCAPTCHA options location in Shield
-
-silentCAPTCHA system runs by default, and you can leave all settings at their default values until you want to adjust the protection level.
+[![silentCAPTCHA settings under Configure > Attacks, with Bot Minimum Score at 45 and Complexity at Medium.](/downloads/315e9d12a7e7dd3a7e7e.png)](/downloads/315e9d12a7e7dd3a7e7e.png)
 
 <a id="Step-4---Turn-on-silentCAPTCHA-on-for-your-Easy-Form-Builder-contact--BRA5x"></a>
 
 ### Step #3 - Enable silentCAPTCHA on your form
 
-Open the Everest Forms in your WordPress dashboard. From the top menu go to Settings > Security and enable silentCAPTCHA Spam Protection and save.
+You need to turn on silentCAPTCHA in two places: once for Everest Forms as a whole, then on each form you want to protect. A form is only checked when both are on.
 
-When you enable this option, Everest Forms will be ready for Shield, so you can then turn on silentCAPTCHA for each form.
+First, go to **Everest Forms > Settings > Security**. With Everest Forms Pro, select the **Integration** section on the Security screen, not **Integration** in the main settings menu. Open **Shield silentCAPTCHA**, turn on **Enable Shield silentCAPTCHA** and click **Save Changes**.
 
 [![Everest Forms security settings with Shield silentCAPTCHA enabled.](/downloads/22b76cca2330f9cc09a9.jpg)](/downloads/22b76cca2330f9cc09a9.jpg)
 
-Enable silentCAPTCHA Bot SPAM Protection in Everest Forms contact form
-
-Then go to Everest Forms > All Forms > Contact Form. Here you can edit an existing form or create a new one you want to protect.
-
-Use form Settings and under the "Anti-Spam and Security" enable silentCAPTCHA Spam Protection for that form. Save and update the form.
-
-(see the screenshots below)
+Then go to **Everest Forms > All Forms**. Hover over the form you want to protect and click **Settings**. For a new form, create it first, then open its **Settings** tab.
 
 [![Everest Forms list with Settings highlighted for a contact form](/downloads/957b71e9b9c1e6bb20ee.jpg)](/downloads/957b71e9b9c1e6bb20ee.jpg)
 
-  Access to form Settings
+Select **Anti-Spam and Security**. Under **Shield silentCAPTCHA**, turn on **Enable Shield silentCAPTCHA bot protection**, then click **Save**.
 
 [![Everest Forms shows Shield silentCAPTCHA enabled under Anti-Spam and Security.](/downloads/f36c37c87a70b53665d8.jpg)](/downloads/f36c37c87a70b53665d8.jpg)
 
-Enable silentCAPTCHA Spam Protection for your form
+To test a form, submit an entry, then [look for **silentCAPTCHA Pass** in Shield](#How-the-silentCAPTCHA-option-behaves-on-forms-M_WJu).
 
-Repeat these steps for any other forms you want to protect.
-
-For more detailed, Everest Forms–specific instructions, you can also follow their guide here.
+Everest Forms also has its own [guide to integrating Shield silentCAPTCHA](https://docs.everestforms.net/docs/how-to-integrate-shield-silentcaptcha-with-everest-forms/).
 
 <a id="How-the-silentCAPTCHA-option-behaves-on-forms-M_WJu"></a>
 
 ## How silentCAPTCHA works on forms
 
-When you enable silentCAPTCHA on your form, the form stays visually the same and visitors do not see any CAPTCHA or have to click anything. Everything runs silently in the background, so genuine visitors can submit the form as normal while Shield can block clear bot‑like submissions before they reach you.
+Your form looks the same to visitors, with nothing extra to click. Shield scores each visitor in the background. When a form is submitted, Everest Forms asks Shield whether the visitor looks like a bot.
 
-For a broader overview, see [Shield silentCAPTCHA integration](/components/integrations/silentcaptcha-integrations/) and [How silentCAPTCHA Protects WordPress Contact Forms Against SPAM](/components/integrations/protect-a-contact-form/).
+If they don't, the submission continues as normal. If they do, Everest Forms doesn't save the entry or send its emails. The visitor sees "Form has not been submitted, please see the errors below.", but the message doesn't mention Shield or give a reason.
+
+To see the results, go to **Shield > Investigate > [WP Activity Log](/components/logs/review-site-activity/)** and look for **silentCAPTCHA Pass** or **silentCAPTCHA Fail** at the time the form was submitted. Each entry shows the visitor's score and the minimum. If a genuine visitor is blocked, [check why they failed](/guides/troubleshooting/resolve-a-failed-bot-check/). That guide covers login forms, but the same silentCAPTCHA score is used here.
+
+Keep Shield active. If you deactivate it, your forms still work, but silentCAPTCHA no longer checks them.
+
+For a broader overview, see [silentCAPTCHA integrations](/components/integrations/silentcaptcha-integrations/).

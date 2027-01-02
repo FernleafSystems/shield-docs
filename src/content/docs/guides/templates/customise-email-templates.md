@@ -2,18 +2,12 @@
 title: "Customise email templates"
 ---
 
-Please [**refer to the guidelines to understand**](/guides/templates/prepare-a-custom-template/) how templating with Shield Security works. This article assumes you have read and understood those guidelines.  
-  
-**Email: Two-Factor Authentication Code**
-
-Available from: 9.1
+With [ShieldPRO](https://getshieldsecurity.com/), you can replace the email that sends users their 2FA login code with your own version. Read [Prepare a custom template](/guides/templates/prepare-a-custom-template/) first, then follow [Edit the 2FA email](/guides/templates/edit-the-2fa-email/).
 
 Template name: `/email/lp_2fa_email_code.twig`
 
-**Notes**: When customising this template, it is important to retain the variable for the 2FA code so that the user will be able to use it. This code is within the following variable:
+Keep this variable in your version. Without it, the email won't contain the code users need to log in:
 
 ~~~
-<span>{{ body.vars.code }}</span>
+{{ body.vars.code }}
 ~~~
-
-Learn how to customise 2FA email content (step-by-step example) [here](/guides/templates/edit-the-2fa-email/).

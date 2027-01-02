@@ -2,21 +2,12 @@
 title: "Download an invoice"
 ---
 
-To get your invoice, please follow these steps:
+1.  Sign in to your [ShieldPRO account](https://getshieldsecurity.com/account/) and open [Purchase History](https://getshieldsecurity.com/account/purchase-history/).
+2.  Select **View Invoice**.
+3.  Enter the details you need on your invoice (VAT number optional), then generate it.
 
-1.  Log into your ShieldPRO account here:
-    
-    [https://getshieldsecurity.com/account/](https://getshieldsecurity.com/account/)
-    
-2.  From the top menu select My Account icon
-3.  Select Purchase History section
-    
-    [https://getshieldsecurity.com/account/purchase-history/](https://getshieldsecurity.com/account/purchase-history/)
-    
-4.  Here you'll be able to generate an appropriate invoice for you needs. Just click "View Invoice" and then generate it.
-    
-    You can put in all the details you need for your invoice including VAT number (if you want).
+To change invoice details, such as your company name, use **Update**, then generate the updated invoice.
 
-**Note**: If you'd like to change details for your invoice (i.e. company name, etc.), you can use "Update" option.
+If an option is missing or you can't save your invoice, [contact Shield support](https://getshieldsecurity.com/support/).
 
-Then, you can generate your updated invoice.
+If you were charged VAT that you didn't expect, see [Request an invoice without VAT](/guides/billing/request-an-invoice-without-vat/).

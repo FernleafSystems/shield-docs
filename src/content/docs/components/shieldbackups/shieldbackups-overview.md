@@ -2,34 +2,32 @@
 title: "ShieldBACKUPS overview"
 ---
 
-ShieldBACKUPS is a WordPress site backup solution that provides critical disaster recovery for all sites running Shield Security PRO (Plus plan).
+ShieldBACKUPS makes automatic, off-site backups of your WordPress files and database, so you have a copy to recover from if something goes wrong. It needs the ShieldPRO [Plus plan](https://getshieldsecurity.com/pricing/), and you turn it on separately for each site, from your ShieldPRO account.
 
-The following characteristics of ShieldBACKUPS set it apart from other backup solutions you may be familiar with:
+-   **Off-site storage**: backups are kept away from your website’s server. The credentials for that storage [aren’t kept on your WordPress site](/components/shieldbackups/backup-data-protection/), which helps protect your backups if your site is compromised.
+-   **Files and database**: each backup covers both, apart from some [excluded files and data](/components/shieldbackups/backup-coverage/).
+-   **Little to set up**: once activated, backups [run automatically once a day](/components/shieldbackups/scheduled-and-manual-backups/#Backup-Automation-Frequency-kEYvP). You don’t need to set a schedule or connect your own cloud storage.
+-   **Manual backups**: you can also [request a backup](/components/shieldbackups/scheduled-and-manual-backups/) from your account, for example before a major change.
+-   **Downloads when your site is down**: you can download existing backups from your ShieldPRO account even if your site is offline. A new backup needs the site to be online.
+-   **Version details**: each backup records the WordPress version, the active plugins and their versions, and the active theme. This helps you choose which backup to download.
 
--   all data is stored securely offsite.
--   backup data is not accessible from the client site and can never be directly corrupted from the primary site, if it's corrupted.
--   there is ZERO client backup configuration required.
--   the backup process is lightning-fast and will backup both the database & files.
--   on-demand backups can be performed as often as required.
--   backup data can be download at any time and is easily accessible regardless of whether your WP site is online or offline.
--   each backup archive will detail associated meta information such as WP version, active plugins (and their versions), and the active theme, so you can make decisions about which backups to download when you need them.
+Restoring is manual. You, your host or your developer [restore the site](/guides/backups-and-restores/restore-a-site/) from a downloaded backup.
 
-For more details on ShieldBACKUPS, read our [release blog article here](https://getshieldsecurity.com/blog/introducing-shieldbackups-secure-wordpress-backups/).
+A ShieldBACKUPS backup isn’t the same as a [Shield settings file](/guides/import-export/back-up-settings/), which only holds Shield’s own configuration and can’t recover your site.
 
 <a id="The-Goal-of-ShieldBACKUPS-u4BlN"></a>
+<a id="the-goal-of-shieldbackups"></a>
 
-## The Goal of ShieldBACKUPS
+## Set up and check your backups
 
-When we set about designing and creating the ShieldBACKUPS service, our primary goal was to solve for a single problem:
+To turn on backups and check the first one, follow [Get started with ShieldBACKUPS](/guides/backups-and-restores/get-started-with-shieldbackups/).
 
-**To ensure that no matter what happens our WordPress sites, we'll ALWAYS have easy access to our WordPress data at any moment we need it.**
+Backups can fail or be paused, so [check the latest result in your site’s Shield plugin](/guides/backups-and-restores/get-started-with-shieldbackups/#check-your-first-backup) regularly and [test a backup](/guides/backups-and-restores/test-a-backup/) before you need one.
 
-  
-
-To get started with ShieldBACKUPS, you can use [ShieldBACKUPS Guide](/guides/backups-and-restores/get-started-with-shieldbackups/) for a quick overview of setup and activation.
+For the background to the service, read the [2025 ShieldBACKUPS launch article](https://getshieldsecurity.com/blog/introducing-shieldbackups-secure-wordpress-backups/).
 
 <a id="Need-Help-kJRvg"></a>
 
 ### Need Help?
 
-If you need any further clarification or support with backups, don’t hesitate to [reach out to us](/start-here/getting-help/contact-shieldpro-support/).
+If you need any help with backups, contact [our support team](/start-here/getting-help/contact-shieldpro-support/).

@@ -2,92 +2,68 @@
 title: "Probing bots"
 ---
 
-Bots are those small chunks of software designed to perform simple, the repetitive automated tasks quickly. 
+Many bots, which are automated programs, probe websites for weaknesses that an attacker can exploit later. Shield can detect this probing and block the IP addresses it comes from.
 
-Many bot attacks are simply probing for vulnerabilities that the attacker can exploit later. It's very important to detect and capture these probing bots.
-
-Shield Security is focused on helping you detect and block bad bots, whatever they're up to. To achieve this, we use bot detection rules, or "[bot signals](https://getshieldsecurity.com/blog/bot-signals/)".
-
-Signals are just behaviours that bots have which indicate that they could be a bot. With enough of these behaviours, we can get more confident that a particular visitor is a bad bot.
+A [bot signal](https://getshieldsecurity.com/blog/bot-signals/) is something a visitor does that suggests it may be a bot, such as requesting pages that don't exist. One signal isn't proof, because genuine visitors can trigger some of them too. Several signals together make a bot more likely.
 
 <a id="How-to-detect--capture-probing-bots-MUzjo"></a>
 
 ## Probing Bots options
 
-Shield Bot Actions component provides 4 effective ways ("bot signals") for detecting & capturing probing bots:
+Shield uses 4 bot signals to detect probing bots. You choose [how Shield responds to each one](#responses), from only logging it to blocking the visitor's IP address. Users logged in through their browser don't trigger any of them, and [whitelisted IPs](/components/ip-blocking/investigate-ip-rules/) aren't blocked by them.
 
-> **1) Identify a bot when it accesses XML-RPC**
+### XML-RPC Access
 
-Your site likely gets pinged with legitimate XML-RPC requests even though you have no use for it. But it’s also a tempting place for bots to hit-up and so repeated requests at your XML-RPC endpoint is likely a bot too.
+XML-RPC lets outside apps and services, such as the WordPress mobile apps and Jetpack, connect to your site. If you use one of these, its requests can be legitimate. If you don't, repeated requests are more likely to come from bots. If you're not sure, see [how to check whether your apps and services need XML-RPC](/components/wordpress-apis/effects-of-disabling-xml-rpc/).
 
-**Note**: If you don't use XML-RPC, there's no reason anything should be accessing it.
+We recommend starting with **Activity Log Only**. Once the [Activity Log](/components/logs/review-site-activity/) shows that you won't block valid requests, you can switch to a stronger response.
 
-Be careful the ensure you don't block legitimate XML-RPC traffic if your site needs it.
+To learn more, read [how to block XML-RPC attacks](https://getshieldsecurity.com/blog/block-wordpress-xmlrpc/).
 
-We recommend offense here in-case of blocking valid request unless you're sure.
-
-To learn more about XML-RPC attacks and how to block them, [read the blog article here](https://getshieldsecurity.com/blog/block-wordpress-xmlrpc/).
-
-> **2) Identify a bot when it hits a 404**
+### 404 Detect
 
 Detect when a visitor tries to load a non-existent page.
 
-**Note**: If you haven’t been keeping your site’s URLs and links in-sync, you could well have legitimate 404 links on your site which normal users are going to click. 404s are definitely best considered a “signal” and not a definitive bot request. But, if you’re absolutely sure you’re on top of your broken links and you’re handling everything properly, you could treat it as more than just a signal. 
+Genuine visitors trigger this signal when they follow a broken link. Fix any broken links on your site before you choose a stronger response. 
 
-**Important**: 404 errors generated for the following file types won't trigger an offense:
+404 errors for the following file types don't trigger this signal, so they aren't logged and don't add an offense:
 
 _js, css, gif, jpg, jpeg, png, map, ttf, woff, woff2_
 
-> **3) Link Cheese - Tempt a bot with a fake link to follow (Mouse Trap)**
+The exception is a request for a file in the folder of a plugin or theme that isn't installed on your site. This does trigger the signal, whatever the file type.
 
-Detect a bot when it follows a fake 'no-follow' link. This works because legitimate web crawlers respect 'robots.txt' and 'nofollow' directives.
+If your WordPress permalinks are set to **Plain**, Shield doesn't detect requests for missing addresses such as _/missing-page/_. It still detects requests for missing posts and pages by ID, such as _/?p=123_, but the Activity Log entry leaves out the ID and shows something like _404 detected at '/'._
 
-**Note**: This is a [Mouse Trap feature](/components/bot-detection/mouse-trap/). It works by leaving a bit of “cheese” in the form a link that alerts Shield to a bad bot whenever it’s been accessed.
+### Link Cheese
 
-> **4) Invalid Script Load**
+Detect a bot when it follows a fake, invisible link that Shield adds to your site's pages. Shield tells crawlers not to follow the link. Legitimate crawlers obey, so a bot that follows it is probably a bad one.
+
+This feature is also called the Mouse Trap. It doesn't work on every site, so [check what it needs](/components/bot-detection/mouse-trap/#How-to-capture-bad-bots-LWzyd) before you turn it on.
+
+### Invalid Script Load
 
 Detect when a bot tries to load WordPress directly from a file that isn't normally used to load WordPress.
 
-If you look at your WP files you'll see for example _index.php_, _wp-config.php_, _wp-load.php_, _wp-settings.php_ and so on. Generally, _index.php_ is the main file that always loads, but there are others in other scenarios. Like _wp-comments-post.php_ if you're posting a comment.
-
-A bot might try to load _wp-settings.php_, or it tried _wp-load.php_. There's no need to load these files directly. If they do, this is probably a bot.
-
-I.e.. if you load _your-site.com/_<em>**wp-load.php**</em>, you'll trigger this offense.
-
-**Please note** that these settings will _not_ apply to the [whitelisted IPs](/components/ip-blocking/investigate-ip-rules/). 
+For example, loading _your-site.com/wp-load.php_ while logged out triggers this signal. Visitors have no need to load that file directly, so the request is probably from a bot. But some plugins, themes and custom integrations can also trigger this signal, so check the Activity Log before choosing a stronger response. 
 
 ## How to detect & capture probing bots
 
-To detect & capture probing bots, you may go to the Shield main sidebar menu > Configure > Attacks > Bot Signals and configure the probing bots options.
+Go to **Shield → Configure → Attacks → Bot signals**. Move the **XML-RPC Access**, **404 Detect**, **Link Cheese** and **Invalid Script Load** sliders to the responses you want, then click **Save changes**.
 
 [![Bot signal controls for XML-RPC access, missing pages, Link Cheese and invalid script loads.](/downloads/5cd841224ab57800ff15.jpg)](/downloads/5cd841224ab57800ff15.jpg)
 
-Access to Bot Signals: Probing bots options
+The image shows all 4 signals set to **Increment Offense Counter**, which isn't the default. By default, **Link Cheese** is **Disabled** and the other 3 are set to **Activity Log Only**.
 
-Here you'll be able to configure each of bot signals independently from each other and you’ll also be able to decide how you want Shield to respond. You’ll have 4 options to choose from:
+<a id="responses"></a>
 
--   **Activity Log Only**. This option lets you see the activity of these bots on the Activity Log before applying any offenses or blocks to offenders. It’ll let you test-drive the signal before making it take effect.
--   **Increment Offense** **Counter** (by 1). This option puts another black mark against an IP. As always with the offense system, once the limit is reached for an IP address, it is blocked from accessing the site.
--   **Double-Increment Offense** **Counter** (by 2). We’ve added the ability to give weight to certain behaviours. By allowing the offense counter to increment by 2, the IP will reach the limit more quickly, and be blocked sooner.
--   **Immediate IP Block**. If you decide that a particular signal on your site is severe enough, you can have Shield immediately mark that IP as blocked.
+Each signal has the same 5 responses:
 
-Read more about the [offense limit here](/components/ip-blocking/offence-limit/) and the [Automatic IP Blacklist System here](/components/ip-blocking/automatic-ip-blocking/).
+-   **Disabled**. Shield doesn't detect or log this signal.
+-   **Activity Log Only**. Shield records the signal in the [WP Activity Log](/components/logs/review-site-activity/) without adding an offense. Use this to check that genuine visitors aren't being caught before choosing a stronger response.
+-   **Increment Offense Counter**. Adds 1 offense to the visitor's IP address. When its offenses reach your [Offense Limit](/components/ip-blocking/offence-limit/), Shield blocks the address from your site.
+-   **Double-Increment Offense Counter**. Adds 2 offenses, so the address reaches the limit sooner.
+-   **Immediate IP Block**. Blocks the IP address the first time, without waiting for it to reach the limit. With **404 Detect**, that includes a genuine visitor who follows a broken link.
 
-For example, if you configured Activity Log Only for 404 Detect option, and a visitor is trying to load a non-existent page (404), they'll **not** get blocked / blacklisted. Each 404 page load attempt will be recorded with the [WP Activity Log](/components/logs/review-site-activity/) only.
+Signals only add offenses or block IP addresses while [automatic IP blocking](/components/ip-blocking/automatic-ip-blocking/) is on, which it is by default.
 
-Or, let's say you configured Double-Increment Offense Counter for Invalid Script Load option, and you have offense limit **set to 6**. Each time a visitor tries to load restricted page, instead of incrementing the offense count by 1, it increments by **2**. The visitor's IP will reach the limit (6) more quickly, and be blocked sooner. You can see these activities in your [Activity Log](/components/logs/review-site-activity/) as well.
-
-**Note**: You can review and analyse the blacklisted IP by using the [IP Management and Investigate tool](/components/ip-blocking/investigate-ip-rules/).
-
-**Important**: If permalinks are set to "plain", 404 tracking may not be possible. The WP Activity Log will show something like _404 detected at "/"._
-
-Or, if you configured Immediate block for 404 Detect option, and you have offense limit set to i.e. 6, a visitor will be blocked / blacklisted immediately.  
-
-**Hint**: You may also want to use [Web Request Log](/components/logs/review-http-requests/) to review all logs of HTTP requests made to your WordPress site.
-
-We also recommend you to read:
-
--   [Am I Being Attacked By Bots?!](https://getshieldsecurity.com/blog/ask-paulie-anything-episode-6/)
--   [Creating A Mouse Trap To Capture Bad Bots](https://getshieldsecurity.com/blog/mouse-trap-bad-bots-shield-security-pro/)
-
-> **Note**: ShieldPRO is required for these bots actions. To find out what the extra ShieldPRO features are and how to purchase, please [follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
+If a signal blocks a genuine visitor, you can [unblock their IP address](/components/ip-blocking/investigate-ip-rules/#How-to-remove-your-IP-from-the-blocklistblacklist-lrJOd).

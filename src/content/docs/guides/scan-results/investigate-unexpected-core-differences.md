@@ -2,24 +2,33 @@
 title: "Investigate unexpected core differences"
 ---
 
-We can assure you, the files are different.
-
-So you opened up the file in a text editor... then you got the original WordPress.org file and opened it up too... and they appear to be completely identical, right?
-
-This means our scanner is broken?  **No**.
-
-One of the common problems here is "new line characters" and the differences between Windows, Linux, and Mac.  If you don't know what we're referring to, that's okay, trust me when I say they are different, even though you can't actually _see the difference_.
+Shield reports a WordPress core file as **Modified**, but when you open it beside the original from WordPress.org, the two look identical. Don't assume that the file is safe or that the scanner is wrong. Text editors can hide some differences.
 
 <a id="If-I-cant-see-any-difference-why-does-the-scanner-report-the-differe-_X5-J"></a>
 
 ## If I can't see any difference, why does the scanner report the difference?
 
-Because the scanner is smarter than all of us put together.  The scanner's job is to find differences, not to discern whether they're important or not. Whether it's important is our job as WordPress administrators.
+Shield compares a checksum (a fingerprint of the file's contents) with the official one for your WordPress version. Even one extra space changes the checksum. The scanner can't tell you whether the change matters.
 
-The most likely cause of this problem is that the WordPress.org files used in your particular WordPress.org installation were sourced not from WordPress.org.
+Differences that are easy to miss include:
 
-Instead, a 3rd party installer tool was used which, somewhere along the way, converted the new line characters to that for the native platform. Or perhaps you downloaded a ZIP and the files in there have different line endings in them.
+-   Spaces or tabs added at the end of a line
+-   Invisible characters, such as a byte order mark that some editors add to the start of a file
+-   A small change in a long file, or code pushed far to the right by spaces
 
-Why is it like this? We may never know, but it happened.  So while the file is OK and there's nothing to worry about, it's still _different_.
+Windows and Linux mark the end of a line differently, but that's rarely the cause. Shield accepts a core file when converting its line endings makes it match the official checksum. This can fail if the original mixes both styles.
 
-This is where your role as a WordPress administrator comes in - you need to make the executive decision - [repairing/replacing core WordPress files](/guides/scan-results/repair-core-files/).
+## Find the difference
+
+1.  Go to **Shield → Actions Queue → Fix now → WordPress Files**, find the file and select **View File Details**. Note its path as shown in the results, such as `wp-includes/load.php`.
+2.  Open **Changes (Diff)** and check every marked line, even if its text looks the same on both sides. If you can see what changed, go to [Decide what to do](#decide-what-to-do). Otherwise, including when no comparison appears or it says **Full diff omitted**, continue with the next step.
+3.  In **Overview**, select **Download file** to save a copy. Don't run it, and don't save it again from an editor, because that can change its contents.
+4.  Check your WordPress version in **Tools → Site Health → Info → WordPress**. Download the ZIP for that version from the [WordPress releases page](https://wordpress.org/download/releases/). If you installed a translated version, use the releases page on your language's WordPress.org site. Other versions and languages can contain unrelated differences.
+5.  Extract the ZIP on your computer and find the file at the same path inside the `wordpress` folder.
+6.  Compare the two copies in a file comparison tool that can show spaces and invisible characters, such as [WinMerge](https://winmerge.org/) for Windows. Turn off any setting that ignores spaces, invisible characters or line endings.
+
+## Decide what to do
+
+-   **You can't explain the difference, or it looks malicious** — [Assess the file as suspected malware](/guides/scan-results/assess-suspected-malware/), even if the change looks minor. Don't select **Ignore** or **Repair** yet. Ignoring hides the finding, and repairing replaces the file you need to investigate.
+-   **You know what made the change, and it was legitimate** — Core files should still match the originals, but repairing the file removes the change. Follow the guide to [repairing core WordPress files](/guides/scan-results/repair-core-files/), which explains what to do first if you still need it.
+-   **The tool finds no difference, or only different line endings** — [Run a new scan](/components/scans/run-a-manual-scan/), because the file may have changed since the last one. If Shield still reports it, give [Shield support](https://getshieldsecurity.com/support/) the file's path, your WordPress version and language, and the comparison result.

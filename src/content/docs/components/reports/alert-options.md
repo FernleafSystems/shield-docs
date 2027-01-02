@@ -2,35 +2,52 @@
 title: "Alert options"
 ---
 
-Security Alerts options are used for receiving instant alert email reports to critical security events that occur on your WordPress site.
+Shield can email you about security events and new scan findings. To choose which alerts you receive, go to **Reports → Reporting & Alerts Configuration → Email notifications** and find **Security Alerts**.
 
-They can be accessed from within the Reports section > Reporting & Alerts Configuration > Email Notifications > **Security Alerts**.
-
-You can choose an alert profile (Essential, Recommended or Comprehensive) or choose alerts one by one, and Shield shows you what will change before you save.
+Select the **Essential**, **Recommended** or **Comprehensive** profile, or select **Customise alerts** to turn alerts on or off one by one. A profile replaces any individual choices you've made, and Shield shows what will change. Select **Save changes** to apply your choice.
 
 [![Email notifications show the Recommended security alert profile and the changes it will make.](/downloads/d4bfa2e723512114c07e.jpg)](/downloads/d4bfa2e723512114c07e.jpg)
 
-Reporting and Alerts Configuration, with the Recommended alert profile selected and a preview of the alerts that will change
+Alerts go to your **Report Email**, or to your WordPress administration email address if you leave it blank.
 
-Like any other emails, these alerts will be sent to the site admin email address or the one you configured in the [Report Email setting](/components/reports/reports-overview/).
+Scan alerts are sent after a scan, and most others as soon as Shield detects the event. **Admin Accounts** and File Locker alerts follow shortly after detection, or later if your site gets few visitors. On a new installation, Shield [holds scan, File Locker and hidden plugin alerts](/components/reports/reports-overview/#How-to-use-Report-Email-option-s9v6n) until you choose an address or 24 hours have passed, then sends them.
 
-Below are a few examples of Shield Security alert emails and how they work...
+## Which alerts does each profile include?
 
-<a id="How-the-Shield-Deactivated-option-works-J3bpY"></a>
+**Recommended** is the default. It includes everything in **Essential**, and **Comprehensive** includes everything in **Recommended**.
+
+| Alert | Emails you when | First included in | Requires ShieldPRO |
+| --- | --- | --- | --- |
+| **Potential malware** | A scan finds a file that may contain malware | Essential | Yes |
+| **Vulnerable plugins or themes** | A scan finds a plugin or theme with a known vulnerability | Essential | Yes |
+| <a id="How-the-FileLocker-Changes-option-works-JYvOJ"></a><a id="how-the-filelocker-changes-option-works"></a>**Changes to files protected by File Locker** | A file you protect with [File Locker](/components/scans/file-locker/) changes | Essential | Yes |
+| **Hidden plugins** | A plugin is installed but hidden from the WordPress plugins list | Recommended | No |
+| <a id="How-the-Shield-Deactivated-option-works-J3bpY"></a><a id="how-the-shield-deactivated-option-works"></a>**Shield Security Deactivated** | Someone deactivates Shield | Recommended | No |
+| **Admin Accounts** | An administrator account changes | Recommended | Yes |
+| **WordPress core and site root files** | A scan finds changed or missing WordPress core files, or files that aren't part of WordPress in its core folders or the site root | Recommended | Core files: No. Site root files: Yes |
+| **Modified plugin files** | A scan finds changed plugin files | Recommended | Yes |
+| **Modified theme files** | A scan finds changed theme files | Recommended | Yes |
+| **Abandoned plugins** | A scan finds a WordPress.org plugin that hasn't been updated for more than 2 years | Comprehensive | No |
+| **Admin Login** | An administrator logs in | Comprehensive | No |
+| **Firewall Blocks** | The firewall blocks a request | None (turn on separately) | No |
+
+Alerts about scan findings also need the matching scan turned on under **Configure → Scans**.
+
+All three **Essential** alerts require [ShieldPRO](/start-here/shieldpro/compare-shieldpro-features/), so choosing that profile on the free version gives you no alerts.
 
 ## How the Firewall Blocks option works
 
-You’ll receive an alert as soon as the Shield Firewall is triggered.
+Shield sends an email each time the firewall blocks a request.
 
-## How the Shield Deactivated option works
+**Important**: During a bot attack, this alert can fill your inbox, and your host could block your site from sending email.
 
-You’ll receive an alert as soon as the Shield plugin is deactivated.
+No profile includes this alert, and applying a profile turns it off. To use it, select **Customise alerts** and turn on **Firewall Blocks**.
 
 <a id="How-the-Admin-Accounts-option-works-lWYaA"></a>
 
 ## How the Admin Accounts option works
 
-This alert is critical to your site integrity. If anything important changes about any administrator account on the site, you’ll be instantly alerted to it. Changes that are monitored are:
+Shield alerts you to these changes:
 
 -   Admin account added
 -   Admin account deleted
@@ -39,58 +56,36 @@ This alert is critical to your site integrity. If anything important changes abo
 -   Admin password changed
 -   Admin email address changed
 
-If your site has been compromised, or is subject to an SQL vulnerability (for example), hackers may be able to directly modify the WordPress database and bypass the dashboard. In this way they could silently create new WordPress admins on your site without you ever realising.
+**Important**: An attacker with access to your WordPress database could add an administrator without triggering this alert. It can also miss roles changed with **Change role to…** on the WordPress Users screen, or by another plugin or script. If you think your site has been compromised, check its administrators under **Users** yourself.
 
 [![Administrator changes email reporting a new grant of admin access and linking to the account review.](/downloads/35d6bf9766333a9561b9.jpg)](/downloads/35d6bf9766333a9561b9.jpg)
 
-Example: Alert email, Admin changes detected
-
-<a id="How-the-Vulnerabilities-option-works-YnJb1"></a>
-
-## How the Vulnerabilities option works
-
-Let's say the Shield's [Vulnerability Scanner](https://getshieldsecurity.com/blog/wordpress-plugin-vulnerability-scanner/) detected two vulnerable plugins on your site.
-
-At the moment they were detected, you'll receive email alerting you about the name of the vulnerable plugins, and the vulnerable version.
-
-You can take an action to either upgrade the plugins or remove them from your site.
-
-**Important**: If you've set Shield to [automatically upgrade vulnerable plugins](/components/scans/vulnerability-scanner/), it may have been upgraded by the time you view the email.
-
 <a id="How-the-Cloaked-Plugins-option-works-SoQ8Q"></a>
+<a id="how-the-cloaked-plugins-option-works"></a>
 
-## How the Cloaked Plugins option works
+## How the Hidden plugins option works
 
-When a plugin is present but hidden from the plugins interface, Shield will surface it in the Investigate and Actions Queue workspaces and fire an instant alert.
+As well as emailing you, Shield lists hidden plugins in the [Actions Queue](/start-here/basics/find-your-way-around-the-dashboard/#Actions-Queue-vo__2) and records them under **Investigate → WP Activity Log**. A hidden plugin isn't always malicious, so [review it before you act](/components/scans/detect-cloaked-plugins/).
 
-<a id="How-the-FileLocker-Changes-option-works-JYvOJ"></a>
+<a id="how-the-potential-malware-detected-option-works"></a>
+<a id="how-the-modified-plugin-files-option-works"></a>
+<a id="how-the-modified-theme-files-option-works"></a>
 
-## How the FileLocker Changes option works
+## How scan alerts work
 
-Much like the vulnerabilities option above, you’d normally be [alerted to FileLocker changes](https://getshieldsecurity.com/blog/shieldpro-feature-file-locker/) through the standard Shield reporting. But, you can receive dedicated email alerts of any changes as soon as they’ve been detected. For this alert, you’ll need to be running the [FileLocker feature](/components/scans/file-locker/).
-
-## How the Potential Malware detected option works
-
-You’ll receive an alert when the Shield scans detect malware files.
+After a scan, Shield sends one email covering all the new findings you've chosen to be alerted to. It also shows how many earlier findings are still open. Review both new and earlier findings in the **Actions Queue**.
 
 [![Scan alert email identifying a plugin file that may contain malware.](/downloads/16f8fc8eff9ccc2a84ce.jpg)](/downloads/16f8fc8eff9ccc2a84ce.jpg)
 
-Alert email: Potential malware in a file
-
-## How the Modified Plugin Files option works
-
-You’ll receive an alert when the Shield scans detect modified plugin files.
-
 [![Scan alert email summarising changed plugin and theme files and an abandoned plugin.](/downloads/0acb6c1053fa1b0f5593.jpg)](/downloads/0acb6c1053fa1b0f5593.jpg)
 
-Alert email: Modified plugn files
+<a id="How-the-Vulnerabilities-option-works-YnJb1"></a>
+<a id="how-the-vulnerabilities-option-works"></a>
 
-**Note:** Depending on the time between scans, the alert may also include a summary of theme and abandoned plugin scan results.
+### Vulnerable plugins or themes
 
-## How the Modified Theme Files option works
+Back up your site, then update the affected plugin or theme, or remove it. For the steps, see [What to do when a vulnerability is found](/components/scans/vulnerability-scanner/#what-to-do-when-a-vulnerability-is-found). If you've turned on [Automatic Updates](/components/scans/vulnerability-scanner/#how-to-access-the-vulnerability-scanner-options) for vulnerable plugins, a plugin may already have been updated by the time you read the email.
 
-You’ll receive an alert when the Shield scans detect modified theme files.
+## Further reading
 
-> **Note**: ShieldPRO is required for the Admin Accounts, Vulnerabilities and FileLocker Changes options. To find out what the extra ShieldPRO features are and how to purchase, please [follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
-
-For more details on reports or how to create your own custom security reports, [read this article here](/components/reports/manage-security-reports/).
+To view saved reports or create your own, see [Manage security reports](/components/reports/manage-security-reports/).

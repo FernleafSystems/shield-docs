@@ -2,72 +2,71 @@
 title: "Easy Form Builder"
 ---
 
-This guide shows you how to use the [silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) from Shield Security as spam protection for [Easy Form Builder forms](https://wordpress.org/plugins/easy-form-builder/). It works as a standard CAPTCHA alternative that effectively stops bots, but with no hassle for your visitors.
+Shield Security's [silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) can protect your [Easy Form Builder forms](https://wordpress.org/plugins/easy-form-builder/) from spam. It checks for bots in the background, so your forms look the same and visitors have no CAPTCHA to solve.
 
-**Note**: This silentCAPTCHA integration is included with Shield Security free. No PRO required.
-
-To get started, make sure you use Easy Form Builder **v4 or later**, then follow the steps below.
+**Note**: You need Easy Form Builder **v4 or later**. The free versions of both plugins are enough.
 
 <a id="Step-1---Install-Shield-Security-plugin-WrMUj"></a>
 
 ### Step #1 - Install Shield Security plugin
 
-Go to Plugins > Add New, search for “Shield Security”, then install and activate the plugin from wordpress.org.
-
-[![Access to silentCAPTCHA options](/downloads/ea2e8fb7cefbd9ae0656.png)](/downloads/ea2e8fb7cefbd9ae0656.png)
-
-Search and install Shield Security from the WordPress Plugins page
+In your WordPress dashboard, go to **Plugins > Add Plugin** and search for “Shield Security”. Install and activate [**Shield – Multi-Layer Site Security & Expert Guidance in One**](https://wordpress.org/plugins/wp-simple-firewall/).
 
 ### Step #2 - Configure silentCAPTCHA in Shield
 
-Go to main Shield sidebar menu > Configure > Bots and IPs and click Configure next to the silentCAPTCHA component.
+silentCAPTCHA runs by default, so you can leave these settings as they are and go to Step #3.
 
-Here you'll need to configure the silentCAPTCHA Complexity, Bot Minimum Score, and High Reputation Bypass options [detailed here](/components/bot-detection/).
+To review them, go to **Shield > Configure > Attacks > silentCAPTCHA**. Two settings matter most for your forms:
 
-[![Bots and IPs settings show silentCAPTCHA complexity, minimum score and reputation bypass.](/downloads/bd8072c466a0b51c4cac.jpg)](/downloads/bd8072c466a0b51c4cac.jpg)
+-   [**silentCAPTCHA Bot Minimum Score**](/components/bot-detection/minimum-bot-score/): the lowest score a visitor needs to pass the check. Bots tend to score low. The default is 45. Don't set it to 0, as this turns the check off and your forms won't be protected.
+-   [**silentCAPTCHA Complexity**](/components/bot-detection/silentcaptcha-complexity/): how hard the visitor's browser must work in the background. The default is Medium.
 
-silentCAPTCHA options location in Shield
+If you change anything, click **Save changes**.
 
-silentCAPTCHA system runs by default, and you can leave all settings at their default values until you want to adjust the protection level.
+[![silentCAPTCHA settings under Attacks, with the minimum score at 45 and complexity at Medium.](/downloads/315e9d12a7e7dd3a7e7e.png)](/downloads/315e9d12a7e7dd3a7e7e.png)
 
 <a id="Step-4---Turn-on-silentCAPTCHA-on-for-your-Easy-Form-Builder-contact--BRA5x"></a>
 
 ### Step #3 - Enable silentCAPTCHA on your form
 
-Open the Easy Form Builder Panel in your WordPress dashboard. From the top menu go to Settings > Captchas and enable silentCAPTCHA Spam Protection and save.
+Start with the main switch. In your WordPress dashboard, go to **Easy Form Builder > Panel**. In the top menu, go to **Settings > Captchas**, turn on **silentCAPTCHA Spam Protection** and click **Save**.
 
-When you enable this option, Easy Form Builder will be ready for Shield, so you can then turn on silentCAPTCHA for each form.
+This turns on the check for every form, including new ones, except any form whose own switch has been changed and saved.
 
-[![Easy Form Builder: silentCAPTCHA activate](/downloads/72313e12908ba2501501.png)](/downloads/72313e12908ba2501501.png)
+If you can't use the switch and see “Shield Security is not detected”, check that Shield is installed and activated, then reload the page.
 
-Easy Form Builder: silentCAPTCHA activate.
+[![The silentCAPTCHA Spam Protection switch under Settings > Captchas in Easy Form Builder](/downloads/72313e12908ba2501501.png)](/downloads/72313e12908ba2501501.png)
 
-Then go to Easy Form Builder > Create > Contact-us Form. Here you can edit an existing form or create a new one you want to protect.
+This screenshot was taken without Shield active, so it shows the “not detected” message.
 
-[![Create the form location](/downloads/d03fab956613dcbb6dac.png)](/downloads/d03fab956613dcbb6dac.png)
+Next, check the switch on each existing form you want to protect, in case it was changed before. You can also turn the check off for a single form here.
 
-Create the form location.
-
-Use Form Settings in the top menu, and in the form settings sidebar enable silentCAPTCHA Spam Protection for that form. Save and update the form.
-
-(see the screenshots below)
+1.  Go to **Easy Form Builder > Panel** and click the **Edit** icon beside the form.
+2.  Click **Form Settings** in the toolbar above the form.
+3.  In the sidebar, make sure **silentCAPTCHA Spam Protection** is on, or turn it off if you don't want the check on this form. Click the tick to close the sidebar.
+4.  If you changed anything, click **Save** in the toolbar.
 
 [![Form Settings highlighted in the Easy Form Builder toolbar](/downloads/9907c03f77b8d248ddce.png)](/downloads/9907c03f77b8d248ddce.png)
 
-Access to Form Settings.
+[![silentCAPTCHA Spam Protection turned on in one form's settings](/downloads/4845a13a85c14d1fc716.png)](/downloads/4845a13a85c14d1fc716.png)
 
-[![Enable silentCAPTCHA Spam Protection for thatform](/downloads/4845a13a85c14d1fc716.png)](/downloads/4845a13a85c14d1fc716.png)
+If you don't have a form yet, go to **Easy Form Builder > Create** and choose a template, such as the contact form. Click **Save** in the toolbar when it's ready.
 
-Enable silentCAPTCHA Spam Protection for that form.
+[![The Create button on the Contact-us Form template in Easy Form Builder](/downloads/d03fab956613dcbb6dac.png)](/downloads/d03fab956613dcbb6dac.png)
 
-Repeat these steps for any other forms you want to protect.
+To test a form, submit an entry, then [look for the result in Shield](#How-the-silentCAPTCHA-option-behaves-on-forms-M_WJu).
 
-For more detailed, Easy Form Builder–specific instructions, you can also [follow their guide here](https://whitestudio.team/advanced-addons/easy-form-builder-silentcaptcha-protection/).
+For the plugin author's own instructions, see [Easy Form Builder's silentCAPTCHA guide](https://whitestudio.team/advanced-addons/easy-form-builder-silentcaptcha-protection/).
 
 <a id="How-the-silentCAPTCHA-option-behaves-on-forms-M_WJu"></a>
 
 ## How silentCAPTCHA works on forms
 
-When you enable silentCAPTCHA on your form, the form stays visually the same and visitors do not see any CAPTCHA or have to click anything. Everything runs silently in the background, so genuine visitors can submit the form as normal while Shield can block clear bot‑like submissions before they reach you.
+When someone submits the form, Easy Form Builder asks Shield whether the visitor looks like a bot. Shield compares the [visitor's score](/components/integrations/silentcaptcha-integrations/#What-silentCAPTCHA-Actually-Does-YARyw) with your Bot Minimum Score:
 
-For a broader overview, see [Shield silentCAPTCHA integration](/components/integrations/silentcaptcha-integrations/) and [How silentCAPTCHA Protects WordPress Contact Forms Against SPAM](/components/integrations/protect-a-contact-form/).
+-   If the visitor passes, the form is submitted as normal.
+-   If the visitor fails, Easy Form Builder refuses the submission. It isn't saved and no email is sent. The visitor sees: “Sorry, there seems to be an error. Please verify that you are human and try again.”
+
+To see the results in Shield, go to **Investigate > [WP Activity Log](/components/logs/review-site-activity/)** and look for **silentCAPTCHA Pass** and **silentCAPTCHA Fail**. Shield uses these events for other bot checks too, so match the time with your form submission. If a genuine visitor is refused, the [failed bot check guide](/guides/troubleshooting/resolve-a-failed-bot-check/) can help you find out why. That guide covers login forms, but the same silentCAPTCHA score is used here.
+
+If you deactivate Shield, your forms keep working but without this check.

@@ -2,10 +2,8 @@
 title: "Automatic bot blocking"
 ---
 
-Shield does automatically allow legitimate bots/crawler from services like Google, but doesn't automatically block bad bots.
+Shield automatically allows legitimate bots and crawlers from services like Google, after [checking that they're genuine](/components/bot-detection/fake-crawlers-and-empty-user-agents/). It also automatically blocks bad bots, based on their behaviour.
 
-Shield does, however, automatically block bad bots based on their behaviour. If they are attempting any actions that trigger the Shield security plugin, they will be black-marked, and eventually blocked completely. This is regardless of their bot "user agent" which you're attempting to block.
+Some behaviours add an offense to the bot's IP address. When its offenses reach your [Offense Limit](/components/ip-blocking/offence-limit/), Shield temporarily blocks that IP address. By default, the limit is 10 and a failed login using a username that exists on your site adds 1 offense. A request for a page that doesn't exist is only logged, so it doesn't count towards a block. You can change how Shield responds to these and other [common bot behaviours](/components/bot-detection/common-bot-behaviours/).
 
-If a bot is actually "bad", there's no way it's going to tell it's bad by giving it a label. The best way to know if a bot is bad, is based on its behaviour - and Shield handles this.
-
-While it's not a huge security issue, we'll probably allow people to specify user-agents to manually block bots that don't honour the robots.txt (in a future release).
+A bot can fake its user agent, the text it sends to identify itself, so its behaviour is a more reliable guide. If you still want to block a bot by its user agent, such as one that doesn't honour your robots.txt, you can use ShieldPRO to create a [custom rule that matches the user agent](/components/custom-rules/rules-builder-reference/#Example-2-Browser-UserAgent-as-a-Rule-GYMRp).

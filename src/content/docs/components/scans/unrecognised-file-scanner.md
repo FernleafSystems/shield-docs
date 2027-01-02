@@ -2,30 +2,29 @@
 title: "Unrecognised file scanner"
 ---
 
-The Unrecognised File Scanner is a part of the [Automatic WordPress File Scanner](/components/scans/automatic-file-scanner/). 
-
-It identifies files that aren't on the WordPress Core File list. It doesn't remove them. 
-
-Using the same list of official files (as from the [Core File scanner](/components/scans/core-file-scanner/)) it identifies files that aren't on the list. Non-standard files stored inside the WordPress core installation may be harmless or malicious, so review each one before deciding whether to keep or remove it.
+The Unrecognised File Scanner is part of the [Automatic WordPress File Scanner](/components/scans/automatic-file-scanner/). It reports files in the **wp-admin** and **wp-includes** folders that aren't on the official WordPress file list, which the [Core File Scanner](/components/scans/core-file-scanner/) also uses. The Unrecognised File Scanner doesn't remove any files.
 
 <a id="How-does-the-Unrecognised-File-Scanner-work-r77DO"></a>
+<a id="how-does-the-unrecognised-file-scanner-work"></a>
 
-## How does the Unrecognised File Scanner work?
+## Review unrecognised files
 
-It scans for files in your core WordPress folders that are not part of your WordPress installation.
+Go to **Shield → Actions Queue → Fix now → WordPress Files**. Unrecognised files may be harmless or malicious, so review each one before deciding whether to keep or remove it.
 
-The Unrecognised File Scanner will scan " **wp-admin**" and "**wp-includes**" folders. 
+Some may be left over from an earlier WordPress version. [Check for leftover files after an upgrade](/guides/scan-results/check-unrecognised-files-after-an-upgrade/).
 
-Once the scanner detects the unrecognised files, they will be flagged in Shield's Actions Queue. Then, you can [keep or remove them](/components/scans/guide-to-all-scans/). Select **Ignore** to keep a file and hide it from the results, or **Delete** to remove it.
+If you're unsure about a file, don't select **Ignore** or **Delete** yet. [Assess the file](/guides/scan-results/assess-suspected-malware/) first.
 
-To learn more about the Unrecognised File Scanner [read our blog article here](https://getshieldsecurity.com/blog/eliminate-hacker-files-wordpress/).
-
-**Important**: After the WordPress upgrade, the scanner could report a certain number of files as "unrecognised" but they could be left over from an earlier WordPress version. For more information on this, [read the article here](/guides/scan-results/check-unrecognised-files-after-an-upgrade/).
+-   **Ignore** keeps the file and hides it from the results. It can stay hidden even if the file changes later, but [you can undo this](/guides/scan-results/show-ignored-or-repaired-results/).
+-   **Delete** removes the file, and Shield can't restore it. **Before you delete a file**, check with your web host or developer that your site doesn't need it. Then [back up your files and database](https://developer.wordpress.org/advanced-administration/security/backup/).
 
 <a id="How-to-exclude-file-or-folder-paths-from-scans-84CdG"></a>
 
-### How to exclude file or folder paths from scans
+## How to exclude file or folder paths from scans
 
-To do this, you can use the Scan Exclusions option, which requires ShieldPRO and is best explained in [this article here](/components/scans/exclude-files-and-folders/).
+Use [Scan Exclusions](/components/scans/exclude-files-and-folders/), which requires ShieldPRO. Shield doesn't check excluded files at all, including for malware.
 
-We also highly recommend you to read [A Complete Guide To The Shield Security Scans here](/components/scans/guide-to-all-scans/).
+## Further reading
+
+-   [A Complete Guide To The Shield Security Scans](/components/scans/guide-to-all-scans/)
+-   [Eliminate Hacker Files With The WordPress File Security Bouncer](https://getshieldsecurity.com/blog/eliminate-hacker-files-wordpress/) (the scanner's original 2017 announcement)

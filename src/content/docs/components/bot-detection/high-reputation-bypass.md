@@ -2,45 +2,36 @@
 title: "High reputation bypass"
 ---
 
-Every IP address accessing your site gets its own unique visitor score - the higher the score, the better the visitor i.e. the more likely it's human.
+Every IP address accessing your site gets its own **Signal Score**. The higher the score, the more likely the visitor is human.
 
-Visitors that have accumulated a high IP reputation and [silentCAPTCHA Bot Minimum Score](/components/bot-detection/minimum-bot-score/) should ideally never be blocked. But, this can happen sometimes. To prevent this, we added a new option: High Reputation Bypass.
+Genuine visitors can sometimes trigger enough [offenses](/components/ip-blocking/offence-limit/), such as failed logins, to be blocked automatically. High Reputation Bypass stops that block from applying while their Signal Score is higher than the value you set.
 
-This option is a part of the [silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/). It prevents visitors with a high reputation scores from being blocked by Shield.
+The bypass only affects Shield's automatic block for offenses. [Manual blocks](/components/ip-blocking/block-an-ip-manually/) and blocks from [CrowdSec's list of malicious IP addresses](/components/bot-detection/crowdsec-integration/) still apply.
 
-The IP address will still accumulate offenses and will still be subject to Shield’s rules, but, if the number of offenses would normally lead to an IP address being blocked, but the IP reputation is good enough, the block will not be put in-place.
+To see an IP address's Signal Score, open the [Investigate IP dialog](/components/ip-blocking/investigate-ip-rules/) for that address and look at the **Overview** tab. This score can go above 100, unlike the 0-100 visitor score used by [Bot Minimum Score](/components/bot-detection/minimum-bot-score/).
 
-You can think of it like: Shield will see everything your IP does, and it’ll mark offenses against it. Once the IP has accumulated enough offenses and it’s about to block your IP address, it’ll lookup your Bot Reputation Score and if it’s high enough, you wont be blocked.
-
-To configure High Reputation Bypass option in Shield, you may go to the Shield main sidebar menu > Configure > Attacks > Advanced options.
+To configure this option, go to **Shield → Configure → Attacks → Advanced options**. Move the **High Reputation Bypass** slider, then click **Save changes**.
 
 [![High Reputation Bypass slider set to 100 in the advanced settings for Attacks.](/downloads/5ea2bb5a81d08a9dea53.jpg)](/downloads/5ea2bb5a81d08a9dea53.jpg)
 
-Access to High Reputation Bypass option
+The default is 250. If a genuine visitor is still being blocked automatically, choose a value below their Signal Score. A lower value can let more bots in too. Choose a higher value to let fewer blocked visitors in.
+
+You can't turn the bypass off. Setting it to 0 (labelled **Off**) lets in any automatically blocked visitor with a score above 0. To make the bypass as rare as possible, choose 1000.
 
 <a id="How-does-the-High-Reputation-Bypass-work-HXsLc"></a>
 
-## How does the High Reputation Bypass work?
+<a id="how-does-thehigh-reputation-bypass-work"></a>
 
-To answer this question, it’s easiest to use an example of the "**High reputation - not blocked by Shield**."
+## How does the High Reputation Bypass work?
 
-Configuration:
+A high reputation doesn't "whitelist" an IP address. The address still accumulates offenses and is still subject to Shield's other rules. When it reaches the offense limit, Shield adds it to the block list as usual, then checks the visitor's score each time they make a request.
 
--   [silentCAPTCHA complexity](/components/bot-detection/silentcaptcha-complexity/): Adaptive
--   [Bot Minimum Score](/components/bot-detection/minimum-bot-score/): 40
--   High Reputation Bypass: 100
--   [Offense Limit](/components/ip-blocking/offence-limit/) is set to 6
+While the address is on the list, the visitor will be blocked if their score is no longer higher than your setting. This can happen because their Signal Score falls, such as after new bot-like activity, or because you raise the setting. Signal Score changes for the [same reasons as the 0-100 visitor score](/components/bot-detection/minimum-bot-score/#silentcaptcha-bot-detection-scoring-improvements).
 
-Visitor has failed to login, triggering the offense. Normally, when they reach the [offense limit](/components/ip-blocking/offence-limit/) 6, they'll get blocked by Shield. But, if over that time their IP reputation is good enough, Shield won't block them.
+For example, suppose High Reputation Bypass is 100 and the [Offense Limit](/components/ip-blocking/offence-limit/) is 5. A visitor reaches 5 offenses by repeatedly failing to log in. Shield lets them in only if their Signal Score is higher than 100. A score of exactly 100 isn't enough.
 
-So, if you set the reputation bypass to 100, visitor that gets reputation score higher than 100, will not get blocked. Shield will not consider this visitor being a bot. 
+If the bypass is letting them in, the IP Rules table (under Investigate) shows their status as "Blocked/High Reputation". The address is on the block list, but the visitor isn't actually blocked.
 
-Total reputation score for a particular IP can be seen with the [Investigate IP dialog](/components/ip-blocking/investigate-ip-rules/).
+If this happens to your own IP address as an admin, you'll also see a notice in Shield. It says that your IP is on the auto-block list, but isn't blocked because it has a high reputation. You don't need to do anything while your score stays higher than the setting.
 
-Site admins will also see a notice that an IP is blocked. They can ignore this notice because, similar to the visitor mentioned above, the IP is marked as 'blocked' due to reaching the offense limit, but it isn't actually blocked. They'll also see "Blocked/High Reputation..." IP status in the IP Rules table.
-
-It's **important to note** here that Shield doesn't "whitelist" your IP if your reputation is high, but it's like being whitelisted since you'll never be blocked. But you're really not whitelisted... you're just never blocked. if you've demonstrated you're a good person (high reputation), Shield pretends it can't see you've made too many offenses.
-
-**Note**: If site admin changes a minimum score for that setting, then as soon as their IP reputation is lower than that reputation score and they have caused enough offenses, they'll be blocked. 
-
-Nothing has changed in the way Shield blocks you. if you don't want to get blocked, you'll need to [remove your offenses first](/components/ip-blocking/investigate-ip-rules/).
+To remove the block so that a lower score doesn't shut the visitor out, open the [Investigate IP dialog](/components/ip-blocking/investigate-ip-rules/) for that IP address and click **Reset** beside **Offenses**. This clears its offenses and its automatic block. New offenses can still lead to another block.

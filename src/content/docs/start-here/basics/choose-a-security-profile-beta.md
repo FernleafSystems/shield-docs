@@ -1,55 +1,57 @@
 ---
-title: "Choose a security profile (beta)"
+title: "Choose a protection level"
 ---
 
-When you first activate Shield, it automatically applies a default security profile that provides basic protections against common attacks. While this is a good starting point, we recommend customising your setup for stronger security.
-
-Shield Security is packed with features to protect your site, but this can feel overwhelming for first-time users. To make setup quick and easy, we’ve introduced Security Profiles, a feature that helps both new and experienced users configure security in seconds.
-
-Here’s a step-by-step guide to using Security Profiles:
+Shield’s default settings provide basic protection against common attacks. To customise your setup quickly, choose a protection level, which sets many options at once. This feature was previously called Security Profiles.
 
 <a id="Step-1-Access-the-Security-Profiles-fPmpc"></a>
+<a id="step-1-access-the-security-profiles"></a>
 
-## Step 1: Access the Security Profiles
+## Step 1: Access the Protection Levels
 
-You’ll find Security Profiles under the main sidebar menu > Configure >  [Setup Guide](/start-here/basics/open-the-guided-setup-wizard/). (see the screenshot below)
+In the Shield sidebar, open either:
 
-This is the starting point to review and apply a profile that suits your site’s needs.
+- **Configure → [Setup Guide](/start-here/basics/open-the-guided-setup-wizard/)**, then select **Choose a protection level**.
+- **Configure → Protection level**.
 
-[![Setup wizard comparing current settings with Light, Medium and Strong security profiles.](/downloads/25b4b73afc4c6143d5c2.jpg)](/downloads/25b4b73afc4c6143d5c2.jpg)
-
-Access to Guided Setup: Security Profile
+[![Setup Guide on the Choose a protection level step, with Medium selected and its changes listed in Current and New columns.](/downloads/744ee5d83294b65451ad.png)](/downloads/744ee5d83294b65451ad.png)
 
 <a id="Step-2-Choose-a-Pre-Made-Profile-47xPZ"></a>
+<a id="step-2-choose-a-pre-made-profile"></a>
 
-## Step 2: Choose a Pre-Made Profile
+## Step 2: Choose a Level
 
-Shield offers three pre-made profiles to fit different security needs:
+**Light**: Minimal restrictions, ideal for testing or low-risk sites. It’s less strict than Shield’s default settings in some areas.
 
-**Light**: Minimal restrictions, ideal for testing or low-risk sites.
+**Medium**: Balanced protection for most sites. The Setup Guide marks it **Recommended to get started**, unless it would make any of your current settings less strict.
 
-**Medium**: Balanced protection for most sites.
+**Strong**: The strictest of the three, for high-risk or sensitive sites. It may block some genuine requests.
 
-**Strong**: Maximum restrictions, recommended for high-risk or sensitive sites.
-
-These profiles are designed to suit various scenarios. Choose the one that best fits your site.
-
-<a id="Step-3-Fine-Tune-Your-Setup-uYuuR"></a>
-
-## Step 3: Fine-Tune Your Setup
-
-Once you’ve applied a profile, you can customise the settings further to match your requirements.
-
-<a id="Step-4-Test-and-Review-Akn8g"></a>
-
-## Step 4: Test and Review
-
-Production sites that already have integrations with 3rd party services in-place, this may cause some issues and we recommend you test these integrations and [review the WP Activity Log](/components/logs/review-site-activity/) for any issues. Adjust settings as needed to ensure compatibility.
+Select a level to compare it with your current settings. Nothing changes until you apply it.
 
 <a id="Step-5-Compare-Current-Configuration-i9ZSN"></a>
+<a id="step-5-compare-current-configuration"></a>
 
-## Step 5: Compare Current Configuration
+## Step 3: Compare and Apply
 
-The “Current” profile in the Security Profiles feature shows your site’s current, existing configuration. This helps you compare your setup with the standard profiles and make adjustments where necessary.
+Compare the **Current** and **New** columns. A level can loosen settings you already have, so check for **Less strict** before you apply it. If you don’t want to lose the stricter setting, choose another level, or note the **Current** value, apply this level and change that setting back in [Step 4](#Step-3-Fine-Tune-Your-Setup-uYuuR).
 
-With Security Profiles, Shield makes advanced security easy to set up and manage. By following the above steps, you can ensure your site is secure while tailoring the protection to your needs.
+Settings marked **Not on your plan** aren’t changed. To see them and any others that would stay the same, select the **unchanged** count above the list.
+
+Applying a level may affect 3rd party integrations, so be ready to [test them](#Step-4-Test-and-Review-Akn8g) afterwards.
+
+To apply the level, select the button below the list, such as **Apply Medium (8 changes)**.
+
+<a id="Step-3-Fine-Tune-Your-Setup-uYuuR"></a>
+<a id="step-3-fine-tune-your-setup"></a>
+
+## Step 4: Fine-Tune Your Setup
+
+Adjust individual settings in **Configure** if needed.
+
+<a id="Step-4-Test-and-Review-Akn8g"></a>
+<a id="step-4-test-and-review"></a>
+
+## Step 5: Test and Review
+
+Test your 3rd party integrations and [review the WP Activity Log](/components/logs/review-site-activity/) for any issues. If something has stopped working, adjust the related settings.

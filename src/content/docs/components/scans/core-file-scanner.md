@@ -2,60 +2,40 @@
 title: "Core file scanner"
 ---
 
-The WordPress Core File Scanner is a part of the [Automatic WordPress File Scanner](/components/scans/automatic-file-scanner/). 
-
 <a id="What-is-the-WordPress-Core-File-Scanner-RhD59"></a>
-
-## What is the WordPress Core File Scanner?
-
-The WordPress Core File Scanner detects, and automatically eliminates any files on your WordPress site that don’t belong.
-
-It also ensures that your core files are legitimate, and that none of your core files contain code that shouldn’t be there.
-
+<a id="what-is-the-wordpress-core-file-scanner"></a>
 <a id="What-are-the-WordPress-Core-files-sBjKn"></a>
+<a id="what-are-the-wordpress-core-files"></a>
 
-## What are the WordPress Core files?
+WordPress core files are the files installed with WordPress that run your website and its admin interface. The Core File Scanner, part of the [Automatic WordPress File Scanner](/components/scans/automatic-file-scanner/), checks them against the official files for your installed version. It reports any that have been modified or are missing.
 
-WordPress Core files are actually the original files shipped with WordPress installation.
+These files shouldn't normally change between WordPress updates, so investigate any difference. A modified file may contain code that shouldn't be there. Review what the scanner finds in **Shield → Actions Queue**, then see [how to investigate and repair core files](/guides/scan-results/repair-core-files/). The scanner doesn't change files unless you repair a file yourself or turn on automatic repair.
 
-When you install WordPress, you are actually installing a group of files (the “WordPress core”) that become the admin interface of your website.
+Extra files in the **wp-admin** and **wp-includes** folders are reported by the [Unrecognised File Scanner](/components/scans/unrecognised-file-scanner/). That scanner doesn't remove them. You decide whether to keep or delete each one.
 
 <a id="How-does-the-WordPress-Core-File-Scanner-work-SfQqK"></a>
+<a id="how-does-the-wordpress-core-file-scanner-work"></a>
 
-## How does the WordPress Core File Scanner work?
+## Scan and repair settings
 
-It regularly scans your WordPress core files for changes compared to official WordPress files.
+These options are under **Shield → Configure → Scans → File scanning → WordPress File Scanner**:
 
-This is an absolutely critical tool in the mitigation of WordPress security threats as WordPress Core files should never be altered for any reason.
+-   **WordPress core** - Found under **File Scan Areas**. It turns on both the core file check and the unrecognised file check. It's included in the free plugin and is on by default. Scans run once a day unless you choose [a more frequent schedule](/components/scans/daily-frequency/), which requires ShieldPRO. You can also [run a manual scan](/components/scans/run-a-manual-scan/).
+-   **Automatic File Repair** - Requires ShieldPRO and is off by default. With its **WP Core** choice selected, Shield tries to replace modified core files, and restore missing ones, after each scheduled scan. Scans you run yourself don't trigger it. It uses the official WordPress files and doesn't delete unrecognised files.
 
-The options available are as follows:
-
--   **Core File Scanner** - Daily Cron, scans WordPress Core files for alternations by comparing all WordPress core files on your site against the official WordPress files.
--   **Auto Repair** \- Attempts to automatically repair WordPress Core files with the official WordPress file data, for files that have been altered or are missing.
-
-**Note**: You can run this scanner from within Shield main navigation menu > Actions Queue section.
-
-We also highly recommend you to read [A Complete Guide To The Shield Security Scans here](/components/scans/guide-to-all-scans/).
+**Important**: A repair replaces the whole file, so any changes in it are lost. Automatic repair doesn't ask first. Before you turn it on, back up your site and check whether any reported file contains changes you need. If one does, leave automatic repair off.
 
 <a id="What-does-the-Core-File-Scanner-not-do-wUpjB"></a>
 
 ## What does the Core File Scanner not do?
 
-The Core File Scanner feature does **not** do the following:
-
--   It will not scan your plugins or themes for change
--   It will not scan your Hello Dolly and Akismet plugins for changes (even though they ship with WordPress)
--   It will not scan your Twenty-something WordPress themes for changes
-
-**Note**: There is a separate scanner that [scans your plugins or themes](/components/scans/plugin-and-theme-scanner/). 
+It doesn't check plugins or themes, including those that ship with WordPress, such as Akismet, Hello Dolly and the Twenty-something themes. The [Plugin and Theme Scanner](/components/scans/plugin-and-theme-scanner/) checks plugins and themes separately and requires ShieldPRO.
 
 <a id="I-need-further-help-and-information-kipRY"></a>
+<a id="i-need-further-help-and-information"></a>
 
-### I need further help and information!
+## Further reading
 
-For further information about the WordPress Core File scanner, [read this article here](https://getshieldsecurity.com/blog/wordpress-core-file-scanner-automatic-repair/).
-
-We also recommend you to read:
-
--   [How can I repair files that are discovered by the Core File Scanner?](/guides/scan-results/repair-core-files/)
--   [The files aren't different even though the scanner says they are](/guides/scan-results/investigate-unexpected-core-differences/)
+-   [Investigate unexpected core differences](/guides/scan-results/investigate-unexpected-core-differences/)
+-   [A Complete Guide To The Shield Security Scans](/components/scans/guide-to-all-scans/)
+-   [Monitor WordPress Core Files For Hacks](https://getshieldsecurity.com/blog/wordpress-core-file-scanner-automatic-repair/) (the scanner's original 2016 announcement)

@@ -2,87 +2,85 @@
 title: "Basic security headers"
 ---
 
-Shield's [HTTP Headers zone](/components/http-headers/headers-overview/) is composed of the 2 parts (features). The Basic Security Headers is one of its features. 
+Basic security headers, shown in Shield as **Browser security headers**, are one of the two parts of Shield's [HTTP Headers feature](/components/http-headers/headers-overview/). The other is the [Content Security Policy](/components/http-headers/content-security-policy/), which limits the sources your pages can load content from.
 
-Security is as important as content of your website, and many of website get hacked due to misconfiguration or lack of protection. If you are a website owner or security engineer and looking to protect your website from Clickjacking, code injection, MIME types, XSS, etc. attacks then this feature will help you.
+They help protect your visitors from clickjacking and from files that browsers mistake for another type. They also let you control how much of your page addresses browsers share with other websites.
 
 <a id="What-is-the-Advanced-Security-Headers-feature-and-how-does-it-work-_OGmU"></a>
 
 ## What is the Basic Security Headers feature and how does it work?
 
-The Advanced Security Headers feature is designed to protect visitors to your site by implementing increased [HTTP Security Response Headers](/components/http-headers/security-response-headers/). It gives you the ability to set certain HTTP Security Headers. The particular Headers available are:
+The Basic Security Headers feature adds [HTTP Security Response Headers](/components/http-headers/security-response-headers/) to your site's public pages. The login page and most dashboard pages don't normally get them. Shield sends the headers, and each visitor's browser acts on the ones it supports.
 
--   Block iFrames
--   XSS Protection
--   Prevent Mime-Sniff
--   Referrer Policy
+Go to **Shield → Configure → Hardening → Browser security headers**.
 
-These headers are accessible from within the main Shield sidebar menu > Configure > HTTP Headers > **Basic HTTP Headers**.
+[![The Hardening tab in Configure, with Browser security headers open. It shows three Block iFrames choices, switches for XSS Protection and Prevent Mime-Sniff, and the Referrer Policy drop-down list.](/downloads/ed4df6d600b307f5a591.png)](/downloads/ed4df6d600b307f5a591.png)
 
-[![Configure menu with HTTP Headers selected and the Basic HTTP Headers controls highlighted.](/downloads/0480805506be50ed2249.jpg)](/downloads/0480805506be50ed2249.jpg)
+Select **Save changes** after you change a setting.
 
-Access to Basic HTTP Headers options
+Turning a setting off only stops Shield sending that header. Your web server or another plugin may still send it.
 
 <a id="Security-Header-Block-iFrames-NFQz6"></a>
 
 ### Security Header: Block iFrames
 
-An iFrame (Inline Frame) is an HTML document embedded inside another HTML document on a website. The IFrame HTML element is often used to insert content from another source, such as an advertisement, into a web page.
+An iFrame displays one web page inside another.
 
-The hackers can insert IFrame code into the saved search results of legitimate websites. When a visitor clicks on a link from the compromised search tool, he would be redirected to a malicious website by the IFrame code. The unsuspecting user's computer would then be vulnerable to the automatic download of malware.
+In a clickjacking attack, a malicious website loads your page in an iFrame and disguises it. Visitors think they're clicking on the malicious site, but they're really clicking on yours. That click could change a setting or approve an action in their account on your site.
 
-The iFrames Security Header improves the protection of web applications against ClickJacking. It lets you direct a web browser as to whether your site content may be displayed/embedded within frame on another web page e.g. through the use of iFrames ( &lt;iframe> ). 
+The Block iFrames setting helps prevent this by sending the `X-Frame-Options` header, which tells browsers whether they may display your pages inside a frame. It doesn't affect iFrames that your own pages use to show content from other websites.
 
-To set this Security Header, select one of the options available from the drop down list. The options available are as follows:
+-   **Off: iFrames Not Blocked** - Shield doesn't send this header. Choose this only if other websites need to display your pages in a frame.
+-   **On: Allow iFrames On The Same Domain** (default) - Shield sends `X-Frame-Options: SAMEORIGIN`. Only pages on the same origin can display your page in a frame.
+-   **On: Block All iFrames** - Shield sends `X-Frame-Options: DENY`. No page can display your page in a frame, including pages on your own site. This can stop features that show your pages in a frame, such as some page builder previews.
 
--   **Off: iFrames not blocked** - Always allow browsers to load page in an iFrame.
--   **On: Allow iFrames on the same domain**, directive "SAMEORIGIN" - A page may only be framed by other pages on the same origin. In other words, pages on the same domain can include each other in an iFrame.
--   **On: Block all iFrames**, directive "DENY" - Never allow browsers to load page in an iFrame.
+An origin is the protocol, domain and any port number together, such as `https://example.com`. This is narrower than a domain: `http://example.com` and `https://shop.example.com` are both different origins from `https://example.com`.
+
+Whichever option you choose, WordPress itself sends `X-Frame-Options: SAMEORIGIN` on the login page and most dashboard pages.
 
 <a id="Security-Header-XSS-Protection--naIf"></a>
 
 ### Security Header: XSS Protection
 
-Certain browsers come with XSS (Cross-site scripting) protection built into them. These may, for whatever, be on or off and you now have the control to explicitly turn on this extended browser protection.
+This setting is for older browsers that have a built-in filter for XSS (Cross-site scripting) attacks. Current versions of Chrome, Edge, Firefox and Safari don't have this filter, so turning this setting on or off makes no difference in them.
 
-XSS is a security vulnerability where a hacker manages to run code, which the browser treats as being from the website. This means the web browser gives it access to all the same information and resources that the website has (e.g. access to cookies).
+In an XSS attack, a hacker's code runs in your visitor's browser as if it came from your site. It can then read or change what that page can access, including some cookies.
 
-Shield's XSS Protection Security Header directs compatible browsers to block what they detect as Reflective XSS attacks.
+When this setting is on (default), Shield sends `X-XSS-Protection: 1; mode=block`. This tells compatible browsers not to display a page when they detect a reflected XSS attack, where the harmful code arrives in the page request. To limit which scripts current browsers can run, use a [Content Security Policy](/components/http-headers/content-security-policy/).
 
 <a id="Security-Header-Prevent-Mime-Sniff-ZXnTU"></a>
 
 ### Security Header: Prevent Mime-Sniff
 
-This Security Header reduces visitor exposure to malicious user-uploaded content. 
+This Security Header helps stop browsers running malicious content that's labelled as something harmless. When it's on (default), Shield sends `X-Content-Type-Options: nosniff`.
 
-It prevents certain browsers from loading content where there is a MIME type mismatch. An example of where this is useful is where certain, say user-uploaded Javascript files are actually not true Javascript files and it prevents loading of files where the mime types don’t match correctly.
+Responses from your site are normally labelled with a MIME type, such as JavaScript or plain text. This header tells browsers to trust that label instead of guessing the type from the contents (MIME sniffing). For example, browsers won't run a response labelled as plain text as a script, even if it contains JavaScript.
+
+Web servers usually send uploaded files directly, without loading WordPress, so Shield can't add this header to them. To protect those files too, ask your host to add the same header on the web server.
 
 <a id="Security-Header-Referrer-Policy-LwQCa"></a>
 
 ### Security Header: Referrer Policy
 
-The HTTP Referrer is an HTTP Header field that identifies the address of the webpage that linked to the resource being requested. By checking the referrer, the new webpage can see where the request originated.
+When a visitor follows a link, their browser can tell the destination website which page they came from. That page's address is called the referrer. Websites use it to see where their visitors come from.
 
-In the most common situation this means that when a user clicks a hyperlink in a web browser, the browser sends a request to the server holding the destination webpage. The request includes the referrer field, which indicates the last page the user was on (the one where they clicked the link).
+This setting controls how much of the address browsers share when visitors follow links on your site, and when your pages load files such as images and scripts.
 
-Referrer logging is used to allow websites and web servers to identify where people are visiting them from, for promotional or statistical.
+**Privacy**: Shield's default asks browsers to share the full URL of your page with every website it links to or loads files from, even over unencrypted HTTP. That URL can include private details, such as a search term or a token in the address. If you don't need to share full URLs with other websites, choose **Strict Origin When Cross-Origin**.
 
-Shield's Referrer Policy Header allows you to control when and what referral information a browser may pass along with links clicked on your site. 
+Each option except the last two sends a `Referrer-Policy` header with the value shown. The text after each value says how much of the address it asks browsers to share. In this list, "full URL" means the page address without any `#` part, and "origin" means only the first part, such as `https://example.com/`. Some browsers shorten full URLs to the origin for other websites, whichever policy you choose.
 
-**Note**: Before you set Referrer Policy Header, we recommend you to [read the further sommary on this here](https://scotthelme.co.uk/a-new-security-header-referrer-policy/).
+-   **Default: Full Referrer URL (aka 'Unsafe URL')**, `unsafe-url` - The full URL with every request, including from HTTPS to HTTP.
+-   **No Referrer**, `no-referrer` - Nothing, even for links to pages on your own site.
+-   **No Referrer When Downgrade**, `no-referrer-when-downgrade` - The full URL, but nothing when going from HTTPS to HTTP.
+-   **Same Origin**, `same-origin` - The full URL to the same origin, and nothing to any other origin.
+-   **Origin**, `origin` - Only the origin with every request, including from HTTPS to HTTP.
+-   **Strict Origin**, `strict-origin` - Only the origin, but nothing when going from HTTPS to HTTP.
+-   **Origin When Cross-Origin**, `origin-when-cross-origin` - The full URL to the same origin, and only the origin to any other origin, including from HTTPS to HTTP.
+-   **Strict Origin When Cross-Origin**, `strict-origin-when-cross-origin` - The full URL to the same origin, and only the origin to any other origin. Nothing when going from HTTPS to HTTP.
+-   **Empty Header** - Works the same as **Disabled** below.
+-   **Disabled - Don't Send This Header** - Shield doesn't send this header. The browser follows any policy set elsewhere, such as by your web server or in the page itself. Otherwise it uses its own default, which is `strict-origin-when-cross-origin` in current versions of Chrome, Edge, Firefox and Safari.
 
-To set this Security Header, select one of the options available from the drop down list (see the screenshot below). 
+For more about these policies, see [Scott Helme's summary of each one](https://scotthelme.co.uk/a-new-security-header-referrer-policy/).
 
-The options available are as follows:
-
--   **Default: Full Referrer URL (AKA "Unsafe URL")**, directive "unsafe-url" - The browser will always send the full URL with any request to any origin.
--   **No Referrer**, directive "no-referrer" - Instructs the browser to never send the Referrer Header with requests that are made from your site. This also include links to pages on your own site.
--   **No Referrer When Downgrade**, directive "no-referrer-when-downgrade" - The browser will not send the Referrer Header when navigating from HTTPS to HTTP,  but will always send the full URL in the Referrer Header when navigating from HTTP to any origin.
--   **Same Origin**, directive "same-origin" - The browser sends the full URL if it’s the same domain, but strips the value if going to another website.
--   **Strict Origin**, directive:"strict-origin" - The browser will always set the Referrer Header to the origin from which the request was made. It sends the domain for HTTPS > HTTPS and HTTP > HTTP, but not HTTPS > HTTP.
--   **Origin When Cross-Origin**, directive "origin-when-cross-origin" - The browser sends the full URL when on the same domain, but only the domain when passing to another website.
--   **Strict Origin When Cross-Origin**, directive "strict-origin-when-cross-origin" - The browser sends the full URL if on the same domain and from one secure page to another. It doesn’t pass if going from a secure domain to an insecure domain.
--   **Empty Header**, directive: "Referrer-Policy"; - Indicates that the site doesn't want to set a Referrer Policy here and the browser should fallback to a Referrer Policy defined via other mechanisms elsewhere.
--   **Don't Send This Header** - The browser will not send this Referrer Header.
-
-To dig into these Advanced HTTP Security Headers a little more, you can read a further summary on this over at [ScottHelme here](https://scotthelme.co.uk/hardening-your-http-response-headers/#x-frame-options).
+To read more about the headers for Block iFrames, XSS Protection and Prevent Mime-Sniff, see [Scott Helme's guide](https://scotthelme.co.uk/hardening-your-http-response-headers/#x-frame-options). It was written in 2015, before browsers removed their XSS filters.

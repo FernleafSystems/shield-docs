@@ -2,11 +2,13 @@
 title: "Change billing currency"
 ---
 
-If you're located outside Europe (i.e. USA) and want to purchase/or upgrade ShieldPRO license in i.e. USD and update the price and currency, this is how you can do that:
+If you already have a ShieldPRO subscription and aren't upgrading, [contact Shield support](https://getshieldsecurity.com/support/) to ask whether its currency can be changed.
 
-1.  Fill in the address completely on the checkout form here:
-    
-    [https://getshieldsecurity.com/checkout](https://getshieldsecurity.com/checkout/))
-    
-2.  The price will update
-3.  Click to select the currency
+Depending on your location, you may be able to choose your currency when you buy or upgrade.
+
+1.  Go to the checkout:
+    - **New license:** Open the [ShieldPRO checkout](https://getshieldsecurity.com/checkout/).
+    - **Upgrade:** Follow [Upgrade a subscription](/start-here/shieldpro/upgrade-a-subscription/) to reach the checkout, but don't pay yet.
+2.  Fill in your address completely. The price and currency options may then update.
+3.  If the checkout offers a choice of currency, select the one you want. If the currency you want isn't available, [contact Shield support](https://getshieldsecurity.com/support/) before paying.
+4.  Check the currency and total before you pay.

@@ -2,75 +2,53 @@
 title: "Firewall overview"
 ---
 
-Protection starts with traffic analysis. Shield immediately blocks malicious traffic that’s intended to infiltrate your site, execute malicious code, or by-pass authentication.
+Shield's Firewall checks data sent to your WordPress website and blocks requests that match the firewall rules you've turned on. The rules look for patterns often used in attacks, such as attempts to read private files or tamper with database queries.
 
-The Shield's Firewall is designed to analyse data sent to your WordPress website and block any requests that appear to be malicious. 
+To see the rules, go to **Shield → Configure → Attacks → Firewall rules**. Three of the five rules are on by default. The other two, **PHP Code** and **Aggressive Rules**, are more likely to block genuine requests. [Read what each rule does](/components/firewall/request-filtering-options/).
 
-It's accessible from within the main navigation menu > Configure > Attacks > Firewall rules. (see the screenshot below)
-
-[![Firewall rules under Attacks with individual protections switched on](/downloads/7b6c680a6b5b1e98ebb4.jpg)](/downloads/7b6c680a6b5b1e98ebb4.jpg)
-
-Access to Shield's Firewall
+[![Firewall rules under Attacks, with Directory Traversals, SQL Queries and Field Truncation on, and PHP Code and Aggressive Rules off](/downloads/69ea09e411610012949d.png)](/downloads/69ea09e411610012949d.png)
 
 <a id="How-does-the-Shields-Firewall-work-SHpO-"></a>
+<a id="how-does-the-shields-firewall-work"></a>
 
-## How does the Shield's Firewall work?
+## How does Shield's Firewall work?
 
-The Firewall in this plugin is an application level firewall.  It examines the nature of the data sent to WordPress to determine whether it contains any funky data we don't like.
+When a value matches a rule, Shield stops that request and shows a **Request Blocked** page. It records a **Firewall Block** event in the WP Activity Log and counts an offence against the sender's IP address. This leads to an IP block only when the address's offences reach your [offence limit](/components/ip-blocking/offence-limit/). If a genuine request was blocked, [find out why and what to do](/components/firewall/understand-a-blocked-request/).
 
-For our purposes, data comes to the site in 1 of 2 ways:
+The Firewall checks data sent in 2 ways:
 
-1.  HTTP GET
-2.  HTTP POST
+1.  HTTP GET, which sends values in the web address
+2.  HTTP POST, which sends values separately, such as from a form
 
-The data can be passed to the site using any or all of these methods and the Firewall examines this data for anything that breaks its rules set.
-
-If you'd like to understand what these methods for data are, read on.  But all you really need to know about the firewall blocking rules is that they are trying to look for data that may be used for malicious purposes to exploit the site, or through existing vulnerabilities.
+A request can contain both. The Firewall doesn't check every value. It skips some fields and admin pages by default, along with any [exceptions you add](/components/firewall/page-and-parameter-exceptions/). Requests from [whitelisted IP addresses](/components/ip-blocking/scope-of-ip-exceptions/) aren't checked. The Firewall can only check requests that reach WordPress. See also [what the Firewall can't do](/components/firewall/firewall-limits/).
 
 <a id="What-is-GET-and-POST-and-how-do-they-relate-to-the-firewall-Ss307"></a>
 
 ### What is GET and POST, and how do they relate to the firewall?
 
-First we'll look at GET.
+When you type in a web address or click a link, your browser sends a GET request to ask the site for that page.
 
-When you type in a website address or click on a link on a web page, what you are actually saying is "GET" that page.  It's a method of requesting that page and it signifies a certain method of communicating with that site.
-
-You may have noticed some web address have "bits" on the end of them, so you might have:
+Some addresses also send values to the page. For example:
 
 `www.my-web-site.com/my-page/?bit=hello&boot=goodbye`
 
-You can break up this address in parts - before and after the question mark '?'
+The question mark separates the page address from the variables, and each `&` separates one variable from the next:
 
--   The Page address: `www.my-web-site.com/my-page/`
--   The Variables: bit=hello&boot=goodbye
+-   Page address: `www.my-web-site.com/my-page/`
+-   Variables: `bit=hello` and `boot=goodbye`
 
-Then you can break up the variables by every ampersand '&' so you would have:
-
--   bit=hello
--   boot=goodbye
-
-This is saying that you are requesting a page and you'd like to pass to it, the variables of the given names and given values.
-
-But, bad people can send "bad" values.  If they're really clever, they can engineer the values of these variables to interact with code in your website to do certain naughty things.
-
-So, the WordPress Shield Security, based on the restrictions you place, will look for potential bad values within those GET variables.  And if it finds them, it will block the request.
+In `bit=hello`, `bit` is the variable's name and `hello` is its value. Attackers can send harmful values to try to make code in your website do something it shouldn't. Shield looks for these in the GET variables it checks.
 
 <a id="What-is-POST-and-how-is-it-different-k_bkh"></a>
 
 ### What is POST and how is it different?
 
-POST is just like GET, but you can't see the variables and the values as easily as you would with GET - they're not visible in the address.
-
-Typical places you would see POST used is in comment forms and contact forms.  Most all forms in general use POST - they literally "post" variables and their values to a page and then wait for a response for where to go, or what to do next.
-
-In the same way, the WordPress Shield Security plugin will examine variables and their values that are 'post'ed to a site.
+POST also sends variables and values, but they aren't visible in the address. Most forms use POST, including comment and contact forms.
 
 <a id="Does-the-WordPress-Shield-Security-examine-Cookies-O0m_w"></a>
 
 ### Does the WordPress Shield Security examine Cookies?
 
-No.
+No, the Firewall doesn't check cookies.
 
-To find out more what the Shield's Firewall does not do [read the article here](/components/firewall/firewall-limits/).
-
-To learn more about this Firewall and how it works, [read the blog article here](https://getshieldsecurity.com/blog/shield-security-plugin-part-3-firewall/).
+Read more about [how Shield's Firewall works](https://getshieldsecurity.com/blog/shield-security-plugin-part-3-firewall/) on our blog.

@@ -2,26 +2,33 @@
 title: "Automatic integrations"
 ---
 
-Shield can automatically detect and activate integrations with supported 3rd party plugins, saving you time and effort.
+Shield can automatically detect supported 3rd party plugins and turn on its bot and spam checks for them. This covers [contact form plugins](/components/integrations/contact-form-support/) and [plugins with their own user forms](/guides/compatibility/check-membership-plugin-compatibility/), such as WooCommerce.
 
-For example, if you install Contact Form 7, Shield will detect it and activate the integration for you.
-
-Please note that the scan doesn’t run on every page load, so it may take up to 60 seconds for the integration to activate.
+This feature requires a [ShieldPRO](/start-here/shieldpro/compare-shieldpro-features/) plan that includes these integrations. It's off by default.
 
 <a id="How-to-access-the-Automatic-Integrations-feature-__8dI"></a>
 
 ## How to access the Automatic Integrations feature
 
-This feature is accessed from within the main Shield sidebar menu > Configure > Integrations.
+1.  Go to **Shield → Configure → Integrations**.
+2.  Turn on **Auto-Integrations**.
+3.  Click **Save changes**.
 
-[![Auto-Integrations enabled in the built-in ShieldPRO integrations panel](/downloads/76fa7312ee63d57cf5d7.jpg)](/downloads/76fa7312ee63d57cf5d7.jpg)
+[![The Integrations screen in Shield's Configure area, with the Auto-Integrations switch below MainWP Integration](/downloads/2178993f6924fd40e371.png)](/downloads/2178993f6924fd40e371.png)
 
-Access to Automatic Integrations feature
+For plugins with their own user forms, you also need to choose which types of form to check. Go to **Shield → Configure → Login → Bot protection on forms**, select them under **Protected Forms** and click **Save changes**. Only **Login** is selected by default.
 
 <a id="How-it-works-example-6DH6m"></a>
 
 ## How it works (example)
 
-For example, if you have Contact Form 7 installed on your site and [Shield includes an integration for it](/components/integrations/protect-a-contact-form/), enabling the Automatic Integrations feature will automatically activate the Contact Form 7 integration for you, as shown in the screenshot below.
+If Contact Form 7 is active, Auto-Integrations will select it in Shield's contact form settings. Shield then [checks submissions from all of its forms](/components/integrations/protect-a-contact-form/) for spam bots.
 
-[![Integrations panel highlighting Contact Form 7 in the list of forms checked for spam.](/downloads/5a1000e3a7cd006bc738.jpg)](/downloads/5a1000e3a7cd006bc738.jpg)
+Shield looks for plugins to select when you turn the feature on, and again whenever your list of active plugins changes. If a plugin you've just activated isn't selected yet, wait a minute, then reload any WordPress admin page.
+
+To see or change what's selected, go to:
+
+-   **Shield → Configure → Spam → Contact forms** for contact form plugins, under **Contact Form SPAM**.
+-   **Shield → Configure → Login → Bot protection on forms** for plugins with their own user forms, under **User Forms Bot Detection**.
+
+To stop checking a plugin's forms, deselect it there and click **Save changes**. Also turn off Auto-Integrations, or Shield will select the plugin again the next time your list of active plugins changes. Turning off Auto-Integrations alone doesn't deselect anything.

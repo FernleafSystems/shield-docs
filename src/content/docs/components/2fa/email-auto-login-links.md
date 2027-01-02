@@ -2,24 +2,20 @@
 title: "Email auto-login links"
 ---
 
-Auto-Login Links is a convenient feature that simplifies the login process for the all users who have [Two-Factor Authentication (2FA) by email](/components/2fa/email-verification/) enabled for their user login.
+Auto-Login Links add a one-time link to the [two-factor authentication (2FA) email](/components/2fa/email-verification/), alongside the login code. Users can click the link instead of entering the code.
 
-The option is located under the Shield main sidebar menu > Configure > Users > Two-factor authentication > **Enable Auto-Login Links**.
+> **Note**: This feature requires ShieldPRO. [Compare ShieldPRO features](/start-here/shieldpro/compare-shieldpro-features/).
+
+[Set up email 2FA](/components/2fa/set-up-email-verification/) first. Then go to **Shield → Configure → Users → Two-factor authentication**, switch on **Enable Auto-Login Links** and select **Save changes**. The setting applies to everyone who verifies their login by email.
 
 [![Enable Auto-Login Links switched on in the email authentication settings](/downloads/abd256b92333a1cb5061.jpg)](/downloads/abd256b92333a1cb5061.jpg)
 
-Access to "Enable Auto-Login Links" option
+After you enter your username and password, Shield sends the email automatically if email is your only active 2FA method, apart from a backup code. Otherwise, select **Send OTP Code** on the verification page to request it.
 
-When this feature is activated along with email 2FA, you will receive an email that contains 2FA login code but also a special autologin link. You can choose whether to use 1 or another for your account login verification.
+To finish logging in, click the link under "Autologin URL" in the email, or enter the code as usual. You'll be logged in where you open the link. For example, if you start on your computer but click the link on your phone, you'll be logged in on your phone, not your computer.
 
-By clicking on the autologin link, you will be logged into your site instantly without having to go through the usual process of providing a 2FA login code.
+Emails sent through [SureSend](/components/integrations/suresend/), Shield's own delivery service for administrators' 2FA codes, contain only the code.
 
-**It's important to note** that these links are designed for one-time use, which means they can only be used once.
+Each link works once. It also stops working if you request a newer code, or when the login request expires (after 5 minutes by default). If the request has expired, log in again to get a new email.
 
-This feature will log you in on any browser. This means that you don't have to use the same browser in which you originally trying to login. You can click the link in a different browser, and it will still auto-log you into your site. This can be especially helpful in cases where you need to access your account quickly from various devices or browsers.
-
-It's also worth of mentioning that, if you suspect that your mailbox or your users' mailboxes have been compromised for any reason, it's recommended to disable this feature temporarily to maintain the security of your accounts and data. Always prioritize the safety and privacy of your online accounts, and use this feature wisely to strike a balance between convenience and security.
-
-> **Note**: ShieldPRO is required for this feature. To find out what the extra ShieldPRO features are and how to purchase, please [follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
-
-For more information about this feature, [read the blog article here](https://getshieldsecurity.com/blog/email-2fa-update-links/).
+If you suspect that your mailbox or a user's mailbox has been compromised, secure it first, starting with its password. You can also turn off **Enable Auto-Login Links** until it's secure. This removes the link from new emails, but anyone who can read the mailbox can still read the login codes.

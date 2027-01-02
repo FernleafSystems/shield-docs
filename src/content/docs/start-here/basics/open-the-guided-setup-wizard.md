@@ -1,16 +1,14 @@
 ---
 title: Open the guided setup wizard
-description: Find the Setup Guide on the Shield dashboard and compare protection levels with your current settings.
+description: Find the Setup Guide on the Shield dashboard, reopen it later and choose a protection level.
 ---
 
-After you install Shield, you land on the Shield dashboard with the **Setup Guide** open. If you minimise it, select **Continue** on the bar along the bottom of the page.
+After you install and activate Shield, you should land on the Shield dashboard with the **Setup Guide** open. If you land somewhere else, select **Shield Security** in the WordPress menu. If you minimise the guide, select **Continue** on the bar along the bottom of the page.
 
-To reopen the guide later, select **Configure → Setup Guide** in the Shield sidebar.
+If the guide isn't showing, or to reopen it later, select **Configure → Setup Guide** in the Shield sidebar.
 
 ## Choose a protection level
 
-If you want to keep a copy of your current configuration, [back up your ShieldPRO settings](/guides/import-export/back-up-settings/) first.
+A protection level sets many options at once. With ShieldPRO, you can [back up your settings](/guides/import-export/back-up-settings/) first.
 
-1. Open **Choose a protection level** in the Setup Guide and select a level to review.
-2. Compare the **Current** and **New** columns to see which settings would change.
-3. Apply the level if it suits your site, or select **Keep my current settings** to skip this step. You can adjust individual settings later.
+In the Setup Guide, open **Choose a protection level**. Select a level and check the **Current** and **New** columns to see what would change. Then [apply the level](/start-here/basics/choose-a-security-profile-beta/#step-5-compare-current-configuration), or select **Keep my current settings** to skip this step. You can adjust individual settings later.

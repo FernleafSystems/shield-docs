@@ -2,51 +2,61 @@
 title: "Login cooldown"
 ---
 
-The Login Cooldown Period option is a part of the [Login Protection feature](/components/login-protection/login-security-overview/). It's located under the Shield main sidebar menu > Configure > Login > **Bot protection on forms**.
+**Login Cooldown Period**, part of [Login Protection](/components/login-protection/login-security-overview/), slows down bots that try many passwords. It sets how long your site must go without a login attempt before Shield allows the next one.
+
+To change it, go to **Configure > Login > Bot protection on forms**.
 
 [![Login cooldown set to ten seconds under Bot protection on forms](/downloads/ac17e3daa4d726fa4305.jpg)](/downloads/ac17e3daa4d726fa4305.jpg)
 
-Access to Login Cooldown Period option
+The values shown are examples, not the defaults.
 
 <a id="How-Login-Cooldown-work-QkoTx"></a>
 
 ## How Login Cooldown Period works
 
-This option is like a bouncer who will only let 1 person in at a time, and within a certain period of time.
+The whole site shares one timer. With the default of 5 seconds, when anyone tries to log in, everyone, including administrators, must wait 5 seconds before the next attempt. The cooldown doesn't apply to users who are already logged in or to [whitelisted IP addresses](/components/ip-blocking/scope-of-ip-exceptions/).
 
-So, for example, if you set your login cooldown to be 5 seconds (default), only 1 user _may attempt_ to log into your site within 5 seconds.
+Every attempt starts the timer, even a successful login.
 
-That is to say, regardless of whether or not login details are correct, whoever that user is (administrator or otherwise), as soon as the login procedure for WordPress is triggered, the login cooldown starts.
+During the cooldown period:
 
-During the Login Cooldown period:
-
--   All attempts to log into the site during the cooldown period will be rejected
--   WordPress wont even have the chance to check login user credentials - the login process will be rejected immediately.
--   The logging in user will be given a notice to say how long they must wait before attempting to login again.
+-   Shield refuses every attempt on any [covered form](#which-forms-it-covers). Logins are refused without checking the password, even if it's correct.
+-   Each refused attempt restarts the timer and [counts as an offense](/components/ip-blocking/offence-limit/) against the visitor's IP address. Too many offenses can get the address blocked.
+-   A **Cooldown in effect** message appears. Ignore the number of seconds it shows. That attempt restarted the timer, so wait the full cooldown period before trying again.
 
 [![WordPress login cooldown warning asking the visitor to wait before trying again.](/downloads/4e6ad22d3e72fd8ebf8b.jpg)](/downloads/4e6ad22d3e72fd8ebf8b.jpg)
 
-Login Cooldown warning on the login form
+If this message is stopping you from logging in, see [Remove a login cooldown](/guides/regain-access/remove-a-login-cooldown/).
 
-**Note**: Valid or Invalid login attempts trigger the cooldown period - so if you successfully login, another user will still have to wait for the cooldown period to finish before being able to attempt a login.
+### Which forms it covers
+
+A login, registration or lost password form is covered only if both of these are selected on the **Bot protection on forms** screen:
+
+-   Its type, under [**Protected Forms**](/components/login-protection/protected-forms/). Only **Login** is selected by default.
+-   Its provider, under **User Forms Bot Detection**. **WordPress**, selected by default, covers WordPress's own forms and plugin forms that use the same standard process. With a ShieldPRO plan that includes third-party forms, you can also select [supported plugins](/guides/compatibility/check-membership-plugin-compatibility/), such as WooCommerce.
+
+Checkout is covered if you select WooCommerce or Paid Memberships Pro under **User Forms Bot Detection**, whatever you choose under **Protected Forms**. A signed-out customer's order can then start the timer or be refused. The cooldown doesn't apply to WooCommerce's block-based checkout.
+
+All covered forms share the same timer, so a password reset request can delay a login.
 
 <a id="What-does-this-option-protect-me-from-Ti0HW"></a>
 
 ### What does this option protect me from?
 
-It protects your site from brute force login attacks as it completely blocks large-scale attempts to log into the site.
+It slows down password-guessing (brute force) attacks. Because the whole site shares one timer, this works even when an attack comes from many IP addresses.
+
+An ongoing attack can also keep genuine users out, because each of its attempts restarts the timer, even those from detected bots. This lasts until the attempts slow down or Shield blocks the attacking IP addresses.
+
+It doesn't stop attempts that are spaced further apart than the cooldown, so use it alongside [bot checks](/components/login-protection/bot-checks-on-login/) and strong passwords.
 
 <a id="Applications-of-this-option-m6PKg"></a>
 
-### Applications of this option
+<a id="applications-of-this-option"></a>
 
-This option should be always enabled! There is no reason not to have a cooldown period, if only even for 1 second.
+## Choose a cooldown period
 
-Depending on the number of users or type of WordPress site you run, you may need to tweak this setting a little to get a timing that works best for you.
+We recommend keeping the cooldown on. Under **Configure > Login > Bot protection on forms**, set **Login Cooldown Period** to 2, 5, 10, 30 or 60 seconds, or to **Off** to disable it. Then click **Save changes**.
 
-To learn more about the Login Protection feature, [read this article here](https://getshieldsecurity.com/blog/shield-security-plugin-part-4-wordpress-login-protection/). 
+The default of 5 seconds is a good starting point. A longer period slows attacks more, but makes genuine users more likely to be refused. If many people log in to your site at around the same time, choose a shorter one.
 
-We also recommend you to read
-
--   [How to limit login attempts to prevent login attacks in WordPress](https://getshieldsecurity.com/blog/limit-login-attempts-wordpress-shield-security-pro/)
--   [Why You Should Consider Limiting Login Attempts in WordPress](https://getshieldsecurity.com/blog/wordpress-limit-login-attempts/)
+Read more about [Shield's login protection](https://getshieldsecurity.com/blog/shield-security-plugin-part-4-wordpress-login-protection/), [how to limit login attempts](https://getshieldsecurity.com/blog/limit-login-attempts-wordpress-shield-security-pro/) and [why limiting them helps](https://getshieldsecurity.com/blog/wordpress-limit-login-attempts/).

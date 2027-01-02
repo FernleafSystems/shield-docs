@@ -2,19 +2,11 @@
 title: "Session options"
 ---
 
-User Session Management feature allows you to better control user sessions on your WordPress site and expire idle sessions and prevent account hijacking and sharing. 
+Shield's session settings control how long users stay logged in to your WordPress site, and can help stop someone else using a stolen login session.
 
-It's composed of the following options:
+To change them, go to **Shield → Configure → Users → Sessions**. Select **Save changes** when you're done. Changed limits and locks also apply to users who are already logged in, except that a longer session lifetime only applies from their next login.
 
--   **User Session Management** (Session Hijacking Protection)
-    
-    (under Login Protection)
-    
--   [**User/Admin Login Notification Email**](/components/users-and-sessions/login-notifications/)
--   [**User Sessions Management tool**](/components/users-and-sessions/manage-active-sessions/)
-    
-    (under Investigate)
-    
+**Note**: The session limits and locks don't apply to requests from an [IP address whitelisted with Shield](/components/ip-blocking/scope-of-ip-exceptions/).
 
 <a id="User-Session-Management-options-explanations-ahga8"></a>
 
@@ -24,31 +16,25 @@ It's composed of the following options:
 
 ### Option: Session Lifetime Override
 
-This option can be found under the [Login Protection feature](/components/login-protection/login-security-overview/) and helps you to specify how many days after login to automatically force re-login. 
+This option sets the maximum number of days a login can last. After that, the user must log in again, even if they've been active.
 
-**Note**: WordPress default is 2 days, or 14 days if you check the "Remember Me" box.
+You can choose 1, 2, 3, 7, 14 or 30 days. Default: 2 days.
 
-This cannot be less than "1". Default: "2".
+**Note**: This option can shorten a WordPress login but can't extend it. The WordPress default is 2 days, or 14 days if the user checks the "Remember Me" box. For example, at Shield's default of 2 days, "Remember Me" logins end after 2 days instead of 14. At 7 days, logins without "Remember Me" still end after WordPress's 2 days.
 
 <a id="Option-Idle-Timeout-kr7E6"></a>
 
 ### Option: Idle Timeout
 
-This option is also a part of the Login Protection feature and helps you to specify how many hours after inactivity to automatically logout user.
+This option sets how many hours a user can be inactive. After that, they're logged out the next time they return.
 
-If the user is inactive for the number of hours specified, they will be forcefully logged out next time they return.
+You can choose 1, 4, 12, 24 or 48 hours, or **Off**. Default: 48 hours.
 
-Set to "0" to turn off this option.
+The idle timeout can't be longer than the session lifetime. If it is, Shield reduces it to match when you save. For example, with a lifetime of 1 day, a 48-hour idle timeout becomes 24 hours.
 
-**Note**: If the user has any browser activity whatsoever, this will affect their automatic logouts e.g. if they leave their browser window open and there are any background (AJAX) requests to the site, this will count as activity.
+**Note**: Any request the user's browser makes to your site counts as activity and delays the logout. This includes background (AJAX) requests from a window that's been left open.
 
-This is what users get when they:
-
-**1) Close the browser window of the site**
-
-[![WordPress login notice asking the user to sign in again after an idle session.](/downloads/47ac33872ea5c9d03a71.jpg)](/downloads/47ac33872ea5c9d03a71.jpg)
-
-**2) Leave the browser window of the site opened and there's no a background requests to the site**
+After an idle logout, a user who returns to the WordPress admin area is asked to log in again. If they left an admin page open but it stopped making requests, for example because their computer was asleep, WordPress may show this message over the page:
 
 [![Session expired dialog asking the user to log in again](/downloads/9afcc14b5d07603ce2ba.jpg)](/downloads/9afcc14b5d07603ce2ba.jpg)
 
@@ -56,44 +42,40 @@ This is what users get when they:
 
 ### Option: User Session Lock
 
-A part of the Login Protection feature, [User Session Lock options](/components/users-and-sessions/session-locking/) help you to improve the protection of user sessions against theft and unauthorized access. By configuring the session locks options, you can significantly reduce the risk of user session hijacking.
+This option needs ShieldPRO. It helps stop someone else using a stolen login session. If a detail you've locked changes during a session, Shield ends that session and the user must log in again.
 
-There are 3 options for locking a WordPress user session:
+You can select more than one lock. None are selected by default:
 
-1.  **IP Address** \- locks a user session to their original IP address.
-2.  **Browser** - locks a user session to their web browser. The browser's "useragent" is used to determine the browser.
-3.  **Hostname** \-  locks a user session to the original request hostname.
+-   **IP Address** - locks a user session to their original IP address.
+-   **Browser** - locks a user session to their web browser, by comparing the browser's user agent.
+-   **Hostname** - locks a user session to the domain name used to log in to the site.
 
-The all above detailed User Session Management options are located under the main Shield sidebar menu > Configure > Login > click Configure next to **Session Hijacking Protection** component.
-
-[![Session Hijacking Protection settings for lifetime, idle timeout and session locking](/downloads/a544b6fbc18fc8418a77.jpg)](/downloads/a544b6fbc18fc8418a77.jpg)
-
-Access to Session Hijacking Protection options
+Some everyday changes, such as a new IP address, can also log users out. [Choose which session locks to use](/components/users-and-sessions/session-locking/#How-the-User-Session-Lock-options-work-uD20h).
 
 <a id="Options-UserAdmin-Login-Notification-Email-lgauX"></a>
+<a id="options-useradmin-login-notification-email"></a>
 
-### Options: User/Admin Login Notification Email
+### Option: User Login Notification Email
 
-You can be notified by email every time an administrator user logs into your WordPress site.
+This option is on the same **Sessions** screen. It emails each user when a successful login occurs for their account. It's off by default.
 
-Also, a notification can be sent to each user when a successful login occurs for their account.
+A separate alert emails you when an administrator logs in. You'll find it under **Shield → Reports**.
 
-[Read more about these options here](/components/users-and-sessions/login-notifications/).
+[Set up either email and see when they're sent](/components/users-and-sessions/login-notifications/).
 
 <a id="User-Sessions-Management-tool-yOsP5"></a>
 
 ### User Sessions Management tool
 
-[User Sessions Management tool](/components/users-and-sessions/manage-active-sessions/) can be found under the Tools menu.
-
-You can use it to view and manage details of current user sessions on the site.
+To see who is logged in now, go to **Shield → Investigate → User Sessions**. You can also [log users out](/components/users-and-sessions/manage-active-sessions/) from there.
 
 <a id="Example-fp8i6"></a>
+<a id="example"></a>
 
-#### **Example**
+#### If someone else is logged in as you
 
-Let’s say you’re an administrator of a site, and you see that somehow, some way, someone else is logged into the site under your administrator username in another location – you can immediately take action against this.  Without being able to see currently active sessions, you are blind. User sessions simply give you a view on to who is on your site and where they are.
+Compare the IP address, browser details and login time in the table to find the session that isn't yours. Select it and click **Delete Selected** to log it out, then change your password.
 
-We also recommend you to read
+Further reading:
 
 -   [User Sessions – Who’s Logged Into My WordPress?](https://getshieldsecurity.com/blog/user-sessions-whos-logged-wordpress/)

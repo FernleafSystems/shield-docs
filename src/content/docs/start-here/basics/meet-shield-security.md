@@ -2,231 +2,169 @@
 title: "Meet Shield Security"
 ---
 
-Shield Security is the professional security solution for WordPress. It's the most advanced and easy-to-use WordPress security plugin in the world. Per download, Shield Security has [the highest average 5\* rating in the WordPress plugin repository](https://wordpress.org/plugins/wp-simple-firewall/).
+Shield Security is a WordPress security plugin that blocks common attacks and shows you problems that need your attention. This reduces the risk of being hacked, which can lock you out of your site, expose client data, deface your website or take it offline, or lead Google to penalise it.
 
-If your site is vulnerable to attack, you’re putting your business and your reputation at serious risk. Getting hacked can mean you’re locked out of your site, client data stolen, your website defaced or offline, and Google will penalise you. Shield eliminates that risk and ensures you have the most powerful WordPress security system working for you and protecting your site.
-
-Shield’s goal is also to help you become free from repetitive and complicated security work, allowing you to re-focus and re-dedicate yourself to the work you love to do.
-
-For more information about Shield Security, [visit our website here](https://getshieldsecurity.com/).
-
-Here are the most important details you should know about Shield Security plugin.
+The free version is available from [the WordPress plugin repository](https://wordpress.org/plugins/wp-simple-firewall/). [ShieldPRO](#What-is-the-ShieldPRO-enBKP) is a paid upgrade that adds more features.
 
 <a id="Shield-Plugin-Compatibility-h2UJz"></a>
 
 ## **Shield Plugin Compatibility**
 
-Using multiple WordPress security plugins may have unpredictable results. To find out how Shield works when combined with Wordfence, Sucuri, JetPack, [read the articles here](/guides/compatibility/). 
+Using multiple WordPress security plugins may have unpredictable results. See [how Shield works with other plugins](/guides/compatibility/), including Wordfence, Sucuri and Jetpack.
 
 <a id="Shield-Installation-Instructions-ZJBT_"></a>
 
 ## **Shield Installation Instructions**
 
-This plugin should install as any other WordPress.org repository plugin.
+1.  In WordPress, go to **Plugins > Add Plugin**.
+2.  Search for **Shield Security**.
+3.  Click **Install Now**, then **Activate**.
 
--   Browse to Plugins > Add Plugin
--   Search: Shield Security
--   Click "Install"
--   Click to Activate
+**Shield Security** appears in the WordPress menu, or **Shield Security PRO** if you're running ShieldPRO.
 
-A new menu item will appear on the left-hand side called ‘Shield Security" or "ShieldPRO" if you're running it.
+To install from a .zip file instead, [download it from WordPress.org](https://wordpress.org/plugins/wp-simple-firewall/). Go to **Plugins > Add Plugin > Upload Plugin**, choose the file and click **Install Now**, then activate the plugin.
 
-If you need to install Shield from a .zip file, you can download it from here:
+<a id="What-is-the-Shield-Guided-Setup-Wizard-KsiDg"></a>
+<a id="what-is-the-shield-guided-setup-wizard"></a>
 
-[https://wordpress.org/plugins/wp-simple-firewall/](https://wordpress.org/plugins/wp-simple-firewall/)
+## **Set up Shield**
+
+Once you activate Shield, it starts protecting your site with its default settings. Every site has different needs, so some features stay off until you turn them on.
+
+To choose a protection level and set up key features, use the [Setup Guide](/start-here/basics/open-the-guided-setup-wizard/). You can also read [Getting started with Shield](https://getshieldsecurity.com/getting-started-guide/) on our website.
 
 <a id="ShieldPRO-License-Activation-Nk5gm"></a>
 
 ## **ShieldPRO License Activation**
 
-Before you activate ShieldPRO license on your site, install a free version explained above ("Shield installation instructions").
-
-Then, please [follow this guide here](/start-here/shieldpro/activate-a-license/).
+[Install the free version](#Shield-Installation-Instructions-ZJBT_) first, then [activate your ShieldPRO license](/start-here/shieldpro/activate-a-license/).
 
 <a id="Integrations-ibFmp"></a>
 
 ## **Integrations**
 
-Shield automatically integrates with 3rd party plugins, such as [MainWP](https://getshieldsecurity.com/blog/new-shield-security-extension-mainwp/). 
+With ShieldPRO, Shield can integrate with 3rd party plugins, such as [MainWP](https://getshieldsecurity.com/blog/new-shield-security-extension-mainwp/). Integrations are off by default.
 
-It can also automatically protect 3rd party contact, login and registration forms against Bots. It uses our exclusive [silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) to reliably identify bots.
+ShieldPRO can also use [silentCAPTCHA](#How-to-use-silentCAPTCHA-AntiBot-system-to-detect-Bots-GUIiG) to protect supported 3rd party contact, login and registration forms against bots. If you turn on [Auto-Integrations](/components/integrations/automatic-integrations/), Shield turns on these checks for the supported plugins it finds.
 
 <a id="How-to-activate-and-temporarily-deactivate-Shield-plugin-Jk2Js"></a>
+<a id="how-to-activate-and-temporarily-deactivate-shield-plugin"></a>
 
-## **How to activate and temporarily deactivate Shield plugin**
+## **Turn off Shield's protection temporarily**
 
-Once installed, Shield is activated by default.
-
-If you want to keep the plugin activated, but temporarily disable all protection it provides, you can use Global Security Plugin Disable option. It's accessed from within the main sidebar menu > Configure > General > General Plugin Configuration > **Enable Shield Security PRO Protection** option.
-
-**Note**: This plugin contains various different security zones of protection for your site and you should choose which you need based on your own requirements. Why this? It’s simple: performance and optimization – there is no reason to automatically turn on features for people that don’t need it as each site and set of requirements is different.
-
-This [guide here](https://getshieldsecurity.com/getting-started-guide/) may be helpful for you to get started.
+To turn off all protection while keeping the plugin activated, go to **Configure > Shield > Advanced options** in the Shield sidebar and turn off **Enable Shield Security Protection**. With ShieldPRO, it's called **Enable Shield Security PRO Protection**. Select **Save changes**. Turn it back on the same way.
 
 <a id="Security-zones-sections--tools-and-their-purpose-fkiCl"></a>
 
 ## **Introduction to the Shield features and tools**
 
-Shield Security is composed of various different security zones, sections and tools and each one of them has a certain purpose.
-
 <a id="Sections-Wn3MQ"></a>
 
 ### Sections
 
--   [**Dashboard section**](/start-here/basics/find-your-way-around-the-dashboard/) \- your entire WordPress site security at a glance. It provides a real-time, in-depth analysis of your WordPress site to proactively identify threats to security and stability.
-    
-    Here you can also manage your [**ShieldPRO**](/start-here/shieldpro/) license.
-    
--   **Actions Queue** - take action on the critical issues such as scan results, vulnerabilities and malware.
--   [**General section**](/components/general-settings/shield-settings/) - general plugin settings that apply across the entire plugin operation.
+-   [**Dashboard**](/start-here/basics/find-your-way-around-the-dashboard/) - see issues that need your attention and recent security events, and manage your [**ShieldPRO**](/start-here/shieldpro/) license.
+-   **Actions Queue** - act on scan results, including vulnerabilities and malware.
+-   [**Shield settings**](/components/general-settings/shield-settings/) (Configure > Shield) - general settings that apply across the whole plugin.
 
 <a id="Security-Zones-FFDN-"></a>
 
 ### Security Zones
 
-Under the Shield main sidebar menu > Configure, you can setup the following security zones:
+In the Shield sidebar, open **Configure**, then use the tabs at the top of the page to set up:
 
--   [Security Admin system](/components/security-admin/security-admin-overview/) - add an additional WP admin layer to protect core WordPress settings.
--   [Firewall Zone](/components/firewall/firewall-overview/) - WAF that automatically blocks malicious HTTP requests and data sent to your site.
--   [Bots and IPs Blocking Zone](/components/ip-blocking/bots-and-ips-overview/) - detect malicious bots and visitors, and block them from accessing the site.
--   [Scans Zone](/components/scans/scans-overview/) - automatically detect & repair vulnerable and suspicious files, plugins and themes.
--   [Login Security Zone](/components/login-protection/login-security-overview/) - add protections to your WordPress login forms and protect user accounts with 2-Factor Authentication.
--   [Users Protection Zone](/components/users-and-sessions/user-protection-overview/) - control user sessions, duration, timeouts and account sharing.
--   [SPAM Blocking Zone](/components/comment-spam/spam-protection-overview/) - block Comment SPAM and Contact Form SPAM while retaining your privacy.
--   [HTTP Headers Protection Zone](/components/http-headers/headers-overview/) - control HTTP Security Headers.
+-   [Security Admins](/components/security-admin/security-admin-overview/) - set a PIN that administrators need to open Shield or change key WordPress settings.
+-   [Attacks > Firewall rules](/components/firewall/firewall-overview/) - a web application firewall (WAF) that automatically blocks malicious requests and data sent to your site.
+-   [Attacks > Bot signals and Automatic IP blocking](/components/ip-blocking/bots-and-ips-overview/) - detect malicious bots and visitors, and block them from accessing the site.
+-   [Scans](/components/scans/scans-overview/) - find changed WordPress core files and abandoned plugins. ShieldPRO also finds malware, known vulnerabilities, and changed plugin and theme files. You can [repair changed core files](/guides/scan-results/repair-core-files/) from the Actions Queue.
+-   [Login](/components/login-protection/login-security-overview/) - add protections to your WordPress login forms.
+-   [Users](/components/users-and-sessions/user-protection-overview/) - protect user accounts with 2-Factor Authentication, and control passwords, session duration and timeouts.
+-   [Spam](/components/comment-spam/spam-protection-overview/) - block comment and contact form spam. Most form plugins need ShieldPRO for this.
+-   [Hardening > Browser security headers](/components/http-headers/headers-overview/) - send HTTP headers that tell browsers how to handle your pages safely. Content Security Policy requires ShieldPRO.
 
 <a id="Tools-xB8kS"></a>
 
 ### Tools
 
-Under the Shield main sidebar menu > Investigate, you can use the following tools:
+In the Shield sidebar, open **Investigate** to use:
 
--   [**Bots & IP Rules**](/components/ip-blocking/investigate-ip-rules/) - view and manage IP rules (IP addresses) that block malicious visitors and bots.
--   [**WP Activity Log**](/components/logs/review-site-activity/) - track and monitor activity on your site by users, visitors and bots.
--   [**HTTP Request Log**](/components/logs/review-http-requests/) - view and explore details of HTTP requests made to your site.
--   [**Live HTTP Log**](/components/logs/live-traffic/) - view request logs as they reach your site in a real-time.
--   [**User Sessions**](/components/users-and-sessions/manage-active-sessions/) - view and manage details of current user sessions on the site.
-
-Investigate section can also be used for investigating users, IPs, assets, and live traffic.
+-   **Lookup** - find everything about one user, IP address, plugin or theme, or about WordPress core.
+-   <a id="How-to-analyse-and-manage-whitelisted--blacklisted-IPs-0rwFV"></a><a id="how-to-analyse-and-manage-whitelisted--blacklisted-ips"></a>[**Bots & IP Rules**](/components/ip-blocking/investigate-ip-rules/) - view and manage blocked and whitelisted IP addresses.
+-   <a id="How-to-monitor-your-site-activities--PDVFg"></a><a id="how-to-monitor-your-site-activities"></a>[**WP Activity Log**](/components/logs/review-site-activity/) - see what users, visitors and bots have done on your site, or look into why someone was blocked.
+-   <a id="How-to-monitor-your-site-traffic-0IYGB"></a><a id="how-to-monitor-your-site-traffic"></a>[**Web Request Log**](/components/logs/review-http-requests/) - view details of HTTP requests Shield recorded on your site.
+-   [**Live Traffic**](/components/logs/live-traffic/) - watch requests as they reach your site. ShieldPRO can record every request. Without it, you see only the requests Shield normally records.
+-   [**User Sessions**](/components/users-and-sessions/manage-active-sessions/) - view and manage current user sessions on the site.
 
 <a id="Other-configuration-sections--reports-G79rY"></a>
 
 ### Additional Shield features
 
-Under the Shield main sidebar menu > Configure, you can use the following features:
+When **Configure** is open, the Shield sidebar also lists:
 
--   [**Custom Rules Builder**](/components/custom-rules/) - view, edit and remove custom security rules.
--   [**Site Lockdown**](/components/tools/site-lockdown/) - block all access to the site except from IPs on the bypass/white list.
--   **Import/Export** - quickly setup your site by importing from another site or a backup.
--   **White Label** - rename and re-brand the Shield plugin for your client site installations.
--   **Hide Login** - hide the WordPress Login and Admin areas.
--   [**Third Party Integrations**](/components/integrations/) - Shield automatically integrates with 3rd party plugins including MainWP. Protects your user and contact forms from automatic bots.
--   [**Setup Guide**](/start-here/basics/open-the-guided-setup-wizard/) - walks you through the Security Profiles and other options to get started.
--   [**Debug Info**](/components/tools/open-debug-info/) - assess the state of the plugin and view various configuration information for your site.
+-   [**Custom Rules Manager**](/components/custom-rules/) (ShieldPRO) - view, edit and remove custom security rules.
+-   [**Site Lockdown**](/components/tools/site-lockdown/) (ShieldPRO) - block all access to the site except from IPs on the bypass/white list.
+-   [**Import / Export**](/guides/import-export/) (ShieldPRO) - set up your site by importing settings from another site or a backup.
+-   <a id="White-Label-ooBLO"></a><a id="white-label"></a>[**White Label**](/components/tools/set-up-white-labelling/) (ShieldPRO) - rename and re-brand Shield on your client sites.
+-   [**Hide Login**](/components/login-protection/hide-the-login-page/) - move the login page to an address you choose, and hide the admin area from anyone who isn't signed in.
+-   [**Integrations**](/components/integrations/) (ShieldPRO) - connect Shield to MainWP, or let Shield turn on its bot and spam checks automatically when it finds a supported 3rd party plugin on your site.
+-   [**Setup Guide**](/start-here/basics/open-the-guided-setup-wizard/) - walks you through choosing a protection level and other options to get started.
+-   [**Debug Info**](/components/tools/open-debug-info/) - check the plugin's state and your site's configuration.
 
 <a id="Reports-1zCZ7"></a>
 
 ### Reports
 
-Here you can review security reports, manage delivery settings, and chart security trends.
-
-Read more about this [here](/components/reports/).
+In the Shield sidebar, open **Reports** to review security reports, manage delivery settings, and chart security trends. Read more about [security reports and alerts](/components/reports/).
 
 <a id="ShieldBACKUPS-1Xvx8"></a>
 
 ## **ShieldBACKUPS**
 
-ShieldBACKUPS is a WordPress site backup solution that provides critical disaster recovery for all sites running [Shield Security PRO](https://getshieldsecurity.com/backups/) (Plus plan).
-
-To get started with ShieldBACKUPS, you can use [helpdesk documentation here](/components/shieldbackups/).
+[ShieldBACKUPS](https://getshieldsecurity.com/backups/) makes automatic, off-site backups of your WordPress files and database, so you can recover your site after a disaster. It needs ShieldPRO on the Plus plan. See the [ShieldBACKUPS guides](/components/shieldbackups/) to get started.
 
 <a id="Security-Admin-PIN-TzR9J"></a>
 
 ## **Security Admin PIN**
 
-[Security Admin system](https://getshieldsecurity.com/blog/shield-wordpress-security-plugin-part-2-security-admin/) is a critical component to the WordPress Shield Security plugin. When this system is turned on, you limit access to whole Shield plugin. Only administrators that know the authentication PIN will have access.
+Security Admin uses a separate PIN to protect Shield from other administrators. It's off until you [set a PIN](/components/security-admin/turn-security-admin-on-or-off/).
 
-If you leave Security Admin PIN field empty, no changes will be made to the key, but if you put anything in this option, it will be saved as the authentication PIN and will be used for future Security Admin session.
+Once it's on, administrators need the PIN to open Shield or change key WordPress settings, unless they're listed as a [persistent Security Admin](/components/security-admin/persistent-security-admins/) (ShieldPRO) or connect from a whitelisted IP address.
 
-**Note**: The Security Admin system can’t be enabled with an empty authentication PIN. Otherwise, the option will be switched off automatically.
+**Important**: If you forget the PIN, you could lock yourself out of Shield. If that happens, [recover your Security Admin PIN](/guides/regain-access/recover-a-forgotten-security-admin-pin/).
 
-If you forget your Security Admin PIN, you could potentially lock yourself out from using this plugin. If that happens, please [follow this help article here](/guides/regain-access/recover-a-forgotten-security-admin-pin/).
+To change the PIN, go to **Configure > Security Admins > Security Admin**, then enter and confirm a new one. Leaving the PIN fields empty keeps the current PIN. To switch Security Admin off, [use **Disable Security Admin**](/components/security-admin/disable-a-known-pin/).
+
+For more background, read [our blog article about Security Admin](https://getshieldsecurity.com/blog/shield-wordpress-security-plugin-part-2-security-admin/).
 
 <a id="How-to-use-silentCAPTCHA-AntiBot-system-to-detect-Bots-GUIiG"></a>
+<a id="how-to-use-silentcaptcha-antibot-system-to-detect-bots"></a>
 
-## **How to use silentCAPTCHA AntiBot system to detect Bots**
+## **What is silentCAPTCHA?**
 
-[silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) is ShieldPRO's exclusive bot-detection technology that removes the needs for CAPTCHA and other challenges.
+[silentCAPTCHA](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/) is Shield's own bot-detection technology. It tells bad bots apart from people and good bots, without interrupting visitors with a CAPTCHA or other challenge.
 
-It distinguishes bad bots from all your other “good” traffic (humans + good bots) without user interruptions.
-
-<a id="How-to-monitor-your-site-activities--PDVFg"></a>
-
-## **How to monitor your site activities**
-
-If you want to monitor your site activities (or if you are blocked and you want to find out why) the [WP Activity Log  Viewer](/components/logs/review-site-activity/) is the best solution for you. It will let you see exactly what has been happening on your site so you can easily look back on events and analyse what happened and what may have gone wrong. 
-
-<a id="How-to-monitor-your-site-traffic-0IYGB"></a>
-
-## **How to monitor your site traffic**
-
-To monitor, view and explore details of HTTP requests made to your site, you can use [HTTP Request Log Viewer](/components/logs/review-http-requests/), including a [Live HTTP Log](/components/logs/live-traffic/).
-
-<a id="How-to-analyse-and-manage-whitelisted--blacklisted-IPs-0rwFV"></a>
-
-## **How to analyse and manage whitelisted & blacklisted IPs**
-
-To do this, you can use Bots & IP Rules and Analysis tool [detailed here.](/components/ip-blocking/investigate-ip-rules/)
+The free version can protect WordPress's own login, registration, lost password and comment forms. By default, it checks only the login form. ShieldPRO can also protect many 3rd party contact, login and registration forms.
 
 <a id="What-is-the-Shield-Security-plugin-badge-kewoD"></a>
 
 ## **What is the Shield Security plugin badge?**
 
-This is a completely 100% optional plugin option and it does not come enabled on your site by default. It is a means of promoting the Shield Security plugin to visitors who may not be using a WordPress security plugin.
-
-You can simply [enable this option](/components/general-settings/plugin-badge/) and it will place a small badge on the bottom-left of your website. This badge contains the logo of the plugin along with a link to further information. 
-
-<a id="What-is-the-Shield-Guided-Setup-Wizard-KsiDg"></a>
-
-## **What is the Shield Guided Setup Wizard?**
-
-Shield Security does a lot, so it can be hard to know where to begin.
-
-This [Setup Guide](/start-here/basics/open-the-guided-setup-wizard/) will walk you through some of Shield's key features to help you get up and running by applying ready-made security profiles.
-
-<a id="White-Label-ooBLO"></a>
-
-## **White Label**
-
-[White Label system](/components/tools/set-up-white-labelling/) provides you the ability to rename and re-brand the Shield plugin for your client site installations. With this system, you can **own your own brand**.
-
-It's easy to use and it meets the needs of the small and larger organization. 
+The badge is an optional way to promote Shield to your visitors. It's off by default. If you [turn on the plugin badge](/components/general-settings/plugin-badge/), a small badge with the Shield logo and a link to further information appears in the bottom-left corner of your website.
 
 <a id="What-is-the-ShieldPRO-enBKP"></a>
 
 ## **What is the ShieldPRO?**
 
-ShieldPRO takes an already established WordPress Shield Security plugin to the level required by businesses and professionals to get the job done better and faster. It optimises your workflow making it easier to implement security across all the sites that you manage.
+ShieldPRO adds features for businesses and professionals, and makes it easier to manage security across all your sites. [Compare the free version and ShieldPRO](/start-here/shieldpro/compare-shieldpro-features/) to see the extra features.
 
-To find out what the extra features for ShieldPRO are, read the article [here](/start-here/shieldpro/compare-shieldpro-features/).
+To read more or buy ShieldPRO, [visit the Shield Security website](https://getshieldsecurity.com/).
 
-**Note**: If you'd like to read more about ShieldPRO and how to purchase, please [follow this link here](https://getshieldsecurity.com/).
+<a id="bottom-line"></a>
 
-### **Bottom Line**
+## **Get help and keep in touch**
 
-Shield is our answer to WordPress security management. We built it to solve a few key issues we found with WordPress security and existing WordPress security plugins, namely:
-
--   Ease of use (or lack thereof)
--   WordPress and web hosting compatibility (or lack thereof)
--   Effectiveness combined with simplicity (or lack thereof)
-
-In this article, we have covered the most important things you should know about Shield Security plugin. But, we also recommend you to
-
--   [visit us at WordPress.org](https://wordpress.org/support/plugin/wp-simple-firewall/)
--   [visit our Blog](https://getshieldsecurity.com/blog/)
--   [check our Helpdesk Solution Center](/)  
--   [join our Shield Security Facebook group](https://www.facebook.com/groups/2057733247774642/)
-
-In case you want to know what other users say about Shield, [please follow this link](https://wordpress.org/support/plugin/wp-simple-firewall/reviews/).
-
-Or, if you are a ShieldPRO member and you need help, please [see here how to contact us](/start-here/getting-help/contact-shieldpro-support/).
+-   [Help Center](/) - search all our guides.
+-   [ShieldPRO support](/start-here/getting-help/contact-shieldpro-support/) - contact us for help if you're a ShieldPRO member.
+-   [WordPress.org support forum](https://wordpress.org/support/plugin/wp-simple-firewall/) - ask for help with the free version.
+-   [Shield Security Facebook group](https://www.facebook.com/groups/2057733247774642/) - join other Shield users.
+-   [Shield blog](https://getshieldsecurity.com/blog/) - read news and articles.
+-   [User reviews](https://wordpress.org/support/plugin/wp-simple-firewall/reviews/) - see what other users say about Shield.

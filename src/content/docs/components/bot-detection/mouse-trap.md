@@ -2,48 +2,39 @@
 title: "Mouse Trap"
 ---
 
-How can you tell if a visitor to your site is real, or if it's a bot?
+Shield's Mouse Trap catches bad bots with a bit of “cheese”: a fake, invisible link in the footer of your site's pages. The setting that turns it on is called **Link Cheese**.
 
-Sometimes it's difficult, if not impossible, because they're so good at disguising themselves.
-
-But bots are robots... they're automated scripts. And because of this we can use their own limited behaviour to spot them.
-
-ShieldPRO has a Mouse Trap feature for detecting bad bots. This feature is one of a few other bot detection signals which we discuss in [more detail here](https://getshieldsecurity.com/blog/bot-signals/).
-
-The Mouse Trap works by leaving a bit of “cheese” in the form a link that alerts Shield to a bad bot whenever it’s been accessed.
+Shield also adds a rule to the _robots.txt_ that WordPress generates for your site, telling bots not to visit the fake link. Well-behaved bots obey it, so a bot that follows the link is probably a bad one.
 
 <a id="How-to-capture-bad-bots-LWzyd"></a>
 
 ## How to capture bad bots with Mouse Trap?
 
-To capture bad bots is a simple matter of switching on the Link Cheese option under the Shield main sidebar menu > Configure > Attacks > Bot ASignals. and Shield will take care of the rest. When enabled Shield Security will:
+Before you start, check your WordPress folder for a _robots.txt_ file. If WordPress is in a subdirectory that isn't part of your site's address, check the folder above too. For example, do this if WordPress is in a folder called _wp_, but your site's address is _example.com_, not _example.com/wp_.
 
--   automatically update your _robots.txt_ file to indicate the virtual links that are not to be indexed.
--   automatically include an invisible, fake link at the footer of all pages on your site. This is the cheese to tempt the bad bots.
+Shield doesn't edit a real _robots.txt_ file, and the whole Mouse Trap stays off while one exists. To use the Mouse Trap, remove the file. If your site needs the rules in that file, leave Link Cheese **Disabled**.
 
-[![The Link Cheese bot signal increments the offense counter when a bot follows a decoy link.](/downloads/f8a161bb2dd97e4df04e.jpg)](/downloads/f8a161bb2dd97e4df04e.jpg)
+Go to **Shield → Configure → Attacks → Bot signals**. Move the **Link Cheese** slider to **Activity Log Only**, which we recommend starting with, or another of the [responses explained below](#Options-for-handling-bots-that-nibble-on-the-link-cheese--dATU). Then click **Save changes**.
 
-Access to Link Cheese option
+[![Bot signals settings with the Link Cheese slider showing Increment Offense Counter.](/downloads/f8a161bb2dd97e4df04e.jpg)](/downloads/f8a161bb2dd97e4df04e.jpg)
+
+The image shows **Increment Offense Counter**, but the default is **Disabled**.
+
+To check that it's on, add _/?robots=1_ to your site's address and open it in a browser. If you see the line `# SHIELD::START`, the Mouse Trap is on. If you don't see it, check that you saved the setting and that there's no _robots.txt_ file.
 
 <a id="Options-for-handling-bots-that-nibble-on-the-link-cheese--dATU"></a>
 
 ### Options for handling bots that nibble on the link cheese
 
-There are 4 options for dealing with any bots that access the fake link in the Mouse Trap:
+Each of these options records the visit in the [WP Activity Log](/components/logs/review-site-activity/) as “Link cheese access detected”.
 
-1.  Log the event in the [WP Activity Log](/components/logs/review-site-activity/)
-2.  Increment the offense counter for that IP
-3.  Double offense counter for that IP
-4.  Immediately block the IP address
+1.  **Activity Log Only** - only records the visit
+2.  **Increment Offense Counter** - adds 1 offense for that IP. Shield blocks the IP when its offenses reach your [Offense Limit](/components/ip-blocking/offence-limit/)
+3.  **Double-Increment Offense Counter** - adds 2 offenses for that IP
+4.  **Immediate IP Block** - blocks the IP address the first time, without waiting for it to reach the limit
 
-[Read more about this here.](/components/bot-detection/probing-bots/)
+Link Cheese only adds offenses or blocks IP addresses while [automatic IP blocking](/components/ip-blocking/automatic-ip-blocking/) is on, which it is by default.
 
-**Note**: How your site responds is entirely up to you. To err on the side of caution we recommend option #1. But if your patience is a little thin for bad bots, choose the option #2 and immediately block them from further probing.
+If you start with option 1, check the Activity Log to make sure genuine visitors aren't being caught, then move to option 2 or 3. Once you're sure the Mouse Trap works well for your site, you can choose option 4.
 
-We definitely advocate a more lenient approach in the beginning. Test this feature on your site by assigning black marks against and IP address several times before outright blocking it. In this way you can be sure the feature works well for your site before firming up your protection and instantly blocking offenders.
-
-Each link cheese access detected will be recorded with the [WP Activity Log](/components/logs/review-site-activity/).
-
-To learn more about the Mouse Trap feature, [read this blog article here](https://getshieldsecurity.com/blog/mouse-trap-bad-bots-shield-security-pro/).
-
-> **Note**: ShieldPRO is required for the Mouse Trap feature. To find out what the extra ShieldPRO features are and how to purchase, please [follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
+Link Cheese is one of several [bot signals you can configure](/components/bot-detection/common-bot-behaviours/).

@@ -1,69 +1,56 @@
 ---
-title: "Fake crawlers and empty user agents"
+title: "Fake web crawlers"
 ---
 
-Bots can be categorised into good bots or bad bots.
+Shield's **Fake Web Crawler** [bot signal](https://getshieldsecurity.com/blog/bot-signals/) detects visitors that claim to be a known crawler, such as Googlebot, when Shield can't confirm that they are. By default, Shield logs them without adding an offense. You can also choose to count them as [offenses](/components/ip-blocking/offence-limit/) or block them.
 
-Good bots are beneficial to all online businesses. They help in creating the required visibility of the sites on the internet, and also help these businesses achieve an online authority.
-
-When you search for a site or phrases related to the site's products or services, you get relevant results listed on the search page. This is made possible with the help of search engine spiders/bots, or crawler bots.
-
-Good bots are regulated. There's a specific pattern to these types of 'regulated' bots and you also get the option to tweak the crawler activity on your site.
-
-These bots help in improving the website’s SEO.
-
-Bad bots don’t play by the rules. They're illegitimate and have a definitive ‘malicious’ pattern and are mostly unregulated. Imagine thousands of page visits originating from a single IP address within a very short span of time. This activity stresses your web servers, and chokes the available bandwidth. This directly impacts those genuine users on your site, trying to access a product or service.
+Genuine crawlers, such as Google's and Bing's, help people find your site in search results. Bad bots pretend to be one of them so that you'll let them in.
 
 <a id="What-is-Fake-Web-Crawler-signal-BVPQ5"></a>
 
 ### What is Fake Web Crawler signal?
 
-Picture the Google web crawler for a moment – the bot that scans your website for search engine results. How do we know that this particular bot is an official Google bot? Because it tells us it is, through the User Agent ID.
+Browsers and crawlers identify themselves to your site with a piece of text called a user agent. The user agent of Google's search crawler contains "Googlebot". But any bot can send the same text, so it doesn't prove that the visitor is really Google's crawler.
 
-When browsing to a web page, your browser will send along a piece of text that gives the web server details of the browser you’re using. For example, that it’s Google Chrome, the version is 73.0.3686, it’s 64-bit, etc. This is the User Agent ID.
+To find out, Shield checks whether the visitor's IP address is in the IP ranges that the crawler's owner publishes, or uses DNS to check that the address belongs to them.
 
-The Google web crawler does the same thing, and it usually has the text ‘Googlebot‘ in there somewhere, or something similar.
+Unless your web host prevents the DNS check (see the **Note** below), Shield treats the visitor as a fake crawler if neither confirms it. That's a strong sign of a bad bot, but it isn't proof:
 
-But what’s to stop all bots throwing in Googlebot into its User Agent string and making us think it’s a Google web crawler?
+-   A genuine crawler can be mistaken for a fake one if DNS doesn't answer, because Shield counts that as unconfirmed.
+-   A person whose browser is set to identify itself as Googlebot also triggers the signal.
 
-Absolutely nothing, of course. And they do.
-
-What can we do about that? Well it turns out there are ways to confirm whether a bot is really a Google bot, or not. Shield Security has been doing this for a long time already.
-
-And because we can confirm whether a bot is real-Google or fake-Google, we can now use this as a ‘bad bot’ signal. We can confidently state that a fake-Google user agent is a bad bot, masquerading as a good one.
-
-<a id="What-is-Empty-User-Agents-signal-oV3rm"></a>
-
-### What is Empty User Agents signal?
-
-We discussed what User Agents are, above. All normal traffic by people have user agents. But some bots can be sloppy and neglect to include a user agent into their requests. This suggests that perhaps they’re bot.
-
-Care needs to be taken with this setting as not all webhosts are properly configured to populate the user agent request value in PHP. This can make it appear that there’s no User Agent sent with a request, when there is. You’ll need to test this on your hosting platform to ensure that you can use this signal.
-
-[Read more about Bot Signals here.](https://getshieldsecurity.com/blog/bot-signals/)
+Shield doesn't check logged-in users or [whitelisted IPs](/components/ip-blocking/scope-of-ip-exceptions/) for this signal.
 
 <a id="How-to-detect-fake-search-engine-crawlers-and-requests-with-empty-user-xVKz5"></a>
 
-## How to detect fake search engine crawlers and requests with empty user agents
+<a id="how-to-detect-fake-search-engine-crawlers-and-requests-with-empty-user-agents"></a>
 
-Shield uses the above explained "bot signals" to detect characteristics and behavior commonly associated with illegitimate bots. So, based on that, Shield can
+## How to detect fake web crawlers
 
--   Detect fake search engine crawlers
--   Detect requests with empty user agents
+We suggest starting with **Activity Log Only**, the default, because blocking a genuine crawler could stop a search engine from reading your site. Before choosing a stronger response, check that genuine visitors aren't being caught:
 
-To access these options, you may go to the Shield main sidebar menu > Configure > Attacks > **Bot Signals**.
+1.  Go to **Shield → Investigate → WP Activity Log** and look for "Fake Web Crawler detected".
+2.  Click an entry's IP address to open the [Investigate IP panel](/components/ip-blocking/investigate-ip-rules/#ip-investigate-dialog).
+3.  Click **Query IP Whois** to see who owns the address.
 
-Here you can configure "Fake Web Crawler" and "Empty User Agents" bot signals independently from each other and decide how you want Shield to respond.
+If an address belongs to a crawler's owner or someone you know, or you can't tell, stay on **Activity Log Only**. Otherwise, you can choose a stronger response. We suggest an offense option rather than **Immediate IP Block**, which could block a genuine crawler after a single mistaken detection.
 
-[![Bot signals settings for fake web crawlers and requests with empty user agents.](/downloads/25bd8a4465b8a8b55fe9.jpg)](/downloads/25bd8a4465b8a8b55fe9.jpg)
+To change the response, go to **Shield → Configure → Attacks → Bot signals**. Move the **Fake Web Crawler** slider to one of the responses explained below, then click **Save changes**.
 
-Access to Fake Web Crawler and Empty User Agents options
+[![Bot signals settings under Configure > Attacks, with the Fake Web Crawler slider at Activity Log Only.](/downloads/6cdddb684a7439501fff.png)](/downloads/6cdddb684a7439501fff.png)
 
-You’ll have 4 options to choose from:
+-   **Disabled**. Shield doesn't detect or log this signal.
+-   **Activity Log Only**. Shield records the signal in the [WP Activity Log](/components/logs/review-site-activity/) without adding an offense.
+-   **Increment Offense Counter**. Adds 1 offense to the visitor's IP address. When its offenses reach your [Offense Limit](/components/ip-blocking/offence-limit/), Shield blocks the address from your site.
+-   **Double-Increment Offense Counter**. Adds 2 offenses, so the address reaches the limit sooner.
+-   **Immediate IP Block**. Blocks the IP address the first time, without waiting for it to reach the limit.
 
--   **Activity Log Only**. This option lets you see the activity of these bots on the Activity Log before applying any offenses or blocks to offenders. It’ll let you test-drive the signal before making it take effect.
--   **Increment Offense (by 1)**. This option puts another black mark against an IP. As always with the offense system, once the limit is reached for an IP address, it is blocked from accessing the site.
--   **Double Offense (by 2)**. We’ve added the ability to give weight to certain behaviours. By allowing the offense counter to increment by 2, the IP will reach the limit more quickly, and be blocked sooner.
--   **Immediate block**. If you decide that a particular signal on your site is severe enough, you can have Shield immediately mark that IP as blocked.
+The signal only adds offenses or blocks IP addresses while [automatic IP blocking](/components/ip-blocking/automatic-ip-blocking/) is on, which it is by default. These blocks are temporary and [expire automatically](/components/ip-blocking/block-expiry/).
 
-You can see the all activities about these bots in your activity log.
+**Note**: Some web hosts disable the PHP functions that Shield needs for DNS checks. Shield then skips the DNS check and doesn't treat the visitor as fake, so some fake crawlers aren't logged or blocked. If this affects your site, you'll see a message in Bot signals that starts "Fake crawler detection is limited for". Ask your host to enable the functions it names.
+
+<a id="What-is-Empty-User-Agents-signal-oV3rm"></a>
+
+## What is Empty User Agents signal?
+
+This setting detected requests that don't include a user agent. It's no longer in Shield, and Shield doesn't check for these requests any more.

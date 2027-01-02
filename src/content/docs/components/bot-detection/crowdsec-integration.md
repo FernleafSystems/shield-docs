@@ -2,72 +2,59 @@
 title: "CrowdSec integration"
 ---
 
-[CrowdSec](https://www.crowdsec.net/) is a global, open-sourced initiative created to combat the threat of malicious machines and bots. It gives us a head-start against malicious bots and lets us block IPs before our Shield plugin needs to perform any assessments.
+Shield blocks visitors whose IP addresses are on [CrowdSec](https://www.crowdsec.net/)'s community blocklist of known malicious IPs. It also [reports suspicious activity, including visitors' IP addresses, to CrowdSec](#what-your-site-shares).
 
-There are 2 options available:
-
--   Under Configure > Attacks > CrowdSec > **CrowdSec IP Blocking** - how to handle requests from IPs found on CrowdSec blocklist
--   Under Configure > Attacks > Advanced options > [**CrowdSec Enroll ID**](/components/bot-detection/crowdsec-enrolment-id/) - CrowdSec instance enroll ID 
-
-[![CrowdSec settings under Attacks show the blocking option that allows automatic unblocking.](/downloads/c915afd77772f504fbf1.jpg)](/downloads/c915afd77772f504fbf1.jpg)
-
-Access to CrowdSec integration options
+The integration is on by default on both the free version and ShieldPRO, and you don't need a CrowdSec account. To view security data from your sites in one place, you can link them to a free CrowdSec Console account. Add your [**CrowdSec Enroll ID**](/components/bot-detection/crowdsec-enrolment-id/) under **Shield → Configure → Attacks → Advanced options**.
 
 <a id="CrowdSec-IP-Blocking-option-U7ZJ7"></a>
 
 ### CrowdSec IP Blocking option
 
-Under **CrowdSec IP Blocking,** you can configure how Shield should block requests from IP addresses found on CrowdSec's list of malicious IP addresses.
+Go to **Shield → Configure → Attacks → CrowdSec**. Open **Advanced options** only if you're adding an Enroll ID.
 
-You may choose to
+[![CrowdSec settings under Attacks, with Block Request With Ability To Auto-Unblock selected for CrowdSec IP Blocking.](/downloads/c915afd77772f504fbf1.jpg)](/downloads/c915afd77772f504fbf1.jpg)
 
-1.  Block request with the ability for visitors to auto-unblock
+1.  **Block Request With Ability To Auto-Unblock** (the default)
     
-    **Note**: The auto-unblock here is CrowdSec's option and only applies if that IP is blocked because it's on the CrowdSec list.
+    Visitors can unblock their own IP address from the block page. CrowdSec updates then leave that IP unblocked until the original block was due to expire, or until CrowdSec takes the IP off its list. If CrowdSec lists the IP after that, the next update can block it again.
     
-2.  Block request with no ability to auto-unblock
-3.  Disable CrowdSec entirely
+    **Note**: This only applies to CrowdSec blocks. Shield's own automatic blocks have a [separate auto-unblock option](/components/ip-blocking/visitor-self-unblocking/).
 
-To provide the greatest flexibility for your visitors in the case of false positives, select the option to block but with the ability for visitors to automatically unblock themselves.
+2.  **Block Request** - visitors can't unblock themselves
+3.  **Disabled** - turns CrowdSec off entirely
 
-**Important**: If you select #1 or 2, Shield will download a list of IPs from CrowdSec and store it on the site. If you select to disable CrowdSec, no downloads will be possible. 
+We recommend the default, so that genuine visitors blocked by mistake can unblock themselves.
 
-There is also a [CrowdSec Instance Enroll ID option](/components/bot-detection/crowdsec-enrolment-id/).
+**Important**: Shield reports activity to CrowdSec with either blocking option. Selecting **Disabled** stops both the blocking and the reporting, and deletes the CrowdSec rules already on your site. If you turn CrowdSec back on, its list returns with the next update, which can take about a week on the free version.
 
-The activities related to CrowdSec will be logged in your [WP Activity Log](/components/logs/review-site-activity/).
+Your [WP Activity Log](/components/logs/review-site-activity/) records requests blocked by CrowdSec rules and visitors who unblock themselves.
 
 <a id="How-does-CrowdSec-integration-work-21bAA"></a>
 
 ## How does CrowdSec integration work?
 
-With the CrowdSec integration enabled, Shield continues to track malicious visitors and then shares this information with CrowdSec, which ultimately then shares the data with other WordPress sites.
+### What your site shares
 
-This is similar to our [ShieldNET’s IP Intelligence system](https://getshieldsecurity.com/blog/shieldnet-wordpress-network-threat-intelligence/).
+When a visitor triggers one of Shield's defenses, such as with a failed login, a request the firewall blocks or a spam comment, Shield reports it to CrowdSec, usually within minutes. It also reports visits to pages that don't exist (404s), unless [**404 Detect**](/components/bot-detection/probing-bots/) is set to **Disabled**. The report includes the visitor's IP address, the type of activity, when it happened and details of the request, such as the path and browser user agent.
 
-To explain how it works in practice, we'll use an example. Let's say we configured it to block request with the ability for visitors to auto-unblock.
+A staging site normally shares activity and blocks listed IPs too. To stop both, set **CrowdSec IP Blocking** to **Disabled** on that site.
 
-Shield will download a list of IPs from the CrowdSec's community IP reputation database and store it on the site. 
+### How Shield uses CrowdSec's list
 
-CrowdSec downloads the latest IPs once per day for premium, and once per week for free.
+Shield downloads a list of IPs from CrowdSec's community IP reputation database and stores it on the site. It updates the list about once a week on the free version, and about every 2 hours with ShieldPRO. Exact times vary because updates rely on WordPress's scheduled tasks.
 
-Shield doesn't add it to its own block list, it stores a separate list called "CrowdSec".
+You can review these IPs under **Shield → Investigate → IP Rules**. Set the **Type** filter to **CrowdSec**.
 
-You can review them under Investigate > **IP Rules table**.
+A listed IP is blocked even if it has never visited your site before. [Whitelisted IPs](/components/ip-blocking/investigate-ip-rules/#How-to-reviewmanage-whitelisted-IPs-4tusD) aren't blocked.
 
-These IPs are blocked immediately, without having ever seen them before.
+CrowdSec's data sets when each block expires, and the table shows this under **Status**. Shield also removes a block sooner if an update says the IP is no longer on the list.
 
-So, CrowdSec doesn't do any checking of Shield's IPs. It gives us a list of IPs it thinks Shield should also block. 
+To [investigate an IP](/components/ip-blocking/investigate-ip-rules/), click it in the table.
 
-If the IP from the "CrowdSec" list is detected visiting that site, it's blocked.
+For background on why Shield uses CrowdSec, read our [2022 partnership announcement](https://getshieldsecurity.com/blog/crowdsec-partnership/).
 
-IP listed in the "CrowdSec" list expires at 7 days, or if CrowdSec data says specifically when to expire them.
+**Recommendation**: Leave these IPs blocked until they expire.
 
-This auto expiration timeout is from CrowdSec itself. 
+### If a genuine visitor is blocked
 
-You can analyse an IP by using [IP Management and Analysis tool](/components/ip-blocking/investigate-ip-rules/) directly from within Investigate IP dialog. Just click an IP you want and it'll open up for you.
-
-**Recommendation**: Best is not taking any action, just leave these potentially malicious IPs till they expire from the block list. In this way they'll not have a chance to even reach out your site.
-
-For more information about CrowdSec integration in ShieldPRO, [read this blog article here](https://getshieldsecurity.com/blog/crowdsec-partnership/). 
-
-> **Note**: ShieldPRO is required for CrowdSec integration. To find out what the extra ShieldPRO features are and how to purchase, please [follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
+[Unblock the IP](/components/ip-blocking/investigate-ip-rules/#How-to-remove-your-IP-from-the-blocklistblacklist-lrJOd). Unlike when visitors unblock themselves, the next update can block it again if CrowdSec still lists it. To prevent that, [whitelist it](/components/ip-blocking/investigate-ip-rules/#How-to-add-IP-to-the-bypasswhitelist-WS8Xt), but only if you trust it, because this also lifts Shield's other restrictions.

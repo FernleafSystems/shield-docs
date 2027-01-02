@@ -2,54 +2,51 @@
 title: "White label options"
 ---
 
-White Label for the Shield Security plugin gives you the ability to rename and re-brand the Shield plugin for your client site installations. With White Label, you can **own your own brand**.
+White Label lets you rename and re-brand the Shield Security plugin on your clients' sites.
 
-**Important**: Before you start using White Label, please ensure that [White Label system is enabled](/components/tools/set-up-white-labelling/).
+White Label requires ShieldPRO. For the full steps to turn it on and check the result, see [Set up white labelling](/components/tools/set-up-white-labelling/).
 
 <a id="White-Label-Options-Explained-brVmY"></a>
 
 ## White Label Options Explained
 
-White Label is accessible from within the main sidebar menu > Configure > White Label.
+In **Configure → White Label**, fill in the options below first, so that placeholder details don't appear on your site. Then turn on **Enable: White Label** and select **Save Settings**.
 
-To activate it, you'll need to enable "Enable: White Label" option.
+Some fields start with Shield's own details or a placeholder such as "Example Company Name". Replace any you don't want people to see. If you leave the Company Name, Description or an image field empty, Shield's own is used.
 
-There are several White Label options and we're going to explain each one of them, along with examples.
+The page previews the WordPress menu, the plugins list and the two-factor login page as you type. The live login page shows your logo only if you use the [Custom Shield MFA Page](#Option-Dashboard-and-2FA-Login-Logo-URL--zLLvp).
+
+The preview doesn't show emails, the [plugin badge](/components/general-settings/plugin-badge/) (an optional badge on your public pages) or block pages (shown to visitors Shield blocks). Check those separately.
+
+For each image, enter its full URL, starting with `https://`, and make sure it's publicly accessible. Shield may not warn you about a wrong address, so check that the image appears after you save.
+
+White Label applies to everyone who uses the site, including [Security Admins](/components/security-admin/security-admin-overview/). Some text inside the plugin's own pages still says "Shield", and feature names such as silentCAPTCHA don't change.
 
 <a id="Custom-Plugin-Badge-Ijb6h"></a>
 
 ### Custom Plugin Badge Logo
 
-You can replace the [plugin badge](/components/general-settings/plugin-badge/) with your White Label settings by setting your own plugin logo, name and site URL, so when your site visitor/user clicks the home link for this plugin, they’ll be directed to your specified URL.
+If you show the [plugin badge](/components/general-settings/plugin-badge/) on your site, it uses these White Label options:
 
-Example, if you want to replace the following on the plugin badge
+-   **Plugin Name** - the name on the badge.
+-   **Home URL** - where visitors go when they click the badge.
+-   **Plugin Badge Logo** - the logo on the badge. It should measure 128px x 128px.
 
--   plugin name
--   home URL
--   plugin badge (logo) - option "Plugin Badge Logo", should measure 128px x 128px.
-
-... ensure that you have set your custom plugin name, site home URL, and plugin badge logo
+The floating badge shows only the logo until a visitor hovers over it.
 
 [![Protected by Shield Security PRO badge in the lower-left corner of a photo gallery.](/downloads/14a951c7a9840a7d118b.jpg)](/downloads/14a951c7a9840a7d118b.jpg)
 
-Example: Dark style Plugin Badge frontend
+Example: Dark style badge with Shield's original branding
 
-**Further Plugin Badge Customisation** (using filter)
+**Further Plugin Badge Customisation**
 
-You may use a WordPress filter to make fine adjustments to settings and styles of the plugin badge:
+You can adjust the badge's text and styles with custom PHP code. See [Adjust the plugin badge](/guides/developer-guides/adjust-the-plugin-badge/) for the available filters and a full code example. There's also an [older example on GitHub](https://gist.github.com/paulgoodchild/a5e39497a14cbfe90b76ff1860ec5a16), which uses a deprecated filter name.
 
-[https://gist.github.com/paulgoodchild/a5e39497a14cbfe90b76ff1860ec5a16](https://gist.github.com/paulgoodchild/a5e39497a14cbfe90b76ff1860ec5a16)
-
-You can customise
-
--   plugin name and text
--   badge background 
-
-**Example**: Filter (customise plugin name, text & background)
+**Example**: Code to change the badge text and background. The screenshot shows the deprecated filter name, so use the one in the guide above.
 
 [![A theme code example changes the wording and background color of the Shield badge.](/downloads/d30cd99a8cf890836847.png)](/downloads/d30cd99a8cf890836847.png)
 
-**Example**: Plugin name, text & yellow background
+**Example**: Custom text & yellow background, on an older badge design. This background colour works with the Light badge style, but not with Dark.
 
 [![Yellow site protection badge with a custom icon and message](/downloads/aa3a3bb59002f1c2b2be.png)](/downloads/aa3a3bb59002f1c2b2be.png)
 
@@ -57,51 +54,33 @@ You can customise
 
 ### Option: Plugin Name
 
-The Shield plugin name displayed on the plugin pages will be renamed.
+This name replaces "Shield Security" in places such as the WordPress Plugins page, the admin toolbar and the plugin's own search box.
 
 [![A custom plugin name appears in the WordPress toolbar and the dashboard search box.](/downloads/fce87d1d9b960a56521d.jpg)](/downloads/fce87d1d9b960a56521d.jpg)
 
-Examples: Plugin name
-
 [![Installed Plugins showing the custom plugin name, description and company.](/downloads/073fd59a4ec7bf14b83d.png)](/downloads/073fd59a4ec7bf14b83d.png)
 
-Also, any emails sent out to users will display your custom plugin name in place of “Shield” (i.e. 2FA login verification, user/admin login notification, site reports...).
+Emails from the plugin, such as 2FA login verification, login notifications and site reports, also use this name. A few administrator emails, such as vulnerability alerts, still mention "Shield" in their text.
 
-**Hint**: You can further customise 2FA login verification email content sent to your users by using [custom templates detailed here](/guides/templates/edit-the-2fa-email/).
+To check the branding, look at the sender name and logo in a 2FA verification email or an admin login notification email. The logo comes from the [Dashboard and 2FA Login Logo URL](#Option-Dashboard-and-2FA-Login-Logo-URL--zLLvp) option.
 
-You can check the branding in these emails.
-
-- 2FA verification email
-
-- Admin login notification email
+You can also [customise the content of the 2FA verification email](/guides/templates/edit-the-2fa-email/).
 
 <a id="Option-Menu-Title-tOuXV"></a>
 
 ### Option: Menu Title
 
-This is the main menu title of the Plugin.
-
-For example, if you set your own menu title of the plugin to "My Menu Title", "Shield" name will be replaced with "My Menu Title".
-
-  
+The plugin's name in the WordPress menu. If you leave this empty, your Plugin Name is used.
 
 [![The WordPress admin sidebar displays a custom menu title for Shield.](/downloads/fc1d8d3eca62e361eadb.jpg)](/downloads/fc1d8d3eca62e361eadb.jpg)
 
-Example: Custom Menu Title
-
-**Important**: If Menu Title field is left empty, the plugin name you have set in the "Plugin Name" field will be used. For example, your plugin name is set to "My Plugin Name", and your main menu title to "My Plugin". If you remove "My Plugin" and leave the field empty, your menu title will display "My Plugin Name".
-
-If you want to get back the original plugin name (Shield Security) in the main menu, remove both plugin name and plugin main titles. 
+To show "Shield Security" in the menu again, clear both the Plugin Name and the Menu Title. This also leaves the plugin badge without a name. To restore all of Shield's original branding, turn off **Enable: White Label** instead.
 
 <a id="Option-Company-Name--jHLYz"></a>
 
 ### Option: Company Name
 
-You can set your own company name (i.e. "My Company Name").
-
-It will replace our company name with yours, (on the Plugins page).
-
-**Example:** Custom Company Name
+Replaces our company name on the Plugins page.
 
 [![The WordPress plugins list displays a custom plugin name and company credit.](/downloads/c094fb427f9bb1139b89.png)](/downloads/c094fb427f9bb1139b89.png)
 
@@ -109,9 +88,7 @@ It will replace our company name with yours, (on the Plugins page).
 
 ### Option: Description
 
-You can have your own description of the plugin displayed on the Plugins page.
-
-**Example:** Custom Plugin Description
+Replaces Shield's description on the Plugins page.
 
 [![The installed plugins list highlights the custom description of a white-labeled plugin.](/downloads/e945cd1a31c67a45a35a.png)](/downloads/e945cd1a31c67a45a35a.png)
 
@@ -119,13 +96,23 @@ You can have your own description of the plugin displayed on the Plugins page.
 
 ### Option: Home URL
 
-You can set plugin home page URL. When a user clicks the home link for this plugin, this is where they'll be directed.
+The page that opens from:
+
+-   your company name on the Plugins page
+-   the plugin badge
+-   the logo in the plugin's own sidebar
+-   the "Forgotten PIN?" link on the Security Admin PIN form
+-   the "Helpdesk and Knowledge Base" result in the plugin's search
+
+Choose a page that helps people contact you, as someone who has forgotten the PIN or needs support will be sent there.
+
+Enter a full address, starting with `https://`. If the address isn't valid, Shield puts back its default address when you save. Don't leave the field empty: the badge link would have no destination, and the other links would go to Shield's usual pages.
 
 **Example**: Your company home URL on the Plugins page
 
-[![The WordPress plugins list displays a custom plugin name and company credit.](/downloads/c094fb427f9bb1139b89.png)](/downloads/c094fb427f9bb1139b89.png)
+[![The company name in the plugin's row on the WordPress Plugins page is a link.](/downloads/c094fb427f9bb1139b89.png)](/downloads/c094fb427f9bb1139b89.png)
 
-**Example**: On the plugin badge
+**Example**: Clicking the plugin badge opens your Home URL (older badge design)
 
 [![Site protection badge using a custom icon and plugin name](/downloads/7b2133554007f1ad8b9f.png)](/downloads/7b2133554007f1ad8b9f.png)
 
@@ -133,32 +120,26 @@ You can set plugin home page URL. When a user clicks the home link for this plug
 
 ### Option: Menu Icon
 
-You can choose what icon will be displayed in the main menu.
+The icon beside the plugin's name in the WordPress menu.
 
-**Important**: Please provide the full logo URL and ensure that the URLs for your company logos are valid and publicly accessible.
-
-The icon should measure 16px x 16px.
+Enter the full icon URL, starting with `https://`. The icon should measure 16px x 16px.
 
 [![Custom icon beside the renamed plugin in the WordPress admin menu](/downloads/803a3ebfd4a0f9388ce1.png)](/downloads/803a3ebfd4a0f9388ce1.png)
 
-Example: Custom Plugin Menu Icon
+The menu items below the icon are from an older version of Shield.
 
 <a id="Option-Dashboard-and-2FA-Login-Logo-URL--zLLvp"></a>
 
 ### Option: Dashboard and 2FA Login Logo URL
 
-You can choose what logo to display on the Dashboard and the Two-Factor Authentication login page ([OTP](/components/login-protection/authentication-portal/)). This logo will apply to the Shield blocking pages too.
+The logo at the top of the plugin's own sidebar, on the [Two-Factor Authentication login page](/components/login-protection/authentication-portal/), on block pages and in emails.
 
-**Important**: Please provide the full logo URL and ensure that the URLs for your company logos are valid and publicly accessible.
+The logo appears on the login page only if your [2FA Verification Page](/components/2fa/advanced-verification-settings/) setting is "Custom Shield MFA Page". The default "WP Login Page" doesn't show it, even though the preview does.
 
-The icon should measure 772px x 250px.
-
-**Example**: Shield Security Dashboard logo and URL
+Enter the full logo URL, starting with `https://`. The logo should measure 772px x 250px.
 
 [![A custom logo appears above the search box in the plugin sidebar.](/downloads/fe2505f5da12e5adfbdb.jpg)](/downloads/fe2505f5da12e5adfbdb.jpg)
 
-**Example**: 2FA Login Logo
-
 [![Custom banner on the login verification page with email, passkey and backup code choices](/downloads/98876210605602bf376c.jpg)](/downloads/98876210605602bf376c.jpg)
 
-For more information on White Label for Shield Security, please read this [release article here](https://getshieldsecurity.com/blog/wp-shield-security-release-6-8/).
+For more information on White Label, read the [Shield 6.8 release article](https://getshieldsecurity.com/blog/wp-shield-security-release-6-8/).

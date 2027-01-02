@@ -2,156 +2,140 @@
 title: "Investigate IP rules"
 ---
 
-IP Management & Investigation is basically an essential method which you can use to analyse IP address, review information concerning the blacklisted and whitelisted IP addresses and a very useful IPs management tool.
+Use the IP Rules table to see which IP addresses Shield is blocking or has whitelisted, and to add or remove rules.
 
-This tool is available within the main navigation menu > Investigate > **IP Rules**.
+Find the table in the main navigation menu > Investigate > **IP Rules**.
 
 <a id="How-to-use-IP-Management-and-Analysis-tool--a2W7J"></a>
 
 ## How to use IP Management and Investigation tool
 
-This fully depends on your own requirements. The options available are as follows:
-
--   IP Investigate dialog - you can use this to see all information pertaining to an IP address in 1 place.
--   Crowd-Sourced IP address blocking in partnership with CrowdSec.
--   Manage IP addresses that have tripped Shield defenses - blocked (blacklisted) IPs.
--   Manage IP addresses that are whitelisted, never blocked by Shield.
+The IP Rules table lists only addresses and ranges that have a rule. If an IP address isn't there, enter it in full in Investigate > **Lookup**. A range may still be blocking or whitelisting it.
 
 <a id="IP-Analysis-dialog-qJY7w"></a>
 
-### IP Investigate Dialog
+<a id="ip-investigate-dialog"></a>
 
-The IP Investigate dialog lets you see all information pertaining to an IP address in 1 place.
+### Investigate IP panel
 
-You can click the IP address you want to analyse and review the all activities related to that IP.
+Click an IP address in the table to open the panel. If it isn't listed, enter it in Investigate > **Lookup** and click the result to see the same details. Clicking a range in the table opens an external WHOIS lookup instead.
 
-The information available are as follows:
+The panel has 4 tabs:
 
-1.  Overview - Bot indicator, IP status (number of offenses, if blocked or not, if whitelisted or not, IP and ShieldNET reputation score), identifying info, IP whois.
-2.  [User sessions](/components/users-and-sessions/manage-active-sessions/) related to this IP
-3.  [Activity log](/components/logs/review-site-activity/) - activities related to this IP
-4.  [Recent traffic](/components/logs/review-http-requests/) - visitor requests (time, response code, request details)
+1.  Overview - whether the visitor is a likely bot or human and the signals behind that result, whether the IP is blocked or whitelisted, its offenses, and identifying info such as country and IP Whois. **Local Reputation** is a percentage: the higher it is, the more likely the visitor is a bot. You can also block, unblock or whitelist the IP here.
+2.  [User Sessions](/components/users-and-sessions/manage-active-sessions/) - sessions related to this IP
+3.  [Activity Log](/components/logs/review-site-activity/) - activities related to this IP
+4.  [Recent Traffic](/components/logs/review-http-requests/) - visitor requests (time, response code, request details)
 
 <a id="How-to-reviewmanage-blocked-blacklisted-IPs-XPuxs"></a>
 
 ## How to review/manage blocked (blacklisted) IPs
 
-When the [Automatic IP Black List System](/components/ip-blocking/automatic-ip-blocking/) is set, and the [number of offenses exceeds the specified limit](/components/ip-blocking/offence-limit/), the unwanted visitors get automatically blocked from accessing the site - their IPs get blacklisted. 
+When [automatic IP blocking](/components/ip-blocking/automatic-ip-blocking/) is on, Shield blocks an IP address from accessing your site when its offenses reach your [Offense Limit](/components/ip-blocking/offence-limit/). An offense is recorded when a visitor trips one of Shield's defenses. Shield adds an Auto Block rule at the first offense, so an IP can be listed before it's blocked.
 
-The data available are as follows:
+In the table:
 
--   If the IP is blacklisted or not (this depends on the number of the offenses)
--   Number of offenses (your site access attempts)
--   Last offense time
--   The IP address
--   Date/Time of your site last access attempt
--   Time left before the IP get automatically removed from the blacklist
--   Add/Delete the IP from the blacklist
+-   **Status** shows the rule type, whether it's blocked and when a temporary block expires. Auto Block rules also show the offenses so far and, until the IP is blocked, how many remain.
+-   **Last Seen** is the last visit recorded for the rule. If an Auto Block rule isn't blocking yet, this is the last offense.
 
-There are x3 types of blocked IPs on this list:
+To show one kind of rule, use the **Type** filter. There are 3 types of block:
 
-1.  [Auto blocked](/components/ip-blocking/automatic-ip-blocking/)
+1.  [Auto Block](/components/ip-blocking/automatic-ip-blocking/)
     
-    These IPs are blocked automatically by the Shield's Auto Blocking System.
+    The block is temporary. It expires according to your [Auto Block Expiration](/components/ip-blocking/block-expiry/) setting, or you can remove it yourself.
     
-    Status: Temporarily blocked
+2.  [CrowdSec](/components/bot-detection/crowdsec-integration/)
     
-    Will be auto-removed from this block list. When this will happen depends on your ["Auto Block Expiration" configuration](/components/ip-blocking/block-expiry/).
+    These IPs are on CrowdSec's list of malicious IP addresses.
     
-    These IPs can be also removed manually from the block list.
+    Shield updates the list about once a week on the free version, and about every 2 hours with ShieldPRO.
     
-2.  [CrowdSec blocked](/components/bot-detection/)
+    The block is temporary. CrowdSec's data sets when each one expires. If you delete the rule sooner, a later update can add it again.
     
-    Auto blocked IPs found on CrowdSec's list of malicious IP addresses.
+3.  [Manual Block](/components/ip-blocking/block-an-ip-manually/)
     
-    Status: Temporarily blocked
+    These are IPs or ranges that an administrator blocked.
     
-    Crowdsec downloads the latest IP once per day for their premium, and once per week for free.
+    The block is permanent until you remove it.
     
-    IPs expire at 7 days, or if CrowdSec data says specifically when to expire them.
-    
-3.  [Manually blocked](/components/ip-blocking/block-an-ip-manually/)
-    
-    Manually blocked IPs
-    
-    Status: Blocked permanently
-    
-    Can be removed from the block list manually _only_.
-    
-
-You can filter and review/manage blocked IPs by type.
-
-- Manually blocked IPs
-
-- Auto blocked IPs
-
-- CrowdSec blocked IPs
 
 <a id="How-to-reset-IP-Reputation-Score-ZqUSS"></a>
 
 ## How to reset IP Local Reputation score
 
-To reset an individual IP’s Local Reputation score, start by opening the IP Investigate dialog.
+You might do this if a genuine visitor keeps failing Shield's [bot check](/components/bot-detection/minimum-bot-score/).
 
-Find the IP in the table and click on it.
+1.  Find the IP in Investigate > **IP Rules**, or in **Lookup** if it isn't listed, and click it to open the Investigate IP panel.
+2.  On the **Overview** tab, click **Reset** beside **Local Reputation**.
 
-In the IP Investigate dialog > Overview > Local Reputation > choose “Reset”, which will clear all offenses and bot signals for that IP and return its score to zero.
+This clears the IP's bot signals, its offenses and any automatic block. Manual and CrowdSec blocks stay in place. To clear only the offenses and any automatic block, click **Reset** beside **Offenses** instead.
+
+The score won't necessarily return to zero. See [what a reset does to the score](/components/bot-detection/minimum-bot-score/#How-to-reset-Bot-Minimum-Score-0-8ku).
 
 <a id="How-to-remove-your-IP-from-the-blocklistblacklist-lrJOd"></a>
 
 ## How to remove your IP from the blocklist/blacklist
 
-To remove your IP from the blocklist/blacklist, just click "Delete" button for your IP and you'll be unblocked instantly.
+If you're locked out of your site, [follow the steps to clear an IP block](/guides/regain-access/clear-an-ip-block-and-prevent-repeats/) instead.
+
+If you can reach Shield, there are 2 ways to remove a block from any IP address:
+
+-   **Remove one rule** - in Investigate > **IP Rules**, click the **Delete IP** icon (the bin) beside the IP or range and confirm. Another rule, such as a range, can still block the same IP.
+-   **Remove every block on an IP** - open the IP in the [Investigate IP panel](#ip-investigate-dialog) and click **Unblock IP**. **If a range is blocking the IP, this unblocks every address in that range.** Shield names the range and asks you to confirm.
+
+Removing an Auto Block rule either way also clears the IP's offenses, so the count starts again from zero.
+
+To check that the IP is unblocked, enter it in Investigate > **Lookup**. It should show **Not blocked**. If it still shows **Blocked**, the result names the type of rule responsible, and the range if there is one. A later CrowdSec update can also block the IP again.
 
 <a id="How-to-add-IP-to-the-blocklistblacklist--CF64Z"></a>
 
 ## How to add IP to the blocklist/blacklist
 
-To add IP you want to block/blacklist, the easiest way is to use the "Create New IP Rule" button.
-
-Go to investigate > IP Rules table, and you'll see a menu with the "Create New IP Rule" button. Click that button to open the sidebar form. Enter the IP address you want to add to the blocklist manually. Fill out the form and click "Create New IP Rule" to save. The IP rule is added immediately.
+First check that the address or [range](/components/ip-blocking/define-ip-ranges/) doesn't include your own IP, or you could lock yourself out. Then [follow the steps to block it](/components/ip-blocking/block-an-ip-manually/).
 
 <a id="How-to-reviewmanage-whitelisted-IPs-4tusD"></a>
 
 ## How to review/manage whitelisted IPs
 
-When we want to review or to manage bypassed/whitelisted IPs (IPs that are never blocked by Shield) we use the same tool as for blacklisted IPs.
+Shield's usual restrictions, including IP blocks, don't apply to whitelisted IPs.
 
-The data available are as follows:
-
--   Bypassed/whitelisted IP Address
--   Label
--   Date/Time of the IP being whitelisted
--   Delete the IP you don't want to be whitelisted, or add a new IP address you want to whitelist
-
-If there are no whitelisted IPs, list will be empty, and you can add them manually if you want.
+To see them, go to Investigate > **IP Rules** and set the **Type** filter to **Whitelist**. If nothing is whitelisted, that option won't appear. Any label you gave an IP is in the **Status** column.
 
 <a id="How-to-add-IP-to-the-bypasswhitelist-WS8Xt"></a>
 
 ## How to add IP to the bypass/whitelist
 
-To add an IP address to the bypass/whitelist, you can follow the same process described above for blocked IPs using the “Create New IP Rule” button.
+**Whitelisting lifts Shield's usual restrictions for everyone using that IP address**, so only whitelist addresses you trust. See [what whitelisting turns off](/components/ip-blocking/scope-of-ip-exceptions/).
 
-Go to the Investigate > IP Rules table and click “Create New IP Rule” button. This will open a sidebar form where you can manually enter the IP address you want to whitelist. Complete the required fields and click “Create New IP Rule” to save. The new IP rule is applied immediately.
+1.  Go to Investigate > IP Rules and click "Create New IP Rule" to open the sidebar form.
+2.  Enter the IP address or [range](/components/ip-blocking/define-ip-ranges/) you want to whitelist.
+3.  Add a label you'll recognise, if you like. Labels can use only letters, numbers, spaces, hyphens and underscores.
+4.  Select **Add To Whitelist**.
+5.  Tick the confirmation box and click "Create New IP Rule" to save.
 
-**Note**: When adding a label for a new whitelisted IP address, add anything you want - something you will easily recognise.
+The IP rule is added immediately.
 
-Alternatively, click any IP address in the table. The IP Investigate dialog will open. Click Add Bypass.
+Alternatively, open the IP in the [Investigate IP panel](#ip-investigate-dialog) and click **Add to Whitelist**.
 
 <a id="How-to-remove-IP-from-the-bypasswhitelist-vxlIG"></a>
 
 ## How to remove IP from the bypass/whitelist
 
-The easiest was to do this is to filter by "Type" > select "Bypass" list. The all whitelisted IPs will be filtered out. Then click "Delete" icon for any IP you want to remove from the whitelist.
+There are 2 ways:
 
-Alternatively, you can do this directly from the notice displayed at the top of the Shield admin page, or use the Search IP box to find the IP address and click to delete it.
+-   **Remove one rule** - in Investigate > **IP Rules**, set the **Type** filter to **Whitelist**, or find the IP with the **Search IP** box. Click the **Delete IP** icon (the bin) beside the IP or range and confirm. Another whitelist rule, such as a range, can still cover the same IP.
+-   **Remove every whitelist rule that covers an IP** - open the IP in the [Investigate IP panel](#ip-investigate-dialog) and click **Remove from Whitelist**. **If a range covers the IP, this removes the whole range from the whitelist.** Shield asks you to confirm, but doesn't name the range.
 
-You can also
+If your own IP is whitelisted, a notice at the top of Shield's pages says so. To take it off the whitelist, click your IP in that notice, then click **Remove from Whitelist**.
 
--   [whitelist/blacklist an IP range](/components/ip-blocking/define-ip-ranges/) ;or 
--   [automatically import a large list of IPs](/components/ip-blocking/import-an-ip-list/) to Whitelist or Blacklist ;or
--   [export (download) IP Lists](/components/logs/download-traffic-logs-and-ip-lists/) in .csv format if you need to.
+## Other ways to manage IP rules
 
-We also recommend you to read:
+You can also:
 
--   [Automatically Block Malicious WordPress Visitors By IP Address](https://getshieldsecurity.com/blog/wordpress-security-plugin-update-automatically-block-malicious-visitors/)
+-   [whitelist/blacklist an IP range](/components/ip-blocking/define-ip-ranges/)
+-   [automatically import a large list of IPs](/components/ip-blocking/import-an-ip-list/) to the whitelist or blacklist
+-   [export (download) IP Lists](/components/logs/download-traffic-logs-and-ip-lists/) in .csv format
+
+Further reading:
+
+-   [Automatically Block Malicious WordPress Visitors By IP Address](https://getshieldsecurity.com/blog/wordpress-security-plugin-update-automatically-block-malicious-visitors/). Its menu directions are out of date.

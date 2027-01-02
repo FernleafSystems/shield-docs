@@ -2,64 +2,55 @@
 title: "Visitor self-unblocking"
 ---
 
-When Shield blocks a request, the visitor is always warned. They’re given plenty of notice to discontinue what they’re doing, or they’ll get blocked.
+Shield can sometimes block genuine visitors, who then have to ask you for help. With [ShieldPRO](/start-here/shieldpro/compare-shieldpro-features/), you can let visitors unblock their own IP address from the block page.
 
-But many site visitors will ignore these warning, until eventually their IP address is **fully blocked** and they can no longer access the site.
-
-Then they'll contact the site admin. Dealing with these requests is frustrating for all parties.
-
-To avoid this, visitors or logged-in users that have had their IP address blocked by Shield can unblock their IP address immediately.
+This only works for Shield's automatic blocks. Visitors can't remove blocks you've added manually, and CrowdSec blocks have a [separate setting](/components/bot-detection/crowdsec-integration/#CrowdSec-IP-Blocking-option-U7ZJ7).
 
 <a id="How-to-allow-visitors-to-automatically-unblock-themselves-from-Shield-cR3I8"></a>
 
 ## How to allow visitors to automatically unblock themselves from Shield
 
-There are 2 auto-unblocking options available:
+Go to **Shield → Configure → Attacks → Automatic IP blocking**. Under **User Auto Unblock**, select one or both options, then click **Save changes**:
 
-1.  **With Shield silentCAPTCHA Bot Protection** \- checking the bot protection checkbox
-2.  **Magic Email Links To Unblock Logged-In Users** \- using auto-unblock link sent by email
+-   **Protected By silentCAPTCHA** \- any visitor can unblock their IP by ticking a box to confirm they're accessing the site legitimately. Despite its name, this option doesn't check the visitor's [bot score](/components/bot-detection/minimum-bot-score/). Apart from the tick box, its only bot check is a hidden field meant to catch simple bots.
+-   **Magic Email Links To Unblock Logged-In Users** \- users who are already signed in can unblock their IP with a link sent by email. Your site must be able to send email.
 
-You can use 1 of them, or both.
-
-These options are located under the Shield main sidebar menu > Configure > Attacks > Automatic IP Blocking > **User Auto Unblock**.
+If you select both, signed-in users are only offered the email option. With either option, a visitor can only unblock their IP once an hour.
 
 [![User Auto Unblock offers silentCAPTCHA and magic email links for signed-in users.](/downloads/cd85690d0c1d6e44a810.jpg)](/downloads/cd85690d0c1d6e44a810.jpg)
-
-Access to User Auto Unblock options
-
-**Important**: There are certain differences between these 2 options. For example, "magic links" option works for logged-in users _only_. Please read on to learn how they work.
 
 <a id="How-does-the-Protected-By-silentCAPTCHA-option-work-tjx0C"></a>
 
 ### How does the Protected By silentCAPTCHA option work?
 
-When your site visitors or users get blocked by Shield, they'll just need to click the "Unblock My IP Address" button and confirm the checkbox.
+On the block page, titled **Access Restricted**, the visitor:
 
-Once they've done that, they'll be unblocked automatically and redirected to the site login page.
+1.  Clicks **Unblock My IP**.
+2.  Ticks **I confirm that I'm accessing this site legitimately**.
+3.  Clicks **Unblock My IP Address**.
 
-**Important:**
-
--   The button to unblock your IP is protected by silentCAPTCHA bot-protection just like in the WordPress login page. This prevents automation by bots that are blocked.
--   Inline with our move towards exclusively using our [silentCAPTCHA AntiBot system](https://getshieldsecurity.com/blog/silentcaptcha-wordpress/), we’ve updated the User Auto Unblock feature to use silentCAPTCHA to ensure that bots can’t automatically unblock themselves. GASP checkbox is hidden.
--   A visitor will only be able to remove themselves from the block list once in 1 hour period. That is, if they’re blocked, and they unblocked themselves, then get blocked again, they will have to wait at least 1 hour before they can unblock themselves. Or wait until [the block expires](/components/ip-blocking/block-expiry/).
+Shield then unblocks their IP and redirects them to the site's home page.
 
 <a id="How-does-the-Magic-Email-Links-To-Unblock-Logged-In-Users-option-work-39b34"></a>
 
 ### How does the Magic Email Links To Unblock Logged-In Users option work?
 
-When Shield blocks a logged-in user, they can request an auto-unblock link on the block page.
+On the **Access Restricted** page, the signed-in user:
 
-They then click the link in the email.
+1.  Clicks **Unblock via Email**.
+2.  Clicks **Send Auto-Unblock Link To My Email**.
+3.  Opens the link from the email in the same browser.
 
-Once they've done that, they'll be unblocked automatically.
+Shield then unblocks their IP and redirects them to the site's home page.
 
-**Important:**
+## If no unblock button appears
 
--   This can be used for the logged-in users _only_
--   A user will only be able to remove themselves from the block list **once in 1 hour period**. That is, if they’re blocked, and they unblocked themselves, then get blocked again, they will have to wait at 1 hour (60 min) before they can unblock themselves. Or wait until [the block expires](/components/ip-blocking/block-expiry/).
+Check that an unblock option is enabled and, if you only use email links, that the visitor is signed in. Shield also hides the button:
 
-> **Note**: ShieldPRO is required for this feature. To find out what the extra ShieldPRO features are and how to purchase, please [follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
+-   For 1 minute after an unsuccessful unblock attempt.
+-   If the visitor already unblocked their IP within the last hour.
+-   If the IP was blocked manually, or by CrowdSec with self-unblocking turned off.
 
-You may also want to read:
+In the first two cases, the visitor can return after the minute or hour and try again. To wait out the block instead, they must stay off your site until [an automatic block expires](/components/ip-blocking/block-expiry/), because every visit, even to the block page, can restart the block time. CrowdSec blocks expire on a date set by CrowdSec, and visits don't extend them. Manual blocks don't expire.
 
--   [How to remove an IP address from blacklist using the 'unblock' file flag](/guides/regain-access/use-the-unblock-file/)
+To remove a block yourself, or find out why a visitor keeps getting blocked, [look up their IP address](/guides/regain-access/clear-an-ip-block-and-prevent-repeats/#find-the-cause-as-an-administrator). If no administrator can sign in, [use the unblock file](/guides/regain-access/use-the-unblock-file/).

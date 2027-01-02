@@ -3,7 +3,7 @@ title: Bot detection
 description: Identify bot behaviour and review silentCAPTCHA and CrowdSec settings.
 ---
 
-Choose the activity you’re investigating, such as repeated login attempts or requests from a crawler. To understand a silentCAPTCHA result, check the minimum bot score and reputation settings.
+Choose the activity you’re investigating, such as repeated login attempts or requests from a crawler. To understand a silentCAPTCHA result, check your [minimum bot score](/components/bot-detection/minimum-bot-score/) setting. To check a specific visitor, [investigate their IP address](/components/ip-blocking/investigate-ip-rules/).
 
 ## Bot behaviour
 
@@ -11,7 +11,7 @@ Choose the activity you’re investigating, such as repeated login attempts or r
 - [Probing bots](/components/bot-detection/probing-bots/)
 - [Login bots](/components/bot-detection/login-bots/)
 - [Common bot behaviours](/components/bot-detection/common-bot-behaviours/)
-- [Fake crawlers and empty user agents](/components/bot-detection/fake-crawlers-and-empty-user-agents/)
+- [Fake web crawlers](/components/bot-detection/fake-crawlers-and-empty-user-agents/)
 - [Mouse Trap](/components/bot-detection/mouse-trap/)
 
 ## silentCAPTCHA settings

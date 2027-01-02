@@ -2,52 +2,39 @@
 title: "Scan areas"
 ---
 
-The File Scan Areas feature gives you the opportunity to select which areas of your WordPress site you want to be scanned.
+File Scan Areas lets you choose which checks Shield runs when it scans your site's files. **WordPress core** is included in the free plugin and is the only area selected by default. The other areas require a ShieldPRO plan that includes them.
 
 <a id="List-of-scan-areas--_YbW5"></a>
 
 ### List of scan areas
 
-Each scan area performs a specific task. 
+-   **WordPress core** - Compares your core files with the official files for your WordPress version and reports any that are modified or missing. It also looks for files that shouldn't be in the `/wp-admin/` and `/wp-includes/` directories. It doesn't look within the `/wp-content/` directory.
 
--   **WP core files**
+-   **Plugins** - Compares the files of all installed plugins, active or not, with the published files for the installed version of each plugin, and reports any that are modified or unrecognised. It doesn't include must-use plugins (mu-plugins), which WordPress loads automatically from a separate directory. Only the **PHP malware** area checks those.
 
-Scans all WP files that are installed for your WordPress version. It also looks for files that shouldn't be in a WP Core directory. Doesn't look within the **_/wp-content/_** directory.
+    Premium plugins are also supported. If Shield can't get the published file details for the installed version, it checks for changes since it first recorded the files. Shield can't tell whether they had already been changed before that.
 
--   **PHP Malware**
+-   **Themes** - Checks all installed themes, including premium themes, in the same way as plugins.
 
-Scans all PHP files for malware patterns.
+-   **PHP malware** - Scans PHP files for malware patterns, including those in plugins, themes and the `/wp-content/` directory. It scans these files even if you don't select the other areas, but it doesn't replace those areas' own checks. Before you turn it on, read how Shield can [store a copy of a flagged file and send it for analysis](/components/scans/malware-scanner/).
 
--   **Plugins**
+-   **WP Content directory** - Many plugins and themes store working files in `/wp-content/`, and Shield has no originals to compare them with. This area lists `.php`, `.php5`, `.php7` and `.js` files, and any `.ico` or `.mo` files that contain PHP code, for you to review. It doesn't cover the plugins, themes and must-use plugins directories. Expect to see legitimate files listed.
 
-Looks for modified or unrecognised files within plugin directories.
-
-Premium plugins are also supported.
-
--   **Themes**
-
-Looks for modified or unrecognised files within the active theme directory.
-
-Premium themes are also supported.
-
--   **_/wp-content/_** <strong>directory</strong>
-
-The **_wp-content_** directory is the wild-west and many plugins and themes use it to store working files. It's practically impossible to tell which files should and shouldn't be there. This scan area currently focuses on only **_.php, .js, .ico_** files.
-
--   **WP root directory**
-
-The WP root directory is like the **_/wp-content/_** directory and many non-WordPress files are kept there. With it often being very untidy, it's the perfect place to hide malicious files in plain sight. We have some rules that we can use to detect unidentified files, but you'll probably see some [false positives](/guides/scan-results/review-false-positives/).
+-   **WordPress site root** - Checks the same file types as **WP Content directory**, but only in the main WordPress directory, not its subdirectories. It reports files that aren't part of WordPress, except `wp-config.php` and a few others. Attackers can hide files here among legitimate ones. Hosts and plugins also keep files here, so a reported file isn't necessarily malicious.
 
 <a id="How-to-use-The-File-Scan-Areas-feature-l5Idh"></a>
+<a id="how-tousethe-file-scan-areas-feature"></a>
 
-## How to use The File Scan Areas feature
+## How to use The File Scan Areas feature
 
-To use this feature, just go to the Shield's main navigation menu > Configure > Scans > WordPress File Scanner > File Scan Areas and select areas you want to scan automatically.
+1.  Go to **Shield → Configure → Scans → File scanning**.
+2.  Make sure **WordPress File Scanner** is on.
+3.  Under **File Scan Areas**, select the areas you want to scan, then save your changes. The more areas you select, the longer the scan takes.
 
-[![File Scan Areas with all six locations selected under Scans](/downloads/7dea57a1d2d433e410cb.jpg)](/downloads/7dea57a1d2d433e410cb.jpg)
+This screenshot is from an earlier version, so some names and the layout differ.
 
-Then, select the scan areas which should be scanned. The scanners will scan these specific areas and if they find any file modification or a file that's shouldn't be there, you'll be alerted. 
+[![File Scan Areas under WordPress File Scanner in the Scans settings, with all six areas selected](/downloads/7dea57a1d2d433e410cb.jpg)](/downloads/7dea57a1d2d433e410cb.jpg)
 
-**Note**: The more areas that are selected, the longer the file scan will take to complete.
+The next scheduled scan uses your new selection, or you can [run a scan yourself](/components/scans/run-a-manual-scan/). Results appear in **Shield → Actions Queue**. Files reported only by the **WP Content directory** check are under **Review next**. Other files that need attention are under **Fix now**. [Assess any file you don't recognise](/guides/scan-results/assess-suspected-malware/) before you delete it.
 
-For more information about the Shield Scanners and how they work, [read this guide here](/components/scans/guide-to-all-scans/).
+The [Guide to all scans](/components/scans/guide-to-all-scans/) explains all of Shield's scans.

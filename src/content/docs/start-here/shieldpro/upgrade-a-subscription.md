@@ -2,19 +2,14 @@
 title: "Upgrade a subscription"
 ---
 
-To upgrade your existing ShieldPRO subscription (add more licenses to your existing plan), please follow these steps:
+Upgrading replaces your current ShieldPRO subscription with one that covers more sites.
 
-1.  Log into your account on the main site here:
-    
-    [https://getshieldsecurity.com/account/](https://getshieldsecurity.com/account/)
-    
-2.  Select My Upgrades section:
-    
-    [https://getshieldsecurity.com/account/upgrades/](https://getshieldsecurity.com/account/upgrades/)
-    
-3.  Click to 'Upgrade License' for the new plan you need.
-4.  Select the site license pack you want and proceed through the checkout just as you did before.
+Today you pay only the difference in price, calculated pro rata for the time left on your current subscription. **When the subscription renews, you pay the larger plan's renewal price.**
 
-**Important**: The price you pay at checkout when you're upgrading is the pro-rata cost to upgrade. It is not the full price of the subscription when the renewal occurs. The checkout will outline these costs clearly.
+1.  Log in to your [ShieldPRO account](https://getshieldsecurity.com/account/) and open [My Upgrades](https://getshieldsecurity.com/account/upgrades/).
+2.  Find the plan that covers the number of sites you need. Check its **Upgrade Cost Today** and **Renewal Cost**, then select **Upgrade License** in that row.
 
-**Note**: If you, for example, want to upgrade from x1 to the x3 site license subscription, the upgrade price is calculated pro-rata, taking into account the price also paid for the original subscription. Rather than create a new subscription, the system will update the original subscription and replace it, in this case, with a new 3 site license subscription.
+    If no upgrades are listed, [contact Shield support](https://getshieldsecurity.com/support/).
+
+3.  Check the price, then complete the checkout.
+4.  To use the extra licenses, [add your other sites in Sites Manager](/start-here/shieldpro/manage-site-licenses/#how-to-add-site-license) in your ShieldPRO account.

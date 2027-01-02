@@ -2,62 +2,39 @@
 title: "Security response headers"
 ---
 
-Before we explain what HTTP Security Response Headers are, you need to know the following:
-
-<a id="What-is-HTTP-GSRYI"></a>
-
-## What is HTTP?
-
-HTTP stands for "Hypertext Transfer Protocol". It's the underlying protocol used by the World Wide Web to define how messages are formatted and transmitted. 
-
-<a id="What-is-HTTP-Header-dvSNt"></a>
-
-## What is HTTP Header?
-
-HTTP Header is a record sent by clients and servers communicating with each other via the HTTP protocol. Headers are name/value pairs that appear in both request and response messages.
-
-<a id="What-is-HTTP-Request-Header-3VswO"></a>
-
-## What is HTTP Request Header?
-
-HTTP Request Header is the information that a browser sends to a web server containing details of what the browser will accept back from the server. After receiving and interpreting a request information, a server responds with a message - HTTP Response Header.
-
-<a id="What-is-HTTP-Response-Header-dzDD2"></a>
-
-## What is HTTP Response Header?
-
-HTTP Response Header is the information sent out by your website when a visitor makes a request to load a page from your site. This information is used to direct how the browser will interpret, store, cache and use the forthcoming content. In other words, those are directives about the page that is about to load. Some of things covered in here are:
-
--   The time/date of the response
--   The protocol used
--   The (error) code
--   Content caching directives
--   The server handling the response
--   Cookies for the client/browser
-
-<a id="What-is-HTTP-Security-Header-BOoqs"></a>
-
-## What is HTTP Security Header?
-
-HTTP Security Header is normal HTTP Header with the purpose on security and we call it "Security Header". 
+HTTP Security Response Headers are instructions your site sends with its pages, telling the visitor's browser to turn certain security features on or off. They help protect your visitors from threats such as clickjacking, where another website hides your page in a frame to trick people into clicking on it.
 
 <a id="What-are-HTTP-Security-Response-Headers-UlFDv"></a>
 
 ## What are HTTP Security Response Headers?
 
-HTTP Security Response Headers are headers included in the web server's response to a browser - instructing the browser to enable (or disable) certain security features.
+<a id="What-is-HTTP-GSRYI"></a>
+<a id="what-is-http"></a>
 
-To dig into these particular HTTP Security Headers a little more, you can read a further summary on this over at [ScottHelme here](https://scotthelme.co.uk/hardening-your-http-response-headers/).
+HTTP ("Hypertext Transfer Protocol") is the system browsers and websites use to exchange messages. To load a page, a visitor's browser sends your site a request, and your site sends back a response.
 
-To understand the technical aspects of HTTP Headers better please [see this explanation article](https://code.tutsplus.com/tutorials/http-headers-for-dummies--net-8039).
+<a id="What-is-HTTP-Header-dvSNt"></a>
+<a id="what-is-http-header"></a>
+
+Both messages include headers, which are name/value pairs. There are two kinds:
+
+<a id="What-is-HTTP-Request-Header-3VswO"></a>
+<a id="what-is-http-request-header"></a>
+<a id="What-is-HTTP-Response-Header-dzDD2"></a>
+<a id="what-is-http-response-header"></a>
+<a id="What-is-HTTP-Security-Header-BOoqs"></a>
+<a id="what-is-http-security-header"></a>
+
+-   **Request headers** give your site details such as what the browser will accept back.
+-   **Response headers** tell the browser about the page that's about to load and how to handle it. They cover things such as the date and time, caching, the server, cookies and security.
+
+To learn more, read [Scott Helme's guide to security headers](https://scotthelme.co.uk/hardening-your-http-response-headers/) or this [technical introduction to HTTP headers](https://code.tutsplus.com/tutorials/http-headers-for-dummies--net-8039).
 
 <a id="How-to-use-Shield-to-secure-your-site-with-HTTP-Security-Response-Head-iQmzm"></a>
 
 ## How to use Shield to secure your site with HTTP Security Response Headers
 
-To secure your site with these headers, you can use Shield's [HTTP Headers zone](/components/http-headers/headers-overview/).
+Go to **Shield → Configure → Hardening**. These headers can stop parts of a site working, so before you change anything, read the [headers overview](/components/http-headers/headers-overview/) for our recommendation and how to test your site. You can set:
 
-Here you can set:
-
--   [Advanced Security Headers](/components/http-headers/basic-security-headers/)
--   [Content Security Policy Header](/components/http-headers/content-security-policy/)
+-   [**Browser security headers**](/components/http-headers/basic-security-headers/) - whether other sites can display your pages in a frame, whether browsers guess file types, how much of a page's address is shared with other sites, and XSS protection in older browsers.
+-   [**Content Security Policy**](/components/http-headers/content-security-policy/) (ShieldPRO) - which sources your pages may load content from.

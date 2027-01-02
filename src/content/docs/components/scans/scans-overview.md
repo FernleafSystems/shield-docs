@@ -2,64 +2,56 @@
 title: "Scans overview"
 ---
 
-There are 1001 ways to hack a WordPress site, and yours may already be infected.
+Shield's scans look for changed or unexpected files, malware, known vulnerabilities and abandoned plugins. Some scans require ShieldPRO, as marked below. Enabled scans run automatically, once a day by default. You can also run them yourself.
 
-Those infected/malware files could be anywhere… in our themes, plugins and WordPress core. To eliminate these files and prevent future hacks, we must do 4 things:
+By default, scans only report what they find. Review each finding in **Shield → Actions Queue** before you repair, delete or ignore it. Ignoring a finding hides it but doesn't fix it. Shield can also [email you about new findings](/components/reports/alert-options/).
 
-1.  Scan and detect infected files; then
-2.  Eliminate any infection; and
-3.  Repeat this process at least once a day.
-4.  Ideally run scans more often than once a day
+## Scan settings
 
-Shield Security helps you do all this completely automatically, using its Scans & Integrity security zone. 
-
-It's accessible from within the main navigation menu > Configure > Scans. (see the screenshot below)
+Go to **Shield → Configure → Scans**.
 
 [![Configure opens the Scans tab with file scanning areas and repair settings.](/downloads/d69e7c561d26130a6889.jpg)](/downloads/d69e7c561d26130a6889.jpg)
 
-Access to Scans zone settings
+This screenshot is from an earlier version. **Daily Scan Frequency**, shown there under **Scan schedule**, is now in **File scanning**, and **FileLocker** is now called **Critical File Locker**.
 
-Scans Zone is composed of various components designed to notify you of existing vulnerabilities on your WordPress site, or of hack liabilities. Depending on the component, an automatic repair feature may or may not be available, but you will be notified by email where appropriate.
+**File scanning**
 
-The components available are as follows:
+-   [**WordPress File Scanner**](/components/scans/automatic-file-scanner/) - on by default for WordPress core files. It combines 4 scans:
+    -   [WordPress Core File Scan](/components/scans/core-file-scanner/) - modified or missing WordPress files.
+    -   [Unrecognised Core File Scan](/components/scans/unrecognised-file-scanner/) - extra files in the WordPress core folders.
+    -   [Plugin/Theme Scan](/components/scans/plugin-and-theme-scanner/) (ShieldPRO) - changed or unexpected plugin and theme files.
+    -   [Malware Scan](/components/scans/malware-scanner/) (ShieldPRO) - files containing suspicious code. Some plans add an [AI-based malware assessment](https://getshieldsecurity.com/blog/malai-artifical-intelligence-php-malware-wordpress).
+-   [**File Scan Areas**](/components/scans/scan-areas/) - choose what is scanned. Only WordPress core is selected by default. With ShieldPRO, select the other areas to scan them too, including plugins, themes and PHP malware.
+-   [**Automatic File Repair**](/guides/scan-results/repair-core-files/#How-to-access-the-Automatic-File-Repair-options-8LJxz) (ShieldPRO) - off by default. After scheduled scans, Shield tries to restore the original versions of modified files in the areas you select for repair. This overwrites any changes you've made to those files. If you select WordPress core, Shield also tries to restore missing core files.
+-   [**Daily Scan Frequency**](/components/scans/daily-frequency/) - once a day by default. More frequent scans require ShieldPRO.
 
--   [**WordPress File Scanner**](/components/scans/automatic-file-scanner/)
+**Vulnerable and abandoned plugins**
 
-This is a combination of the 4 scanners:
+-   [**Abandoned Plugins**](/components/scans/abandoned-plugins/) - on by default. Finds WordPress.org plugins that haven't been updated for over 2 years.
+-   [**Vulnerability Scanner**](/components/scans/vulnerability-scanner/) (ShieldPRO) - on by default. Checks your plugins and active theme for known vulnerabilities.
+-   [**Update Delay**](/components/scans/update-delay/) (ShieldPRO) - off by default. Makes automatic updates wait a set number of days, so you have time to check for problems with a release.
 
--   [WordPress Core File Scan](/components/scans/core-file-scanner/)
--   [Unrecognised Core File Scan](/components/scans/unrecognised-file-scanner/)
--   [Plugin/Theme Scan](/components/scans/plugin-and-theme-scanner/)
--   [Malware Scan](/components/scans/malware-scanner/), including the [AI-based Malware scanner](https://getshieldsecurity.com/blog/malai-artifical-intelligence-php-malware-wordpress).
+**Critical File Locker**
 
--   [**File Scan Areas**](/components/scans/scan-areas/) (WP core, plugin, theme files)
--   [**Automatic File Repair**](/components/scans/guide-to-all-scans/)
--   [**File Locker System**](/components/scans/file-locker/)
--   [**Scan Exclusions**](/components/scans/exclude-files-and-folders/) - exclude file or folder paths from scans.
--   [**Update Delay**](/components/scans/update-delay/)
--   [**Abandoned Plugin Scanner**](/components/scans/abandoned-plugins/)
--   [**Vulnerability Scanner**](/components/scans/vulnerability-scanner/)
--   [**Scan Scheduling**](/components/scans/daily-frequency/)
--   [**Auto-Filter Results**](/guides/scan-results/identify-irrelevant-files/) - automatically remove items from results that are irrelevant.
+-   [**File Locker**](/components/scans/file-locker/) (ShieldPRO) - off by default. Detects changes to important files you choose, such as `wp-config.php`, so you can accept them or restore the original.
 
-Shield also detect and surface [**Cloaked Plugins**](/components/scans/detect-cloaked-plugins/)<strong>.</strong>
+**Advanced options**
 
-You can use Actions Queue section to Run Scans manually, and see Scan Results as shown in the screenshot below.
+-   [**Scan Exclusions**](/components/scans/exclude-files-and-folders/) (ShieldPRO) - exclude file or folder paths from file scans.
+
+[Compare the free plugin and ShieldPRO](/start-here/shieldpro/compare-shieldpro-features/).
+
+Shield also does these automatically, with nothing to set here:
+
+-   Shield detects [**Cloaked Plugins**](/components/scans/detect-cloaked-plugins/), which are hidden from the WordPress **Plugins** screen.
+-   Shield leaves [irrelevant results](/guides/scan-results/identify-irrelevant-files/), such as empty files, out of file scan results.
+
+## Run a scan and review the results
+
+Go to **Shield → Actions Queue → Run Manual Scan** to [run a scan yourself](/components/scans/run-a-manual-scan/).
 
 [![Manual scan selection for WordPress files, vulnerabilities and abandoned plugins](/downloads/9c37f274db6cf76f5603.jpg)](/downloads/9c37f274db6cf76f5603.jpg)
 
-Also, you can use ["Display Results options"](/guides/scan-results/show-ignored-or-repaired-results/) to un-hide the ignored, repaired and deleted scan results.
+When the scan finishes, return to the **Actions Queue** to review what it found. In a file results table, use [**Display results**](/guides/scan-results/show-ignored-or-repaired-results/) to show findings that were ignored, repaired or deleted.
 
-To learn more about the Scans & Integrity Zone, [read the blog article here](https://getshieldsecurity.com/blog/eliminate-hacker-files-wordpress/).
-
-We also highly recommend you to [read A Complete Guide To The Shield Security Scans here](/components/scans/guide-to-all-scans/).
-
-**Please note** that
-
--   Scan Scheduling
--   Malware Scanner
--   Plugins and Themes Scanner
--   Vulnerabilities Scanner
--   File Locker
-
-are premium features and only available to [Pro members](https://getshieldsecurity.com/). To find out what the extra features for ShieldPRO are, please [follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
+For help with each type of finding, read [A Complete Guide To The Shield Security Scans](/components/scans/guide-to-all-scans/).

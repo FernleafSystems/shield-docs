@@ -3,7 +3,7 @@ title: Forms and integrations
 description: Check compatibility with third-party services and set up bot checks for WordPress forms.
 ---
 
-Look up your plugin or service by name. For a contact form, check which forms Shield supports before choosing how to add bot checks.
+If your contact form plugin isn’t listed here, check [which ones Shield supports](/components/integrations/contact-form-support/). For a plugin’s login or registration forms, see [third-party login support](/components/login-protection/third-party-login-support/).
 
 ## Plugins and services
 
@@ -14,6 +14,8 @@ Look up your plugin or service by name. For a contact form, check which forms Sh
 - [SureSend](/components/integrations/suresend/)
 
 ## Contact forms and bot checks
+
+silentCAPTCHA is Shield's bot check. It runs in the background, so visitors have no puzzle to solve.
 
 - [silentCAPTCHA integrations](/components/integrations/silentcaptcha-integrations/)
 - [Contact form support](/components/integrations/contact-form-support/)

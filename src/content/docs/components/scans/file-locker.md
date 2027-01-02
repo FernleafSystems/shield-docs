@@ -2,60 +2,70 @@
 title: "File Locker"
 ---
 
-The File Locker system is a part of the [Scans Zone](/components/scans/scans-overview/) of the Shield Security plugin.
+File Locker keeps a saved copy of important WordPress files you choose and alerts you when one changes. Shield calls this locking a file. You can then compare the two versions and keep the change or restore the saved copy. File Locker doesn't stop a file from being changed.
 
-It detects changes to the some of the most important WordPress files as they happen (in realtime). Then, lets you examine contents and revert as required.
+File Locker requires ShieldPRO, and no files are selected by default. See [what ShieldPRO includes](/start-here/shieldpro/compare-shieldpro-features/).
 
-The files covered with File Locker system are
+You can select these files. "Root" means your main WordPress folder.
 
--   **WP Config**
--   **Theme functions.php**
+-   **WP Config** - `wp-config.php` in your WordPress folder, or in the folder above it if your server allows Shield to look there
+-   **Theme functions.php** - from your active theme, or the child theme if you use one
 -   **Root .htaccess**
 -   **Root index.php**
--   **Root Web.Config** 
-    
-    **Note:** Web.Config is Windows/IIS _only_. To enable this feature, you'll need to be on IIS web server. If not, this will show as "unavailable".
-    
+-   **Root Web.Config** - Windows servers only
 
-WordPress File Locker is best explained in the [release article here](https://getshieldsecurity.com/blog/shieldpro-feature-file-locker/).
+You can't select a file that isn't on your site. It's marked **not found**, or **IIS only** for Web.Config if your server doesn't run Windows.
 
 <a id="How-does-the-File-Locker-system-work-q5N0o"></a>
 
 ## How does the File Locker system work?
 
-The following is a brief outline to how Shield‘s WordPress File Locker system works:
+Shield gets an encryption key from ShieldNET, Shield's online service, and uses it to encrypt the saved copies on your site. The encrypted copies are stored in your WordPress database. That key can't decrypt them, so your site can't read them. When you open a changed file to review it, Shield sends the encrypted copy to ShieldNET, which decrypts it and sends the contents back. Your site and ShieldNET must be able to connect to each other, both to save copies and to decrypt them.
 
-1.  Shield scans your installation for your index.php, wp-config.php and .htaccess files in your top-level WordPress installation directory and also your theme functions.php file.
-2.  For any files that are found, the Shield will request an OpenSSL Public Key from the ShieldNET API.
-3.  If a public key is obtained from the API, Shield (on your site) makes a copy of the file contents and encrypts them using the public key, and stores it in your WordPress database.
-4.  Shield will monitor these files and if they’re modified, or deleted, you’ll be alerted.
-5.  You can then view the precise changes from within the Shield Scan section and compare them line-by-line.
-6.  Once you’ve decided whether these changes are good, or bad, you can then accept the changes, or restore the file to its original state.
+When WordPress handles a visit or other request, Shield checks whether the files have been changed or deleted, at most once a minute. On a quiet site, a change may not be noticed until the next request.
 
-For example, let's say you want to lock your theme functions.php file.
+File Locker doesn't replace a backup. If a missing or broken file, such as `wp-config.php`, stops WordPress from loading, you can't use Shield to restore it. Deselecting a file deletes its saved copy, and deactivating Shield deletes them all.
 
-The first thing to do is to go to the Shield main sidebar menu > Configure > Scans > FileLocker and select "Theme functions.php" file option, as shown in the screenshot below.
+## Lock a file
+
+This example uses your theme's `functions.php`.
+
+Shield copies the file as it is now, so first make sure it contains only code you trust.
+
+Go to **Shield → Configure → Scans → Critical File Locker**, select **Theme functions.php**, then select **Save changes**. The screenshot is from an earlier version, where this section was called **FileLocker**.
 
 [![File Locker settings with the theme functions file selected for protection.](/downloads/4fb82390c2e021df155d.jpg)](/downloads/4fb82390c2e021df155d.jpg)
 
-If this file is modified, you'll be alerted by email. 
+The saved copy is usually ready about a minute later, but can take longer on a quiet site. To check, reload the page and select the down arrow beside **File Locker**. The file appears under **Locked Files** when it's ready.
 
-**Important**: To receive this type of email alert, please ensure that you have this enabled in the [Reporting section](/components/scans/guide-to-all-scans/) of the plugin.
+## Review a changed file
 
-Then, you can go to the Actions Queue section > Fix Now > Critical File Locker, and you'll see that there's a warning about this file. (see the screenshot below)
+Opening a changed file sends the full contents of the saved and current versions to Shield's online comparison service, which is separate from ShieldNET. This includes any passwords or keys in them, such as the database password in `wp-config.php`.
+
+Go to **Shield → Actions Queue → Fix now → Critical File Locker** and select **View 1 file**. If more files need review, the number changes and each file has its own tab.
 
 [![The Actions Queue lists a critical File Locker change under Fix now with a link to view the file.](/downloads/f913fe6d8cc0fedca97b.jpg)](/downloads/f913fe6d8cc0fedca97b.jpg)
 
-When you click to view file and select it to review, you'll be presented with the original and modified file content so you could compare them line-by-line and decide whether you want to accept the change, or restore the file to its original state.
+Compare **Original File Content** (the saved copy) with **Current File Content** line by line. If you don't recognise a change, [assess it as suspected malware](/guides/scan-results/assess-suspected-malware/) before you restore or accept anything.
+
+Before you choose, use **Download Original File** or **Download Modified File** to keep any version you may need, because each choice replaces or deletes one of them:
+
+-   **Restore File** overwrites the current file with the saved copy. Any changes made since the copy was saved are lost. If the file was deleted, this puts it back.
+-   **Accept Changes** keeps the current file and replaces the saved copy with it. Only accept changes you recognise.
+-   **Accept Removal** replaces **Accept Changes** if the file was deleted. Shield stops locking the file and deletes the saved copy.
+
+Tick the confirmation box above the button you want, then select the button.
 
 <a id="File-Locker-changes-email-alert-DzES8"></a>
 
 ### File Locker changes email alert
 
-Shield’s File Locker scanner will normally alert you to the changes via the standard [Report Alert feature](/components/scans/guide-to-all-scans/).
+Shield emails you about File Locker changes by default. To check, go to **Reports → Reporting & Alerts Configuration → Email notifications** and find **Changes to files protected by File Locker** under **Security Alerts**. See [Alert options](/components/reports/alert-options/).
 
-However, you can be instantly alerted as soon as a File Locker changes have been discovered by using [Instant Alerts feature](/components/reports/alert-options/).
+The email isn't instant. Shield sends it through WordPress scheduled tasks after it detects the change, so it can take longer on a quiet site. On a new installation, Shield holds these emails until you choose a **Report Email** address or 24 hours have passed.
 
-We also highly recommend you to read [A Complete Guide To The Shield Security Scans here](/components/scans/guide-to-all-scans/).
+## Further reading
 
-> **Note**: ShieldPRO is required for this feature. To find out what the extra ShieldPRO features are and how to purchase, [please follow this link here](/start-here/shieldpro/compare-shieldpro-features/).
+-   [Scans overview](/components/scans/scans-overview/)
+-   [A Complete Guide To The Shield Security Scans](/components/scans/guide-to-all-scans/)
+-   [File Locker release article](https://getshieldsecurity.com/blog/shieldpro-feature-file-locker/)

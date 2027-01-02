@@ -2,10 +2,14 @@
 title: "Use Shield on multisite"
 ---
 
-You can network activate it, but you can't control Shield settings on a per-subsite basis. There is no provision to a subsite having different settings to either the main site, or another subsite.
+Install Shield once, then network activate it under **Plugins** in **Network Admin**. It then protects every site in the network.
 
-We will be providing more granular controls for Sub-sites in a future [ShieldPRO](https://getshieldsecurity.com/) release, though there is no ETA on this.
+All the sites share one set of Shield settings. Only network administrators (super admins) can change them, from the Shield menu in **Network Admin**. Administrators of individual subsites don't see this menu.
 
-So, Shield protects multisites, but there are no controls available for admin of sub-sites.
+To use ShieldPRO, [activate your license](/start-here/shieldpro/activate-a-license/) with the address of the network's main site. ShieldPRO then works on every site in the network.
 
-**Note**: If you see anything strange with the behaviour for WPMS sites, please [let us know](/start-here/getting-help/contact-shieldpro-support/) and we'll take a look.
+Before you rely on Shield across a network, check these differences:
+
+-   **Hide Login** - It has no effect on multisite. [Your login page stays at `wp-login.php`](/components/login-protection/hide-the-login-page/#if-the-new-address-isnt-in-use).
+-   **[Security Admin](/components/security-admin/security-admin-overview/)** - This uses a PIN to protect Shield and important WordPress settings. On multisite it protects fewer WordPress settings, and some restrictions don't apply to super admins. See [what it restricts on multisite](/components/security-admin/restriction-options/).
+-   **Inactive themes** - Shield may [report a theme as inactive](/start-here/basics/common-questions-about-shield/#Security-Dashboard-Shield-indicates-parent-child-theme-as-a-security--T_FPw) when another site in the network is using it. Check every site before you delete a theme.

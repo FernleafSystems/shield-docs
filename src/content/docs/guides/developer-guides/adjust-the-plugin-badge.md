@@ -2,60 +2,74 @@
 title: "Adjust the plugin badge"
 ---
 
-The [plugin badge](/components/general-settings/plugin-badge/) can be adjust in a couple of different ways using a couple of filters provided by the plugin.
+You can adjust the [plugin badge](/components/general-settings/plugin-badge/) with filters provided by the plugin, or with your own CSS. Your changes can apply to the floating badge, and to badges you add with a shortcode or widget. The text filter and CSS work without ShieldPRO.
+
+Add filter code to a small custom plugin or your child theme's `functions.php` file.
 
 <a id="Adjust-Text-Displayed-BbspY"></a>
 
 ## Adjust Text Displayed
 
-By default the text display is: _Protected By ShieldPRO_
+By default the text displayed is _Protected By_ followed by the plugin name, such as _Protected By Shield Security_. If [White Label](/components/tools/white-label-options/#Custom-Plugin-Badge-Ijb6h) is turned on, the text is _Protected By_ followed by your White Label plugin name.
 
-This may be different if there is a translation available.
+The text may be different if there is a translation available.
 
-You can adjust the text using the following filter:
+To change the text, use the `icwp_shield_plugin_badge_text` filter:
 
-~~~
-icwp_shield_plugin_badge_text
-~~~
-
-Using an anonymous function you could do the following:
-
-~~~
+~~~php
 add_filter( 'icwp_shield_plugin_badge_text', function ( $text ) {
 	return 'This Site Is Protected';
 } );
 ~~~
 
-This will change the text on the badge to read "**This Site Is Protected**"
-
-As always, this function will need to added somewhere that will always be executed, such as your theme's `functions.php` file.
+Shield prints this text as HTML, so don't include content from visitors or other untrusted sources.
 
 <a id="Adjust-All-Settings-73DLy"></a>
 
 ## Adjust All Settings
 
-Like the previous option there is a filter that will allow you to modify more settings of the badge. We recommend this is used with caution, but it will allow for more thorough adjustments of the entire badge.
+\[Pro Only\] The `shield/plugin_badge_attributes` filter lets you change more of the badge. We recommend this is used with caution, as a mistake can break the badge or its link.
 
-Please see the example laid out here:
+It passes two parameters:
 
-[https://gist.github.com/paulgoodchild/a5e39497a14cbfe90b76ff1860ec5a16](https://gist.github.com/paulgoodchild/a5e39497a14cbfe90b76ff1860ec5a16)
+1.  `$attributes` - an array with the keys below. Always return this array.
+2.  `$isFloating` - `true` for the floating badge, `false` for the shortcode or widget.
+
+You can change these keys:
+
+-   `protected_by` - the text on the badge. This replaces any text set with the filter above. Shield prints it as HTML too, so don't include content from visitors or other untrusted sources.
+-   `name` - the plugin name in the badge's screen reader labels. It doesn't change the text on the badge.
+-   `url` - the full address of the page the badge opens, starting with `http://` or `https://`.
+-   `logo` - the full URL of the badge logo.
+-   `custom_css` - extra CSS for the badge. Write it on one line, without quotes, backslashes or the characters `>`, `<` and `&`. Shield escapes these, which can break your CSS.
+-   `nofollow` - set to `true` to add `nofollow` to the badge link. The default is `false`.
+
+This example changes the text and colours of the floating badge:
+
+~~~php
+add_filter( 'shield/plugin_badge_attributes', function ( $attributes, $isFloating ) {
+	if ( $isFloating ) {
+		$attributes[ 'protected_by' ] = 'Shield is keeping you safe';
+		$attributes[ 'custom_css' ] = '#icwpWpsfSiteBadge.floating_badge { background: #1f2937; color: #ffffff; }';
+	}
+	return $attributes;
+}, 10, 2 );
+~~~
+
+If your existing code uses the deprecated filter name `icwp_shield_plugin_badge_attributes`, change it to `shield/plugin_badge_attributes`. The parameters are the same.
 
 <a id="Adjusting-Styles-GRE7Q"></a>
 
 ## Adjusting Styles
 
-The plugin badge is wrapped-up in a `div` with the following ID: `icwpWpsfSiteBadge`
-
-You can use this to directly access and modify the sub-elements to match your requirements.
-
-To learn more about the Shield Security Badge, [read this article here](https://getshieldsecurity.com/blog/feature-plugin-badge/).
+In your site's own CSS, use `#icwpWpsfSiteBadge` to style the badge and the elements inside it. To style only the floating badge, not the shortcode or widget, use `#icwpWpsfSiteBadge.floating_badge`.
 
 <a id="Plugin-Badge-Shortcode-NHv80"></a>
 
 ## Plugin Badge Shortcode
 
-You can place the plugin badge directly into any of your posts by using the following shortcode:
+To show the badge in a post or page, even when the floating badge is turned off, add this shortcode:
 
 ~~~
- [SHIELD_BADGE /]
+[SHIELD_BADGE /]
 ~~~

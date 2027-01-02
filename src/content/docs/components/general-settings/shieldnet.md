@@ -2,42 +2,42 @@
 title: "ShieldNET"
 ---
 
-  
-
-> **Important**: Individual "ShieldNET" option is removed from the plugin's settings. This system is enabled (running) automatically in the background by default.
+> **Important**: ShieldNET runs automatically in the background. There's no ShieldNET option to turn on or configure.
 
 <a id="What-is-the-ShieldNET-zs0cl"></a>
 
 ## What is the ShieldNET?
 
-ShieldNET is the all-encompassing term that covers the technology and features that we use to gather security and threat information from across our entire WordPress ecosystem.
+ShieldNET is our online service that supports the Shield plugin on your site. It also holds evidence about IP addresses.
 
-By collecting information from all active Shield Security plugins, we can offer this information back as threat intelligence to all sites running Shield.
+An IP address that's new to your site may already have attacked others. You can [check what ShieldNET knows about it](#check-an-ip-address-with-shieldnet), but Shield doesn't use this evidence to block visitors.
 
-The responsibility of identifying threats is then shifted away from individual sites to the collective.
-
-A single site only knows what it knows. But when 10,000 sites get together and share information, they each know what 10,000 sites know.
-
-This is massive. It completely transforms what’s possible when mitigating threats to our WordPress sites.
-
-For more information about ShieldNET, [read the release blog post or watch the video here](https://getshieldsecurity.com/blog/shieldnet-wordpress-network-threat-intelligence/). 
+For the background to ShieldNET, [read the 2021 launch post or watch the video here](https://getshieldsecurity.com/blog/shieldnet-wordpress-network-threat-intelligence/).
 
 <a id="How-does-the-ShieldNET-work-0yW9X"></a>
 
 ## How does the ShieldNET work?
 
-ShieldNET is enabled in the background by default.
+On every site, ShieldNET provides:
 
-Once the IP triggers the Shield [offense](/components/ip-blocking/offence-limit/) or get blocked entirely, the [IP Analysis section](/components/ip-blocking/investigate-ip-rules/) will show ShieldNET IP Reputation Score. You'll also see a small link which will direct you to the bot or not info page.
+-   The scoring rules Shield uses to judge whether a visitor is a [bot or human](/components/bot-detection/minimum-bot-score/). If Shield can't download them, it uses its built-in rules.
+-   The hostname, risk score and evidence for an IP address you check.
+-   Shield's translations.
 
-For example, a visitor triggered the plugin offenses x4 times - not entirely blocked yet. ShieldNET reputation score is highlighted in **yellow** in this example and the total score is **\-121**.
+With ShieldPRO, it also supports features such as [File Locker](/components/scans/file-locker/) and [SureSend](/components/integrations/suresend/) emails.
 
-This is probably a bad bot. If you click 'See Details' link, it'll direct you to the ShieldNET - IP Info / Bot or Not page.
+Earlier versions of Shield sent ShieldNET a record of visitors' [offenses](/components/ip-blocking/offence-limit/) and bot signals, as the launch post describes. Shield 22.6 no longer does this. It does send usage statistics, such as event totals and Shield's settings. ShieldPRO always sends them. The free version sends them only if you turn on **Anonymous Usage Statistics**.
 
-Under the Bot Signals tab for this IP, we can also see that, based on bot signals, the Total Reputation Score is **\-125** and bad bot probability **100%**.
+If your host restricts outgoing connections, see [which hostnames to allow](/components/general-settings/outbound-connections/).
 
-**Note**: It may happen that you see that the IP is blocked entirely, but the ShieldNET reputation score is zero and that the info page shows insufficient data.
+### Check an IP address with ShieldNET
 
-This just means the data isn't available - it really depends on if sites have reported the data to our API. Reverse DNS will fail sometimes too and there's nothing we can do with that.
+Open the IP address in the [Investigate IP panel](/components/ip-blocking/investigate-ip-rules/#ip-investigate-dialog). On the **Overview** tab:
 
-Read more about the [silentCAPTCHA Bot Minimum Score here](/components/bot-detection/minimum-bot-score/) and [high reputation score here](/components/bot-detection/high-reputation-bypass/).
+-   **Signal Score**, **Bot Risk** and **Local Reputation** are based on that address's activity on your own site. A higher **Signal Score** means the visitor is more likely human, and [High Reputation Bypass](/components/bot-detection/high-reputation-bypass/) lets in automatically blocked visitors whose score is high enough. Higher **Bot Risk** and **Local Reputation** percentages mean the visitor is more likely a bot. If your site has no record of the address, the panel shows "No rating" instead of these scores.
+-   **rDNS** is the address's hostname. When you open the panel, Shield sends the address to ShieldNET to look this up. It can show "Data not available", because not every address has a hostname and lookups sometimes fail.
+-   **View IP Details** opens the **IP Info / Bot Or Not** page on our website. It shows ShieldNET's risk score and evidence for the address, with details such as its country and network.
+
+The ShieldNET risk score is out of 100, and a higher score means a higher risk. It can differ from **Bot Risk**, which uses only your own site's records. ShieldNET's score and evidence aren't proof of what the address is doing now, so check its activity on your own site before you decide whether to [block it yourself](/components/ip-blocking/block-an-ip-manually/).
+
+**Note**: If ShieldNET has little or no information about an address, that doesn't mean the address is safe.

@@ -2,93 +2,73 @@
 title: "Rotate admin session tokens"
 ---
 
-Shield Security doesn't provide an option to automatically rotate user session tokens, so currently the only way to achieve this is to use a Custom Security Rule.
+Shield Security has no setting that rotates session tokens automatically. With ShieldPRO, you can create a [custom security rule](/components/custom-rules/create-a-custom-rule/) to do it. The rule below gives administrators a new token about every two hours while they use the site, which can shorten the time a stolen login cookie is useful. If the new token is issued while they're opening or saving a page in wp-admin, WordPress asks them to log in again.
 
 <a id="What-Does-It-Mean-To-Rotate-Session-Tokens-NqyK0"></a>
 
 ## What Does It Mean To Rotate Session Tokens?
 
-A session token is a unique hash used to identify a WordPress user session. A user/browser with a given session token (a cookie) uses this to "tell" WordPress who they are and that they have already logged-in to a WordPress site.
-
-With this valid session token, WordPress will grant the visitor with all the privileges of that given user.
-
-Each time a user logs in, a brand new session token is generated and assigned to that login session.
-
-When you rotate a session token, you are assigning a brand new session token to an already-logged-in WordPress user, but the key here is that the user doesn't have to goes through the entire login process again. Their session appears to continue as-normal, but they have a brand new session token.
+When someone logs in, WordPress creates a session token and stores it in their login cookie. The cookie tells WordPress which user the browser is logged in as. Rotating the token replaces it with a new one, and the old one stops working.
 
 <a id="Why-Would-You-Want-To-Rotate-A-WordPress-Session-Token-lqWRL"></a>
 
 ## Why Would You Want To Rotate A WordPress Session Token?
 
-This session token _can_ be copied and transferred to any other browser and then used to access the same WordPress site from another location.
+Someone who copies a login cookie can use it in another browser to access the site as that user. This is called session theft or hijacking. For example, malware on your computer can copy the cookie, or an attacker can read it from your requests if your site doesn't use HTTPS. Once the token has been rotated, the stolen cookie no longer works.
 
-If this is done nefariously, this is known as session theft/hijacking.
-
-One way to steal a session cookie is when you're not using HTTPS to communicate with the site - an attacker can "read" the requests you send to the site in plain text and steal the cookie. Another way to steal the session cookie is when your local computer is infected with malware that steals this cookie.
-
-To help mitigate this risk, you might want to automatically rotate a session cookie to reduce the chances that a stolen session cookie can be used by anyone else. If the token has been rotated (i.e. a new token created and the old token destroyed), then a hacker cannot use the older, stolen cookie.
-
-Watch the video: [Admin session rotation](https://vimeo.com/908570538).
-
-**Please note**<strong>:</strong> The video in this article was recorded using an older version of ShieldPRO. The steps and features shown are accurate, but the interface may look slightly different from the current version.
+Rotation doesn't prevent theft, and it only helps if your browser triggers it first. Shield can't tell which browser is yours. If the thief's browser triggers the rotation, it can get the new token, and you're signed out. If you think a cookie has been stolen, [end that user's sessions](/components/users-and-sessions/manage-active-sessions/) and change their password.
 
 <a id="Auto-Rotate-Admin-Session-Cookies-Rule-Summary-1Ji2n"></a>
 
 ## Auto Rotate Admin Session Cookies Rule Summary
 
-As you can see in this video, we demonstrate how you can rotate user session using Shield's Custom Rules Builder.
+-   **IF** a request comes from a valid public IP address; and
+-   the user is logged in; and
+-   the user is an admin; and
+-   their session token is more than 7200 seconds (2 hours) old; **THEN**
+-   replace the token and the login cookies.
 
-When we create the rules, we want the conditions to narrow down and be as specific as possible.
+If a rotation happens on a page outside wp-admin or during a background request, such as those an open wp-admin page sends, the user stays signed in and their session still expires at its original time.
+
+The video [Admin session rotation](https://vimeo.com/908570538) shows the idea in an older version of ShieldPRO. Use the steps below for the current version.
+
+### What administrators may notice
+
+- **Login records and emails.** Rotations add **User Login** entries to the WP Activity Log, although nobody signed in. If you use [login notifications](/components/users-and-sessions/login-notifications/), a rotation can also send those emails.
+- **Interrupted work.** If a rotation happens while you open or save a wp-admin page, you're taken to the login page and unsaved changes may be lost. A page opened before a rotation can also fail WordPress's security check when you submit it. Copy any unsaved work, reload the page and try again.
+- **Remember Me.** After a rotation, closing the browser can sign the user out, even if they ticked **Remember Me**.
 
 <a id="Setting-Up-Rule-Steps-2Vbmf"></a>
 
 ### Setting Up Rule Steps
 
-The first step is to navigate to "Create New Rule" page and then
+The rule becomes active as soon as you create it, and a mistake in it could lock you out. Test it on a staging site first and check [how to regain access](/guides/regain-access/check-who-can-restore-access/) before you start.
 
-1.  Select specific conditions
-    
-    **IF**
-    
-    1.  Is Valid Public IP Address; **AND**
-    2.  Is Logged In Normal; **AND**
-    3.  Is User Admin Normal; **AND**
-    4.  Shield Session Parameter Value Matches
-        
-        d1. Session Parameter: Session Token Duration (seconds)
-        
-        d2. Match Type: Greater Than
-        
-        d3. Compare Parameter Value To: 7200 seconds
-        
+1. Open **Shield → Configure → New Custom Rule**.
+2. Under **If**, use **Add Another Condition** to add these four conditions. Leave each set to **As-Is** and join them with **AND**.
+   - **Is Valid Public IP Address**, which doesn't match local or private addresses
+   - **Is Logged In Normal**
+   - **Is User Admin Normal**
+   - **Shield Session Parameter Value Matches**, with these values:
+     - **Session Parameter**: **Session Token Duration (seconds)**, which is the token's age
+     - **Match Type**: **Greater Than**
+     - **Compare Parameter Value To**: `7200`
+3. Under **Then**, select **User Session Rotate Auth Cookies**.
+4. Enter a **Rule Name**, such as **Rotate Admin Session Tokens**, and a **Description**, such as **Rotate admin session tokens after 2 hours**.
+5. Leave [**Automatically honour Shield Security PRO's existing whitelisting rules and exceptions**](/components/custom-rules/rules-builder-reference/#whitelisting-checkbox) ticked, so that Shield skips the rule for exempt requests, such as those from bypassed IPs. Tick the second checkbox to accept responsibility for the rule.
+6. Select **Create New Rule** below the form.
 
-  
+The rule appears in **Configure → Custom Rules Manager**. To stop it, switch it off there under **Active**.
 
-2.  Select response
-    
-    **THEN**
-    
-    1.  User Session Rotate Auth Cookies
+### Check that the rule works
 
-**The summarized rule is as follows**
+Use a connection with a public IP address that isn't on [Shield's bypass list](/components/ip-blocking/investigate-ip-rules/#How-to-reviewmanage-whitelisted-IPs-4tusD). Otherwise Shield skips the rule.
 
--   **IF** a request comes to the site from a valid public IP address; and
--   the user is logged-in; and
--   the user is an admin; and
--   the session parameter of session token duration is at least 7200 seconds (2 hours) ; **THEN**
--   logout the current user session.
+Check that the built-in [**Idle Timeout**](/components/users-and-sessions/session-options/#Option-Idle-Timeout-kr7E6) is **Off** or longer than two hours, and that any rule you created from the [admin idle timeout recipe](/guides/rule-recipes/set-an-admin-idle-timeout/) is switched off. Otherwise you'll be signed out during the test. Restore anything you change afterwards.
 
-3.  Give a rule name: Rotate Admin Session Tokens
-4.  Give a rule description: Rotate admin session tokens after 2 hours
-5.  Check both confirmation checkboxes
-6.  Click to create the new rule
+1. Sign in as an administrator. Open **Investigate → User Sessions** and note the **Login time** for your session. Then close all wp-admin tabs, so that an open page doesn't trigger the rotation early. Keep the browser running.
+2. More than two hours after signing in, open your site's home page in the same browser to trigger the rotation. Then open **User Sessions** again.
 
-If we go to the Manage page, we can see that the rule is created and automatically activated and it's ready to go.
+You should still be signed in, and **Login time** should be later than the time you noted. Shield shows the time of the last rotation there. If it hasn't changed, check your IP address, the rule's conditions and that the rule is switched on. If you're asked to log in when you open **User Sessions**, your home page may have been cached, so the rotation happened in wp-admin instead. This suggests the rule works but doesn't confirm it, because logging in also changes **Login time**. Repeat the test with a page that isn't cached.
 
-In case you lock yourself out of your own site because of your rules, please use a [forceoff method outlined here](/guides/regain-access/check-who-can-restore-access/) and then disable that rule.
-
-We also recommend you to read:
-
--   [What Is The Custom Rules Builder And How To Use it?](/components/custom-rules/create-a-custom-rule/) (+Video)
--   [A collection of examples for building your own custom security rules](/guides/rule-recipes/) (+Videos)
--   [A Complete Guide To The Shield's Custom Rules Builder](/components/custom-rules/rules-builder-reference/)
+If you lose access to your site, [follow the recovery guide](/guides/regain-access/check-who-can-restore-access/) and switch off the rule.

@@ -2,60 +2,55 @@
 title: "Set up email verification"
 ---
 
-[2-factor authentication (2FA)](/components/2fa/how-2fa-works/) is one of the best ways to secure account access - for any platform, WordPress included. It presents an extra obstacle, another layer of complexity to unauthorised account access.
+With email-based [2-factor authentication (2FA)](/components/2fa/how-2fa-works/), users enter a code sent to their email address after their password. A stolen password alone isn't enough to sign in.
 
-Before you start using Shield's email-based 2FA, it is very important to know the difference between the User Email Address and your WordPress Site Email Address:
+Before you start, check two email addresses:
 
--   **2FA: User Email** **Address** \- Every user name is connected with the specific email address. When you try to login with one username, verification email will always be sent to the email address connected with that user name. 
--   **2FA: WordPress Site Email** **Address** \- Is your site email address. By default, Shield uses that email address for reports sending. If you want be sure what your site email address is, go to your WordPress Dashboard and see Settings > General Settings.
-    
-    If you need to see email address Shield uses for reports sending or you want to change email address, please [follow this guide here](/components/reports/reports-overview/).
-    
+-   **Shield's Report Email** receives one verification email, which confirms that your site can send email. Make sure you can open this inbox. If you haven't set a Report Email, Shield uses the **Administration Email Address** under **Settings → General** in WordPress. You can [check or change the Report Email](/components/reports/reports-overview/#How-to-use-Report-Email-option-s9v6n).
+-   **Each user's own email address** receives their login codes. Make sure the WordPress account of anyone who'll need codes has a current address.
 
-Also, you might experience email deliverability issue. This is a [major problem for site admins](https://getshieldsecurity.com/blog/wordpress-email-deliverability/).
-
-Shield calls the standard WordPress function for sending email. It does nothing more. The reliable sending of email on a WordPress site is the responsibility of the site. If a site isn't configured to properly send emails, it can work for a while, it can work for some emails and not others, and it can stop working at any time.
-
-It's highly recommended to assess your email deliverability on your WordPress site by using a dedicated and properly configured email system such as the one we personally use - [Postmark](https://getshieldsecurity.com/blog/postmark-preferred-transactional-email/).
+If your site's email is unreliable, [fix it first](/components/2fa/test-email-delivery/#fix-your-sites-email).
 
 <a id="How-to-set-up-Shields-email-based-2FA-embi5"></a>
 
 ## How to set-up Shield's email-based 2FA
 
-To set-up Shield's email-based 2-factor authentication (2FA) properly, please follow these steps:
+**Turning email 2FA back on?** If you've already confirmed or skipped the verification email, email 2FA applies to the selected roles as soon as you save. After step 3, stay signed in and go straight to [testing a login](#test-a-login-before-you-sign-out).
 
-**1)** Go to the main sidebar menu > Configure > Users > Two-factor authentication > and enable **Enable Email Authentication** option.
+1. Go to **Shield → Configure → Users → Two-factor authentication** and switch on **Enable Email Authentication**.
 
-[![Enable Email Authentication switched on under Users and Two-factor authentication](/downloads/95de4aefb6be5f743262.jpg)](/downloads/95de4aefb6be5f743262.jpg)
+   [![Enable Email Authentication switched on under Users and Two-factor authentication](/downloads/95de4aefb6be5f743262.jpg)](/downloads/95de4aefb6be5f743262.jpg)
 
-Access to "Enable Email Authentication" option
+   The roles selected in this screenshot are only an example.
 
-**2)** Once you've done that, you'll see a message that the ability of your site to send email hasn't been verified. Before completing activation of email-based 2FA, Shield will send you an email to confirm that your site can send emails. The email subject will be "Email Sending Verification". 
+2. Under [**Enforce - Email Authentication**](/components/2fa/enforce-email-2fa/), select the roles that must use email 2FA. Administrator, Editor, Author and Contributor are selected by default. Users without a selected role won't be asked for an email code, unless you [let them turn on email 2FA themselves](/components/2fa/let-users-manage-email-2fa/) (ShieldPRO).
 
-Also, you'll probably see a notice about this inside the Shield's admin area. It will show you where exactly this email has been sent. In case you need to resend it, you may use "Resend verification email" link.
+3. Select **Save changes**, and stay signed in until you've tested a login. The first time you set this up, Shield sends the verification email and shows **Email 2FA isn't on yet**, with the address it was sent to partly hidden. Nobody is asked for an email code until you complete the next step.
 
-**Important**: Pay attention to the email address Shield points out in this notice. The email address is your WordPress site email, not your user email. The email address of your WordPress site is the right place to look for verification email. If you can't find it in your inbox, check the spam folder.
+4. In the Report Email inbox, open the email with the subject **Confirm this site can send email** and select **Confirm email works**. The link must open in a browser where you're signed in to the site as an administrator. If you aren't, sign in and open the link again.
 
-**Note:** In case you didn't verify that you site can send emails and you need to resend email with verification link, you can also disable 2FA by email option > save settings. Then, enable an option again > save settings. This will trigger another verification email.
+   The link works for 24 hours, and only the newest email's link works. If the email hasn't arrived, check the spam folder, then select **Resend** in the **Email 2FA isn't on yet** message. If it still doesn't arrive, [check your site's email delivery](/components/2fa/test-email-delivery/).
 
-**3)** Open the link provided within verification email to confirm that your site can send emails.
+   **Important**: The same message offers **Skip verification**, which turns email 2FA on without checking that email arrives. Avoid it unless you already know your site's email is reliable. If login codes don't arrive, anyone relying on email 2FA can be locked out, including you.
 
-**Note:** The link will require that you're logged into the site and if you're opening it in a different browser, then this might not work.
+5. The link opens a page that shows **Email 2FA is now available**. Email 2FA is now on for the roles you selected.
 
-Please try opening the link in the same browser/window as you're logged into your site. Otherwise, you may get a warning:
+## Test a login before you sign out
 
-_The link you followed has expired._
+The verification email only proves that your site can reach the Report Email inbox. It doesn't prove that codes reach each user's own inbox.
 
-**4)** Email-based 2FA is now set.
+1. Keep your current session open so you can change the settings if something goes wrong. You can also [save a backup code](/guides/regain-access/sign-in-with-a-2fa-backup-code/#create-a-backup-code-while-signed-in) for your account, which lets you sign in once if a login email doesn't arrive.
+2. In a private browser window, sign in with an account whose role you selected.
+3. If email is the account's only 2FA method, apart from a backup code, the code is sent automatically. Otherwise, select **Send OTP Code**.
+4. Enter the code from that account's inbox. Check the spam folder too.
 
-**5)** List user roles you want to be a subject to email authentication (under the [Enforce - Email Authentication setting](/components/2fa/enforce-email-2fa/)).
+If you reach the site as that user, email 2FA is working for that account. If the code doesn't arrive, [find the missing email](/guides/regain-access/find-a-missing-2fa-email/). If you can't fix it straight away, switch off **Enable Email Authentication** in your open session and select **Save changes**, so that nobody is locked out.
 
-Email-2FA will apply to the selected (listed) user roles _**only**_. Otherwise, this will not work for them.
+Ask your other users to check that they can receive a code too, especially if their email is with a different provider.
 
-Each time those user roles try to log into your site, Shield will ask them to verify their login with the 2FA login code provided in their email.
+## Optional settings
 
-**Note**: The 2FA Authentication Code will be sent to the email address of the user. If it's not in the inbox, it might be in the spam folder.
+With ShieldPRO, you can also:
 
-You can also [allow any user to turn-on email-based 2FA](/components/2fa/let-users-manage-email-2fa/) for their own user account (optional). Or, provide [Auto-Login Links](/components/2fa/email-auto-login-links/) for simple Email 2FA.
-
-[Email-based 2-Factor Authentication](/components/2fa/email-verification/) seem to be complicated to set-up but once you go through the whole settings process (steps listed above), you'll see how actually easy it is. It'll worth of your time because Shield's 2FA will keep you and your users safe and protected.
+-   add [Auto-Login Links](/components/2fa/email-auto-login-links/) to the emails, so users can select a link instead of entering the code.
+-   use [SureSend](/components/integrations/suresend/), Shield's own email delivery service, to send administrators' login codes.

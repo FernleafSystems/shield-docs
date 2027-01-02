@@ -2,34 +2,34 @@
 title: "Registered user comments"
 ---
 
-WordPress has this option available to help manage WordPress comments:
+Shield's [SPAM Protection feature](/components/comment-spam/spam-protection-overview/) can check comments even when WordPress would approve them automatically. You choose what happens to comments it identifies as SPAM, such as holding them for moderation. However, Shield doesn't check comments from commenters it trusts. It trusts a commenter if either of these applies:
+
+-   **Approved comments:** their email address has at least as many approved comments as your **Trusted Commenter Minimum**. The default is 1. This applies to visitors and registered users alike.
+-   **User role (ShieldPRO only):** they're logged in with a role selected in **Trusted User Roles**. By default, these are Administrator, Editor, Author, Contributor and Subscriber, so Shield doesn't check even their first comment.
+
+WordPress has a similar setting under **Settings → Discussion**, **Comment author must have a previously approved comment**:
 
 [![WordPress Discussion settings requiring a previously approved comment](/downloads/95d563ab459ae2d56210.png)](/downloads/95d563ab459ae2d56210.png)
 
-This works on the following simple principle:
+With this on, once a person has an approved comment, WordPress lets their future comments appear without holding them for approval, unless another Discussion setting holds them. Spammers can take advantage of this by posting a harmless comment, having it approved, then posting SPAM.
 
-1.  A person has previously posted one comment and it was approved by an admin.
-2.  The approval whitelists this visitor as being trusted to post comments in the future.
-3.  All future comments from this visitor/user will be automatically approved.
-
-This presents a problem because there’s nothing to say that because a person posts 1 comment that wasn’t considered spam, their future comments will be acceptable.
-
-In-fact, 1 strategy that spammers can take is to post a harmless comment, have it approved, and then come back later and post more spammy comments knowing that they’ll be accepted automatically.
-
-This issue can be mitigated by Shield's [SPAM Protection feature](/components/comment-spam/spam-protection-overview/), option 'Trusted Commenter Minimum' by increasing the minimum number of valid comments from one to ‘as many as you like‘. Even increasing this to two will go a long way to reducing spam and helping you identify spammers that employ the tactics above.
+Increasing Shield's **Trusted Commenter Minimum**, even to 2, helps against this tactic because Shield checks more of a person's comments before trusting them. It has no effect on users with a role selected in **Trusted User Roles**, and doesn't change the WordPress setting.
 
 <a id="How-to-protect-against-comments-SPAM-by-registered-users-sd8AH"></a>
 
 ## How to protect against comments SPAM by registered users
 
-To do this, you can configure 'Trusted User Roles' to automatically trust certain user roles, and not others. In this way, “subscribers” on your site will also have their comments vetted in exactly the same way as non-registered visitors. 
+These steps make Shield check registered users' comments until they reach your minimum. With ShieldPRO, this depends on deselecting their roles in step 3. Without ShieldPRO, role trust doesn't apply, so skip that step.
 
-Just go to the main  Shield sidebar menu > Configure > SPAM > Block Bot Comment SPAM > **Trusted Commenters**.  Then, set the the minimum number of approved comments before commenter is trusted and list the trusted user roles.
+1.  Go to **Shield → Configure → Spam → Comment spam**. Make sure [**Block Bot SPAM**](/components/comment-spam/automated-spam-filters/), [**Block Human SPAM**](/components/comment-spam/human-spam-filters/) or both are turned on. Without them, Shield doesn't check comments for SPAM.
+2.  Go to **Advanced options** and use the **Trusted Commenter Minimum** slider to choose 1, 2, 3, 5 or 10 approved comments.
+3.  If you have ShieldPRO, deselect the roles you don't want to trust under **Trusted User Roles**, such as Subscriber. A user with several roles is trusted if any one of them is selected.
+4.  Select **Save changes**.
 
 [![Trusted Commenters settings show a minimum of two approved comments and a list of trusted roles.](/downloads/fcf51f6f7a0f39b59bcd.jpg)](/downloads/fcf51f6f7a0f39b59bcd.jpg)
 
-Access to Trusted Commenters options
+This screenshot shows Shield 22.1.8, where these options are in the **Trusted Commenters** panel and Subscriber is still a trusted role. In Shield 22.6.0, they are under **Advanced options**, with a slider for the minimum and a button for each role.
 
-We also recommend you to read:
+Comments approved before you changed the settings count towards the minimum. For example, if your minimum is 5, Shield still trusts a subscriber who already has 5 approved comments, even with Subscriber deselected.
 
--   [Effective Tips on Stopping Comment Spam on Your WordPress Website](https://getshieldsecurity.com/blog/effective-tips-on-stopping-comment-spam-on-your-wordpress-website/)
+If you want to review every comment from subscribers, however many they've had approved, turn on **Comment must be manually approved** under **Settings → Discussion** in WordPress. This holds other visitors' comments for approval too.

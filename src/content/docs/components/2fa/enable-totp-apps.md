@@ -2,16 +2,14 @@
 title: "Enable TOTP apps"
 ---
 
-The [TOTP Authenticator Apps](/components/2fa/enable-totp-apps/) two-factor authentication helps your site users to add an authenticator app to their WordPress user profile.
+The **TOTP Authenticator Apps** setting lets your site users add an authenticator app to their WordPress account. After entering their password, they can confirm their login with a code from the app, or with any other 2FA method active on their account.
 
-**Note**: This is optional and can't be enforced.
+**Note**: Each user chooses whether to add an app. You can't require it.
 
-Any app that generates time-based one-time passwords (TOTP) is supported, including [Google Authenticator](/components/2fa/enable-google-authenticator/), LastPass Authenticator, Microsoft Authenticator and Authy.
+Any app that generates time-based one-time passwords (TOTP) is supported, including Google Authenticator, LastPass Authenticator, Microsoft Authenticator and Authy.
 
-This can be enabled under the main sidebar menu > Configure > Users > Two-factor authentication > **TOTP Authenticator Apps**.
+Go to **Shield → Configure → Users → Two-factor authentication**, turn on **TOTP Authenticator Apps**, then select **Save changes**.
 
 [![TOTP Authenticator Apps enabled in the two-factor authentication settings](/downloads/75be6f8301a23d1759e5.jpg)](/downloads/75be6f8301a23d1759e5.jpg)
 
-Access to TOTP Authenticator Apps option
-
-**Important**: This enables the functionality, but it must be then in-turn configured for **each individual user** who wishes enable it for their own account.
+**Each user** who wants to use an app must then [set up an authenticator app on their own account](/components/2fa/enable-google-authenticator/). That guide uses Google Authenticator, but the steps work for any TOTP app.

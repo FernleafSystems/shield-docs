@@ -2,24 +2,17 @@
 title: "Guide to all scans"
 ---
 
-Shield Security helps you to detect and eliminate Infected/malware files and prevent future hacks completely automatically, using its powerful [Scans zone](/components/scans/scans-overview/) which is composed of various components - automatic scanners.
+[Shield's scans](/components/scans/scans-overview/) look for changed or unexpected files, malware, known vulnerabilities and abandoned plugins. They report what they find so that you can decide what to do about it.
 
-Here, we’ve put together an informative, complete guide to the Shield scans. By following the steps outlined in this guide, you will learn how to 
-
--   configure scans through Scans zone
--   set email alert reporting from scans
--   run scans and what to do next
--   review scan results details & take actions (with examples)
-
-We also answer most common questions related to scans. 
-
-Before we get started, **please note** that the certain scanners & options are [available in ShieldPRO only](/start-here/shieldpro/compare-shieldpro-features/). 
+**Note**: Scanners and options marked \[Pro Only\] require a [ShieldPRO plan](/start-here/shieldpro/compare-shieldpro-features/) that includes them.
 
 <a id="1-Configuration--CjRLH"></a>
 
 ## #1 Configuration
 
-Start by configuring your scanners in the Scans zone in the plugin Configure section, adjust the scan options, then save the settings.
+Go to **Shield → Configure → Scans**, adjust the scan options described below, then save your changes.
+
+Some screenshots are from an earlier version. **Scan schedule** is now part of **File scanning**, and **FileLocker** is now called **Critical File Locker**.
 
 <a id="The-File-Scans-and-Malware-section-Lujc7"></a>
 
@@ -27,59 +20,52 @@ Start by configuring your scanners in the Scans zone in the plugin Configure sec
 
 [![File scanning settings show the WordPress File Scanner enabled and the selected scan areas.](/downloads/b8d29b142367d83e5d2b.jpg)](/downloads/b8d29b142367d83e5d2b.jpg)
 
-> **1) Enable 'WordPress File Scanner' (recommended)**
+> **1) Keep 'WordPress File Scanner' on (recommended)**
 
-This is a single filesystem scanner which is a combination of the 4 scanners:
+It's on by default, under **File scanning**, and combines 4 scans:
 
 -   [WordPress Core File Scan](/components/scans/core-file-scanner/)
 -   [Unrecognised Core File Scan](/components/scans/unrecognised-file-scanner/)
--   \[Pro Only\] [Plugin/Theme Scan](/components/scans/plugin-and-theme-scanner/)
-    
-    Shield also detects changes in many premium plugins and themes (using crowd-sourced checksum data).
-    
--   \[Pro Only\] [Malware Scan](/components/scans/malware-scanner/), including the [AI-based Malware scanner](https://getshieldsecurity.com/blog/malai-artifical-intelligence-php-malware-wordpress).
--   [Cloaked Plugin Detection](/components/scans/detect-cloaked-plugins/)
-    
-    Identifies plugins that are installed on your site but hidden from the WordPress Plugins interface.
-    
-    Cloaked Plugin Detection is a  part of Shield’s plugin and theme integrity monitoring. It's not a separate scan and doesn't require separate configuration.
-    
+-   \[Pro Only\] [Plugin/Theme Scan](/components/scans/plugin-and-theme-scanner/), including premium plugins and themes
+-   \[Pro Only\] [Malware Scan](/components/scans/malware-scanner/). Some plans add an [AI-based malware assessment](https://getshieldsecurity.com/blog/malai-artifical-intelligence-php-malware-wordpress).
+
+Shield also finds [cloaked plugins](/components/scans/detect-cloaked-plugins/), which are installed on your site but hidden from the WordPress **Plugins** page, so they're easy to overlook. This is a separate check with nothing to turn on.
 
 > **2) Select file scan areas** <strong>(recommended)</strong>
 
-Select which areas of your WordPress site you want to be scanned.
+Under **File Scan Areas**, select what you want to scan. Only WordPress core is selected by default, and it covers the first two scans above. The [other scan areas](/components/scans/scan-areas/) are \[Pro Only\].
+
+If you select **PHP malware**, Shield can store a copy of a flagged file and send it for analysis without asking you. [Read about this](/components/scans/malware-scanner/) first.
 
 [![File Scan Areas with all six locations selected under Scans](/downloads/7dea57a1d2d433e410cb.jpg)](/downloads/7dea57a1d2d433e410cb.jpg)
 
 > **3) Repair files automatically (optional)**
 
-If you're a beginner, best is not to do that for now. We suggest getting familiar with the entire scan process first and then you can let the Shield do this automatically for you later on.
+\[Pro Only\] **Automatic File Repair**, under **File scanning**, is off by default. After each scheduled scan, Shield tries to restore the original versions of modified files, and missing WordPress core files, in the areas you select for repair. It can repair plugins and themes only if they come from WordPress.org.
+
+**Important**: A repair replaces the whole file without asking you, so any changes you've made to it are lost. We suggest leaving this off until you're familiar with your scan results. Before you turn it on, back up your site and [review any open findings](/guides/scan-results/repair-core-files/).
 
 [![Automatic File Repair disabled for WordPress core, plugins and themes](/downloads/8c01302e7d0b8daecaba.jpg)](/downloads/8c01302e7d0b8daecaba.jpg)
 
-Access to the Automatic File Repair options
+> **4)** <strong>Scan exclusions (optional)</strong>
 
-> **4)** <strong>Auto filter results/scan exclusions (optional)</strong>
-
-\[Pro Only\] You can [exclude file/folder paths](/components/scans/exclude-files-and-folders/) you don't want to be scanned by the 'WordPress File Scanner' (optional).
+\[Pro Only\] Under **Advanced options**, you can [exclude file/folder paths](/components/scans/exclude-files-and-folders/) from the 'WordPress File Scanner'. Shield won't report problems in the files you exclude.
 
 [![Advanced scan settings show the Scan Exclusions list for file and folder paths.](/downloads/f654078d221a954c4a05.jpg)](/downloads/f654078d221a954c4a05.jpg)
 
-Access to Scan Exclusions option
+**Note**: Shield automatically [leaves out PHP files that are empty or have no code to run](/guides/scan-results/identify-irrelevant-files/). If a WordPress, plugin or theme PHP file has been emptied, it won't be reported as modified.
 
-**Important**: If there is an empty file, it won't show in the scan results. This type of file is irrelevant, does not pose any security risk and will be excluded automatically.
+> **5)** <strong>Review Next Items (optional)</strong>
 
-> **5)** <strong>Plugin And Theme Maintenance Items (optional)</strong>
-
-Under Configure > Scans > Advanced Options, you can find Review Next Items options. Here you can choose which plugin and theme maintenance items the Actions Queue asks you to review.
+Also under **Advanced options**, **Review Next Items** chooses which less urgent items the **Actions Queue**, Shield's list of issues to review, asks you to look at. These are configuration issues, plugins and themes with updates, and inactive plugins and themes. All of them are selected by default.
 
 [![Advanced scan options with plugin and theme updates selected for Review Next in the Actions Queue.](/downloads/0b307e153e0d46489f86.jpg)](/downloads/0b307e153e0d46489f86.jpg)
 
-Access to Review Next Items options
+Some items are deselected in this example.
 
 Items you leave out are no longer counted or reported anywhere, including the Actions Queue, the WordPress dashboard widget and reports.
 
-Vulnerable and abandoned plugins are always reported.
+This setting doesn't affect vulnerable or abandoned plugins.
 
 <a id="The-Vulnerabilities-Plugins-Themes-section-ej7RZ"></a>
 
@@ -87,69 +73,62 @@ Vulnerable and abandoned plugins are always reported.
 
 [![Scan settings for vulnerable and abandoned plugins, automatic updates and update delay.](/downloads/1b4279cd8f7d6d787e9b.jpg)](/downloads/1b4279cd8f7d6d787e9b.jpg)
 
-> **1)** \[Pro Only\] **Configure '**[**Update Delay**](/components/scans/update-delay/)**' feature (recommended)**
+> **1)** \[Pro Only\] **Configure '**[**Update Delay**](/components/scans/update-delay/)**' feature (optional)**
 
-Shield will delay upgrades until the new update has been available. This helps ensure updates are more stable before they're automatically applied to your site.
+Shield can make automatic WordPress core, plugin and theme updates wait for up to 7 days. This gives you time to check for problems with a release, but it can also delay urgent security fixes unless you install them yourself. It's off by default.
 
 [![Vulnerable and abandoned plugins settings with Update Delay set to two days.](/downloads/0cc26b715c3155683a62.jpg)](/downloads/0cc26b715c3155683a62.jpg)
 
-Access to Update Delay option
+> **2) Keep the '**[Abandoned Plugins Scanner](/components/scans/abandoned-plugins/)**' on (recommended)**
 
-> **2) Enable the '**[Abandoned Plugins Scanner](/components/scans/abandoned-plugins/)**' (recommended)**
+This finds plugins from WordPress.org that haven't been updated there for more than 2 years. It's on by default.
 
-This will scan plugins on your site for whether they've been abandoned.
+> **3)** \[Pro Only\] **Keep the '**[Vulnerability Scanner](/components/scans/vulnerability-scanner/)**' on (recommended)**
 
-> **3)** \[Pro Only\]  **Enable the '**[Vulnerability Scanner](/components/scans/vulnerability-scanner/)**' (recommended)**
+This compares the versions of your installed plugins and active theme against a list of known vulnerabilities. It's on by default with ShieldPRO.
 
-This will scan your list of the installed plugins/themes and compare their current versions against a list of known plugin/theme vulnerabilities.
+You can also turn on **Automatic Updates** for vulnerable plugins. It's off by default and doesn't include themes. These updates install without asking you and ignore **Update Delay**, so make sure your site is backed up regularly.
 
-\[Pro Only\] You can also apply updates automatically to vulnerable plugins/themes.
+<a id="the-filelocker-section"></a>
 
-#### **The 'FileLocker' section**
+#### **The 'Critical File Locker' section**
 
-**1) Lock files against tampering and changes (recommended)**
+> **1) Detect changes to important files (recommended)**
 
-\[Pro Only\] Enable ' [File Locker](https://getshieldsecurity.com/blog/shieldpro-feature-file-locker/)'.
+\[Pro Only\] Select the files you want [File Locker](/components/scans/file-locker/) to watch. None are selected by default. Shield saves a copy of each file as it is now, so first make sure it contains only code you trust.
 
 [![FileLocker settings with the WordPress configuration, theme functions and root files selected](/downloads/5fc22757713a743b91dd.jpg)](/downloads/5fc22757713a743b91dd.jpg)
 
-This will detect changes to the most important files, then lets you examine contents and revert as required. 
+If a file changes, you can compare the two versions, then keep the change or restore the saved copy. File Locker doesn't stop a file from being changed.
 
 <a id="The-Scan-Options-section-B4Pb_"></a>
+<a id="the-scan-schedule-section"></a>
 
-#### **The 'Scan Schedule' section**
+#### **Scan schedule**
 
-> **1)** \[Pro Only\] **Set the** [daily scan frequency](/components/scans/daily-frequency/) **(recommended)**
+> **1)** \[Pro Only\] **Set the** [daily scan frequency](/components/scans/daily-frequency/) **(recommended)**
 
-To improve security, increase the number of times to run all scans per day.
+All the scans you've turned on run once a day by default. To find problems sooner, go back to **File scanning** and increase **Daily Scan Frequency**, up to 24 times a day.
 
-[![The scan schedule is set to four scans per day, one every six hours.](/downloads/de3738a05aca466a80e9.jpg)](/downloads/de3738a05aca466a80e9.jpg)
-
-By default, the hour at which the cron is set to run is 3 a.m. You can override the hour at which the Shield crons run, including the scans by using this filter:
-
-[https://gist.github.com/paulgoodchild/6a4d299a21246ca1c058335dfb352a29](https://gist.github.com/paulgoodchild/6a4d299a21246ca1c058335dfb352a29)
-
-  
+Shield picks a random start time between 1 a.m. and 8 a.m. in your site's timezone. You can [change the start hour](/components/scans/daily-frequency/#change-the-start-hour).
 
 <a id="2-Set-email-alerts-from-your-site-scans-Xtxi-"></a>
 
-## #2  Set email alerts from your site scans
+## #2 Set email alerts from your site scans
 
-This is accessible from within the Shield main navigation menu > Configure > Reports.
+Go to **Shield → Reports → Reporting & Alerts Configuration → Email notifications**.
 
-choose an alert profile or pick which scan findings and site changes trigger an email. Set a separate schedule for your security summary, including custom alerts.
+The **Recommended** alert profile is selected by default. Choose another profile, or pick which scan findings and site changes trigger an email. See [Alert options](/components/reports/alert-options/) for what each profile includes. Shield emails you once about new findings, so check the **Actions Queue** for any that are still open.
 
-[Read more about this here.](/components/reports/alert-options/)
+You can also set a separate schedule for your [security summary](/components/reports/security-summary/).
 
 <a id="3-Run-scans-lMlPO"></a>
 
 ## #3 Run scans
 
-You can let the scans run automatically for you. How often they'll run depends on your 'Scan Frequency' setting (explained above).
+Scans run automatically once a day, unless you change [**Daily Scan Frequency**](#the-scan-schedule-section).
 
-Each time the scans are completed, the results will be displayed in the Fix Now.
-
-If you want to do manual scans, for any reason, you can do that from within Actions Queue section as shown in the screenshot below.
+To [run a scan yourself](/components/scans/run-a-manual-scan/), go to **Shield → Actions Queue → Run Manual Scan**, choose your scans and select **Run Scans Now**. File Locker and cloaked plugin checks run separately, so they aren't in this list.
 
 [![Manual scan selection for WordPress files, vulnerabilities and abandoned plugins](/downloads/9c37f274db6cf76f5603.jpg)](/downloads/9c37f274db6cf76f5603.jpg)
 
@@ -157,151 +136,120 @@ If you want to do manual scans, for any reason, you can do that from within Act
 
 ## #4 Review scan results details & take actions
 
-So, when the scans are completed (either automatically or manually by you), you'll need to 
+When a scan has finished:
 
-1.  Go to Actions Queue section > Fix Now  (see the screenshot below)
-2.  Review the scan results details through Scan Results page
-3.  Take actions (decide what you want to do with them)
-
-  
+1.  Go to **Shield → Actions Queue → Fix now**. Less urgent items, such as unidentified files in _wp-content_, are under **Review next**
+2.  For file findings, select **View files** (the button includes the number of files) to open the results table
+3.  Review each finding, then decide what to do with it
 
 [![Actions Queue with Fix now selected while a WordPress filesystem scan is running.](/downloads/3be038b099f96c7eaf55.jpg)](/downloads/3be038b099f96c7eaf55.jpg)
 
-Here are examples of the **Scan Results page** for each scanner and what actions are available. 
+Files can be marked as [modified, unrecognised or unidentified](#What-is-the-difference-between-unrecognised-modified-and-unident-2yp__). Select a file in the table to see its details and contents. For a modified file, **Changes (Diff)** compares it with the original, if Shield can get one. If you can't explain a file or a change, leave the finding open and [assess it as suspected malware](/guides/scan-results/assess-suspected-malware/).
+
+**Before you repair or delete a file**, back up your site's files and database, and use **Download file** in the file details to keep a private copy.
+
+-   **Repair** replaces the whole file with the original, so any changes you need in it are lost. It's available only for modified or missing WordPress core files, and modified files in some WordPress.org plugins and themes.
+-   **Delete** removes the file from your site.
+-   **Repair or delete** repairs the selected files where repair is available. If it isn't, files that are unrecognised, unidentified or flagged as malware may be deleted.
+-   **Ignore** hides the finding. It doesn't make the file safe, and the finding can stay hidden even if the file changes later.
 
 > **1) WP Core File Scanner**
 
-If there are modified, missing, or unidentified WP core files detected, they will be flagged in the "WordPress Core Files" scan results.
+Modified or missing WordPress core files are listed under **WordPress Files**. See [how to repair core files](/guides/scan-results/repair-core-files/).
 
-Before you take any action, best is to review a file first. You can click on it from within scan results table to open it to see the original file content, the differences and other info. Or, download it.
-
-Then you can decide if you want to ignore/unignore, delete or repair it.
+\[Pro Only\] If you scan the **WordPress site root**, files there that aren't part of WordPress are also listed, as **Unidentified**. Your host or a plugin may have added them. Ignore a file only if you know what it is and expect it to be there.
 
 [![WordPress Files results highlighting the Ignore action for a selected unidentified file.](/downloads/31b4d9f766c0bf8b1c0f.jpg)](/downloads/31b4d9f766c0bf8b1c0f.jpg)
 
-  Example: Ignore unidentified file
-
-If ignored, file will be accepted (whitelisted) by the scanner and won't show up in the scan results in a future. 
-
-Unidentified files in _wp-content_ with no other findings appear together under Review next and no longer trigger critical alerts.
+\[Pro Only\] If you scan the **WP Content directory**, unidentified files in _wp-content_ with no other findings appear together under **Review next** and don't trigger critical alerts.
 
 [![Actions Queue shows unidentified files under Review next, with a button to view them.](/downloads/b25c9102355a602fe862.jpg)](/downloads/b25c9102355a602fe862.jpg)
 
-Review next: Access to Unidentified files in wp-content
-
-You can also filter these files by folder and file type, preview the matches, and ignore them all in one step.
+You can filter these files by folder and file type. Choose a folder and review the matches. If you expect them all to be there, select **Ignore \[number\] in this folder**. Files that don't match your filters aren't ignored.
 
 [![Unidentified Files results can be filtered by folder and file type.](/downloads/ca789f7cbb000d65f53c.jpg)](/downloads/ca789f7cbb000d65f53c.jpg)
 
-Unidentified files in wp-content: Filter & action options
-
 > **2) Unrecognised File Scanner**
 
-Unrecognised files detected in the WP core. Review the file and then you can delete or ignore it. For example:
+Extra files in the `wp-admin` and `wp-includes` folders are also listed under **WordPress Files**, as **Unrecognised**. Some may be [left over from an earlier WordPress version](/guides/scan-results/check-unrecognised-files-after-an-upgrade/). Review each file, then delete or ignore it, or leave the finding open if you're unsure.
 
-[![WordPress Files results highlighting repair, deletion and ignore actions for an unrecognised file.](/downloads/5e5bb31ba6f26b206155.jpg)](/downloads/5e5bb31ba6f26b206155.jpg)
+[![WordPress Files results highlighting the delete and ignore actions for an unrecognised file.](/downloads/5e5bb31ba6f26b206155.jpg)](/downloads/5e5bb31ba6f26b206155.jpg)
 
-Example: Delete, ignore unrecognised file
+Your web host can help you work out whether your site needs a file.
 
-If you're unsure which unrecognised core files you should keep or delete, talk with your web host and they'll help you determine what's best for your site.
+> **3) Plugin/Theme Scanner - plugin files**
 
-> **3) Plugin/Theme Scanner -  plugin files**
+\[Pro Only\] Results are listed under each plugin's name. Modified files can be ignored, or repaired if Shield offers **Repair**. Unrecognised files, which aren't part of the plugin, can be deleted or ignored.
 
-Modified plugin file detected. Review the file first and then you can repair or ignore it.
-
-If you personally made changes to this file and you're sure it's legit, you can ignore it. 
-
-The unrecognised plugin file can be deleted or ignored. 
+If you changed a file yourself and you're sure it's legitimate, you can ignore it. Updating or repairing the plugin can still overwrite your change.
 
 [![Modified Classic Editor file with repair, delete and ignore actions highlighted](/downloads/7ab9f0681c4278f15a44.jpg)](/downloads/7ab9f0681c4278f15a44.jpg)
 
-Example: Ignore, repair modified plugin file
-
-If you're unsure which unrecognised plugin files you should keep (ignore) or delete, you may reach out the plugin author and ask them if those files are legit or not. If legit, you can click to ignore them. If not, you can delete.
+If you're unsure about an unrecognised file, ask the plugin author whether it belongs to your version of the plugin. Leave the finding open until you know. If they don't recognise it, [assess it as suspected malware](/guides/scan-results/assess-suspected-malware/) before you delete it.
 
 > **Plugin/Theme Scanner - theme files**
 
-Modified theme file detected. Review the file first. You can repair or ignore modified file, or delete or ignore the unrecognised one. 
+\[Pro Only\] Theme files work the same way as plugin files. If you're unsure about one, ask the theme author.
 
 [![Modified Twenty Twenty-Five theme file with repair, delete and ignore actions](/downloads/a4bc791922d91bfc19fd.jpg)](/downloads/a4bc791922d91bfc19fd.jpg)
 
-Example: Ignore, repair modified theme file
+> **4) Vulnerability Scanner**
 
-Same as for plugin files - if you personally made changes to this theme file and you're sure it's legit, you can ignore it. 
+\[Pro Only\] Plugins and themes with known vulnerabilities are listed under **Vulnerabilities**. Select **Vulnerability Lookup** to read about the vulnerability. You can't ignore these findings.
 
-If you're unsure which unrecognised theme files you should keep (ignore) or delete, you may reach out the theme author and ask them if those files are legit or not. If legit, you can click to ignore them. If not, you can delete.
+Back up your site, then:
 
-> **4) Vulnerabilities Scanner**
-
-Known plugin vulnerabilities detected. You'll need to upgrade plugin to the latest version. Just click the 'Go to updates' link and upgrade. If no updates available yet, best is to remove the plugin for now. 
-
-There is also a "Vulnerabilities Lookup" link you can use to view the list of vulnerabilities and other info.
+-   **If you see "Go to updates"**, select it and install the update.
+-   **If you see "Go to plugin" or "Go to theme"**, WordPress has no update for it. Check with its developer for a fixed version. Until you can install one, the safest option is to [delete the plugin or replace the theme](/components/scans/vulnerability-scanner/#what-to-do-when-a-vulnerability-is-found). Deleting a plugin can also delete its settings and data.
 
 [![Actions Queue showing vulnerable plugins under Fix now, with update and vulnerability lookup buttons.](/downloads/17028bfa5f9eccc5addd.jpg)](/downloads/17028bfa5f9eccc5addd.jpg)
 
-Example: Vulnerable plugin & actions
-
-The vulnerable plugins will be flagged on the Plugins page as well.
+Vulnerable plugins are flagged on the WordPress **Plugins** page as well.
 
 [![Installed Plugins highlighting the Vulnerable filter and a plugin update warning with a More Info link.](/downloads/34327538fe14f52957cd.jpg)](/downloads/34327538fe14f52957cd.jpg)
 
-Example: Vulnerable plugin highlighted & More Info link
-
 > **5) The Abandoned Plugin Scanner**
 
-The abandoned plugin detected. You can ignore the alert (not recommended) or replace this plugin with an alternative because it can pose a security risk.
+Plugins that haven't been updated on WordPress.org for more than 2 years are listed under **Abandoned Assets**. This doesn't prove that a plugin is unsafe, but any vulnerabilities found since its last update may not have been fixed.
+
+We recommend [replacing the plugin, or removing it if you don't need it](/components/scans/abandoned-plugins/#how-does-the-abandoned-plugin-scanner-work). Back up your site first. If you decide to keep it for now, you can ignore the finding.
 
 [![Abandoned Assets in the Actions Queue offers Go to plugin and Ignore for each listed item.](/downloads/fa640b4a44ca4f9ac536.jpg)](/downloads/fa640b4a44ca4f9ac536.jpg)
 
-Example: Abandoned plugin detected & action
-
 > **6) Malware Scanner**
 
-WP core, plugin, theme files suspected of being malware. 
-
-PHP Malware is a complex topic and scanning for malware is not simple. Please take a moment to [read some of the help around this topic](/components/scans/malware-scanner-faq/). 
-
-Also, read about the Shield's AI-based Malware scanner [here](https://getshieldsecurity.com/blog/malai-artifical-intelligence-php-malware-wordpress). 
-
-You can click detected files directly from within scan results table and check it with the AI-based Malware scanner as well. This will give an estimation as to whether a file is malware, or clean of malicious code.
-
-[![Malware lookup tab showing file submission warnings and the required acknowledgement.](/downloads/3d4f05465ebd3594487d.jpg)](/downloads/3d4f05465ebd3594487d.jpg)
-
-Example file: AI-based Malware lookup
-
-So, you can examine these files first and then click to ignore, repair or delete them. 
-
-Before you take any action, we highly recommend you to examine the files and read this help article:
-
-[Is This Malware?](/guides/scan-results/assess-suspected-malware/)
+\[Pro Only\] Files containing code that looks like malware are listed under **PHP Malware**. Legitimate code can also be flagged, so [assess each file](/guides/scan-results/assess-suspected-malware/) before you repair, delete or ignore it. To learn more, read the [Malware scanner FAQ](/components/scans/malware-scanner-faq/).
 
 [![A selected PHP malware finding offers Repair or delete and Ignore actions.](/downloads/bf169835a054ca1c8fe8.jpg)](/downloads/bf169835a054ca1c8fe8.jpg)
 
-Example: The unrecognised malware file detected in WP core. Delete/ignore actions.
+Example: An unrecognised file in WP core classified as malware.
 
-Shield hides malware matches marked 'Predicted clean' by default. You can still see them in the malware results.
+Plans that include [MAL{ai}](/components/scans/malware-scanner-faq/#What-is-MALai-4wz-v), Shield's AI-based malware analysis, can show whether a flagged file is likely to be malicious. A prediction is an estimate, not proof.
+
+Shield hides malware matches marked 'Predicted clean' by default. To see them, select **Display results → Show Predicted Clean Results**.
 
 [![PHP malware scan menu for showing predicted clean, ignored, repaired or deleted results](/downloads/887fce64ee5fe2792cd4.jpg)](/downloads/887fce64ee5fe2792cd4.jpg)
 
-Access to Show Predicted Clean Results option
+On the same plans, you can also request an assessment of a PHP file that isn't flagged as malware, such as an unidentified file. Open its details and select **MAL{ai} Lookup**. Make sure the file contains no private data, then tick the box to accept the warnings and select **Run MAL{ai} Query**. This sends the file to Shield's MAL{ai} service.
+
+[![Malware lookup tab showing file submission warnings and the required acknowledgement.](/downloads/3d4f05465ebd3594487d.jpg)](/downloads/3d4f05465ebd3594487d.jpg)
 
 > **7) Cloaked Plugins**
 
-[Review cloaked plugins](/components/scans/detect-cloaked-plugins/) and take action.
+Plugins hidden from the WordPress **Plugins** page are listed under **Cloaked Plugins**. Select a plugin's name to see its details, then follow [how to review cloaked plugins](/components/scans/detect-cloaked-plugins/#review-and-take-action).
 
-[![Actions Queue highlighting cloaked plugins and the Ignore and Always ignore controls.](/downloads/39304b6fa4937c783082.jpg)](/downloads/39304b6fa4937c783082.jpg)
+[![Cloaked Plugin details explaining why Site Kit was flagged and showing options to ignore it](/downloads/9d569537b2d6b4fc8e67.jpg)](/downloads/9d569537b2d6b4fc8e67.jpg)
 
-Review cloaked plugins and actions
-
-Every cloaked plugin includes an Ignore option. Use it only when you recognise the plugin and have confirmed that it's expected on your site.
-
-**Note**: Not all cloaked plugins will have the same available actions. Every detected plugin can be ignored, but the Manage Plugin and Deactivate Plugin options are only available where they apply to that individual plugin.
+Ignore a plugin only if you recognise it and have confirmed that it's expected on your site. Shield doesn't deactivate or remove cloaked plugins for you.
 
 > **8) File Locker**
 
-For example, if your theme’s functions.php file changes, you can review the changes and accept them or restore the original file contents.
+\[Pro Only\] If a file you selected changes, such as your theme's `functions.php`, it's listed under **Critical File Locker**. Compare the two versions and download any you may need, then choose:
 
-We hope that the above steps/details were helpful for you. Now, we are going to answer most common questions related to scans...
+-   **Restore File** overwrites the current file with the saved copy.
+-   **Accept Changes** keeps the current file and replaces the saved copy with it.
+
+See [how to review a changed file](/components/scans/file-locker/#review-a-changed-file).
 
 <a id="5-Most-common-questions-1p3Bc"></a>
 
@@ -311,132 +259,111 @@ We hope that the above steps/details were helpful for you. Now, we are going to 
 
 ##### **How can I adjust scanner notices about plugin/theme update/active status?**
 
-You can use filters to adjust whether Shield warns about inactive plugins/themes or those with updates. 
+Go to **Shield → Configure → Scans → Advanced options** and choose what to include under **Review Next Items**.
 
 <a id="I-received-alert-report-by-email-What-should-I-do-next-4NLw2"></a>
 
 ##### **I received alert report by email. What should I do next?**
 
-The alert email report contains a summary of the most recent scans on your site.
+A scan alert email summarises the new findings from a scan. Select **Review scan results** in the email to open the **Actions Queue**, then follow [#4 Review scan results details & take actions](#4-Review-scan-results-details--take-actions-OPpUt) above.
 
-Inside this email, click the “View Report” link to open the Security Alert (Scan Report) HTML page, where you can review all scan results in detail.
-
-Then, review the scan results and take actions (please see "#4 Review scan results details & take actions" above).
-
-If there is nothing in scan results, please note that, depending on previous actions taken on the site or file system changes, the results received in alert email report may no longer be available to view.
+A finding may no longer be listed if it has been resolved or ignored since the email was sent.
 
 <a id="Where-can-I-find-the-list-of-filesplugins-detected-by-the-scans-80AHp"></a>
 
 ##### Where can I find the list of files/plugins detected by the scans?
 
-This can be seen in your [WP Activity Log](/components/logs/review-site-activity/) entries, under Investigate section.
+Current findings are in the **Actions Queue**. For earlier scans, look for **Items Found In Scan** events in your [WP Activity Log](/components/logs/review-site-activity/), under **Investigate**. Each event lists up to 30 items.
 
 <a id="Where-can-I-see-what-filesplugins-have-been-deletedrepairedupdated-uu4pT"></a>
 
 ##### Where can I see what files/plugins have been deleted/repaired/updated?
 
-This can be also seen in your [Activity Log](/components/logs/review-site-activity/). Here are few examples:
+These are also in your [WP Activity Log](/components/logs/review-site-activity/). Look for these events:
 
-- Item (file) repaired
+- **Scan Item Repair Success**
 
-- Item (file) deleted
+- **Scan Item Delete Success**
 
-- Plugin upgraded (e.g. vulnerable plugin)
-
-**Hint**: If you need any information about scans activities, best is to use your [Activity Log](/components/logs/review-site-activity/). 
+- **Plugin Upgraded**
 
 <a id="How-can-I-get-instant-alerts-on-the-vulnerable-pluginsthemes-and-File-VeI_c"></a>
+<a id="how-can-i-get-instant-alerts-on-the-vulnerable-pluginsthemes-and-file-locker-changes"></a>
 
-#### How can I get instant alerts on the vulnerable plugins/themes and File Locker changes?
+#### How can I get alerts about vulnerable plugins/themes and File Locker changes?
 
-You can use "Instant Alerts" options [detailed here](/components/reports/alert-options/).
+\[Pro Only\] Both email alerts are on by default. You can change them in your [alert options](/components/reports/alert-options/). Neither is instant. Shield sends vulnerability alerts after a scan finds something new, and File Locker alerts after it detects a change.
 
 <a id="File-is-flagged-as-malware-but-it-isnt-What-should-I-do-_ST95"></a>
 
 ##### File is flagged as "malware" but it isn't. What should I do?
 
-If you examined a file and you're sure it's legit, you may click to ignore it in the Scan Results. When you do this, it sends that as a "false positive" signal to ShieldNET, so that in the future it probably won't be picked up on the scans. You may [read more about this here](https://getshieldsecurity.com/blog/shieldnet-wordpress-network-threat-intelligence/).
+First, [check that it's a false positive](/guides/scan-results/review-false-positives/#how-do-i-check-a-finding). If it is, you can ignore that file in the scan results. This hides the finding on your site. It doesn't report the file to Shield as clean.
 
 <a id="How-can-I-reveal-the-ignored-scan-results-SZ0wE"></a>
 
 ##### How can I ignore scan results in bulk?
 
-You can do this by using the 'Ignore All Results' option, from within scan results table.
+Review every result first, because this can hide real problems. To ignore some of them, select their rows in the results table, then select **Ignore**. To ignore them all, select **Ignore all results**. It also ignores results you haven't selected and results hidden by a search.
 
 [![WordPress file scan results with Ignore all results highlighted](/downloads/8e1969001fad83ef2ef6.jpg)](/downloads/8e1969001fad83ef2ef6.jpg)
 
-Example: Ignore all WP files
-
 <a id="How-can-I-reveal-the-ignored-scan-results-cNJkI"></a>
+<a id="how-can-i-reveal-the-ignored-scan-results"></a>
+<a id="How-to-un-hide-the-ignored-repaired-and-deleted-scan-results-GsWYh"></a>
+<a id="how-to-un-hide-the-ignored-repaired-and-deleted-scan-results"></a>
 
-##### How can I reveal the ignored scan results?
+##### How can I reveal ignored, repaired or deleted scan results?
 
-You can do this by using the 'Clear Ignore Flags' option, under the the Run Manual Scan.
+Above the file results table, open **Display results** and select **Show Ignored Results**, **Show Repaired Results** or **Show Deleted Results**. This changes only what the table shows. If there's no table to open, see [Show ignored or repaired results](/guides/scan-results/show-ignored-or-repaired-results/).
 
-Just select this option and click to run scans. The all previously ignored scan results will show up in the Scan Results page.
+To stop ignoring a file, select the eye icon (**Unignore**) in its row.
+
+[![An ignored Classic Editor file appears in scan results with the Unignore action highlighted.](/downloads/f836b4ee18e5900c9f98.jpg)](/downloads/f836b4ee18e5900c9f98.jpg)
+
+To stop ignoring everything at once, use the [**Clear Ignore Flags**](/guides/scan-results/show-ignored-or-repaired-results/#clear-ignore-flags-with-a-new-scan) option when you run a manual scan. It clears every ignored result for the scans you select, and Shield doesn't keep a list of what you had ignored. Any problems the scan still finds are then listed again.
 
 [![Clear Ignore Flags is checked on the manual scan screen to reveal previously ignored results.](/downloads/f77b71a92b7238fc4858.jpg)](/downloads/f77b71a92b7238fc4858.jpg)
-
-Clear Ignore Flags option
-
-For example, if you are sure that there is a modified WP core file and that you may have ignored it, use this option to reveal it. 
-
-You can also reveal individual files by using "Unignore" option directly form within the scan results table.
-
-[![WordPress Files results highlighting repair, deletion and ignore actions for an unrecognised file.](/downloads/5e5bb31ba6f26b206155.jpg)](/downloads/5e5bb31ba6f26b206155.jpg)
-
-Example: Unignore WP files
-
-<a id="How-to-un-hide-the-ignored-repaired-and-deleted-scan-results-GsWYh"></a>
-
-#### How to un-hide the ignored, repaired and deleted scan results
-
-You can use "Display Results" [detailed here](/guides/scan-results/show-ignored-or-repaired-results/).
 
 <a id="What-is-the-difference-between-unrecognised-modified-and-unident-2yp__"></a>
 
 ##### What is the difference between "unrecognised", "modified" and "unidentified" file?
 
-The unrecognised file is a file that's been added to your site. This file is not a part of your original WP core, plugin or theme installation files. It can be manually deleted or ignored.
-
-Modified file is a file that's been changed either by you or someone else. It can be automatically or manually repaired or manually ignored.
-
-Unidentified file is a file that can't be defined. It's likely false-positive but best is to review it first, use MAL{ai} Lookup to ensure it's clean (see <strong><em>#</em></strong><strong>_6) Malware Scanner_</strong>).
-
-It's unlikely that it'll contain malware code but if it does, you can ask your host to remove that file for you. If the MAL{ai} lookup scan shows it's clean, you can click to ignore it from Scan Results table.
+-   **Unrecognised** - An extra file inside WordPress's own folders, a plugin or a theme. It isn't one of the files Shield expects there.
+-   **Modified** - A WordPress, plugin or theme file whose contents differ from the original. If Shield can't get the original, it means the file has changed since Shield first recorded it.
+-   **Unidentified** - A file in _wp-content_ or the main WordPress folder that Shield has no original to compare with. Plugins and hosts often create these, so the status alone doesn't mean the file is harmful or safe. Find out what created it before you ignore it.
 
 <a id="Can-I-set-scanners-to-auto-repair-or-delete-modifiedunrecognised-file-zx7vI"></a>
 
 ##### Can I set scanners to auto repair or delete modified/unidentified files?
 
-You can set scanners to [auto repair modified files](/guides/scan-results/repair-core-files/).
+\[Pro Only\] You can set Shield to [repair modified files, and missing WordPress core files, automatically](/guides/scan-results/repair-core-files/#How-to-access-the-Automatic-File-Repair-options-8LJxz). It replaces them without asking you first.
 
-However, the unrecognised/unidentified files detected in the WP core, plugins, themes can't be set to auto delete because this is too risky. Maybe you need those files for the normal function of your site and if you auto delete it accidentally, site may break 
+Shield never deletes unrecognised or unidentified files automatically, because your site may need them to work.
 
-So, to remove these type of files, you'll need to do that manually through Scan Results page by using either "Repair or delete" option or "Delete" icon.
+To remove one yourself, first make sure your site doesn't need it and back up your site. Then:
+
+-   **Unrecognised files** - Select the **Delete** icon in the file's row.
+-   **Unidentified files under WordPress Files** - Select the file's row, then **Repair or delete**.
+-   **Unidentified files under Review next** - Shield has no delete option here. Delete the file with your host's file manager, or ask your host to do it.
 
 [![WordPress Files scan highlighting the repair or delete action for an unrecognised file.](/downloads/1a043a0b9080eceede14.jpg)](/downloads/1a043a0b9080eceede14.jpg)
 
-Example: Unrecognised WP file select/delete
-
 <a id="How-does-Shield-repair-ie-plugin-files-lI4Lm"></a>
+<a id="how-does-shield-repair-ie-plugin-files"></a>
 
-##### How does Shield repair i.e. plugin files?
+##### How does Shield repair plugin files?
 
-If the plugin is on wordpress.org then we can download the files. if we can download the files we can replace the files on the site.
+If the plugin is from WordPress.org, Shield downloads the original file for your installed version and replaces the one on your site. Any changes you've made to it are lost.
 
-If we can replace the files on the site, we can repair the files by removing the existing file and replacing it with the file from wordpress.org.
+Some WordPress.org plugins can't be repaired this way. See [why **Repair** may be missing](/guides/scan-results/troubleshoot-a-failed-repair/#if-repair-is-missing).
 
 <a id="Where-can-I-find-more-information-about-Shield-scans-BpI05"></a>
 
 ##### Where can I find more information about Shield scans?
 
-You may use our [Knowledge Base here](/components/scans/) or use a "Search Box" inside the plugin area or help widget.
+See all our [scan guides](/components/scans/). Inside Shield, you can use the search box in the menu, or press Ctrl+K on any Shield page, to find a setting by name.
 
-Or, you can press Ctrl+K on any Shield page, to find a setting by name and see where it lives and its current value.
+Most scan options also have a **?** icon that links to help.
 
-Apart from this, there are "info/blog" help links for each of the options.
-
-The Scans section also links to the complete guide to scans.
-
-If you still need help, [this is how to reach out to us](/start-here/getting-help/contact-shieldpro-support/).
+If you still need help, [contact ShieldPRO support](/start-here/getting-help/contact-shieldpro-support/).

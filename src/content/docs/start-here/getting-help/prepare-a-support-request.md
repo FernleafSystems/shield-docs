@@ -2,50 +2,38 @@
 title: "Prepare a support request"
 ---
 
-If you're sending support requests to us, you'll need to ensure you're doing all you can to help us get to the bottom of it.
+Our 1-to-1 technical support is for ShieldPRO members. If you use the free version of Shield, you can [ask on the public support forum](#2-Did-you-search-the-forums-and-the-helpdesk-RB4xQ).
 
-If you don't give us what we need, we can't give you what you need - the solution!
-
-So, you will likely be directed here if your support request doesn't meet the minimum requirements. Here are the requirements and guidelines. If you continue to ignore these, then your requests will also be ignored - our support team has finite resources and time. If you respect it, you'll have a much more pleasant experience with us.
-
-We _really_ appreciate your understanding<em>.</em>
+Before you contact us, [check whether your question already has an answer](#2-Did-you-search-the-forums-and-the-helpdesk-RB4xQ), then gather the details below. If we've sent you here, one of these still needs doing.
 
 <a id="1-Provide-a-clear-concise-and-detailed-description-of-the-problem-0FHlX"></a>
 
 ## **1) Provide a clear, concise, and** <strong>detailed</strong> <strong>description of the problem.</strong>
 
-An example of unclear descriptions are:
+"I can't log in" or "It doesn't work" is a good introduction, but we need more detail to find the cause. Tell us:
 
--   I can't login
--   I'm blocked
--   I'm locked out
--   It doesn't work
+-   What you were trying to do and what you expected to happen.
+-   What happened instead, and when.
+-   The exact wording of any messages you saw.
+-   The steps that make the problem happen again, if you know them.
+-   The **URL** of the page where it happens.
+-   If one of our guides sent you here, any other details it asked for.
 
-These make for good introductions, but they tell us nothing.
+For example, if you can't log in, tell us whether the login page loads and whether the problem occurs at the password or 2-factor authentication step. If you're blocked or locked out, tell us what you were doing just before it happened.
 
--   How are you locked out? What messages do you see? What precipitates a lock out?
--   You cant login? Are there error messages? Does the page even load? Is it 2-factor authentication related?
--   What are any and all error messages you see.
--   "_It doesn't work_" Tells us nothing.
--   Can you point us to a **URL** that clearly demonstrates the problem?
+If a page is blank or shows a server error, [find the error logs](/start-here/getting-help/find-the-error-logs/) if you can, and send only the relevant lines.
 
-If your support request doesn't meet this very basic minimum, you'll be directed to this page until it does.
+**Never send passwords, 2-factor authentication codes or recovery codes.** Remove private details, such as email addresses and access tokens, from logs, screenshots and URLs before you share them.
 
 <a id="2-Did-you-search-the-forums-and-the-helpdesk-RB4xQ"></a>
 
 ## **2) Did you search the forums and the helpdesk?**
 
-We provide a huge helpdesk of documentation. It's there for you at any time of the day or night and the more you consult with it, the more you'll learn about the product.
+Search the [Shield Help Centre](/) and the [Shield support forum on WordPress.org](https://wordpress.org/support/plugin/wp-simple-firewall).
 
-The best help you can get is the help you can give yourself by understanding the products better. The documentation helps with this.
+If you use the free version of Shield and can't find an answer, log in to WordPress.org and select **Create Topic** on the forum to ask your question. Include the [details listed in section 1](#1-Provide-a-clear-concise-and-detailed-description-of-the-problem-0FHlX).
 
-So please, search the documentation and WordPress.org support forums.
-
-If we know that a solution has already been presented and it's clear that it's in the forums or the helpdesk, we'll direct you to this article.  The alternative is that **we** do all the searching for you... but you're as good at that as we are.
-
-Helpdesk: [Shield Help Centre](/)
-
-WordPress.org Forums: [https://wordpress.org/support/plugin/wp-simple-firewall](https://wordpress.org/support/plugin/wp-simple-firewall)
+The forum is public, so remove anything private from your text, logs and screenshots. Never post passwords, 2-factor authentication codes, recovery codes, your license key or the address of a hidden login page.
 
 [![Shield support forum highlighting search, Create Topic, the starting guide and frequently asked questions.](/downloads/2de66f1ddd3f48b416ea.png)](/downloads/2de66f1ddd3f48b416ea.png)
 
@@ -53,10 +41,6 @@ WordPress.org Forums: [https://wordpress.org/support/plugin/wp-simple-firewall](
 
 ## **3) If you're a premium subscriber to our services, please let us know**
 
-You know you're premium, but how will we know?
+Use the email address registered to your premium (ShieldPRO) account, and include your license key if you have one, so we can find your account.
 
-We provide 1-to-1 technical support to premium members only. But if you don't tell us you're premium, how will we ever know?
-
-So please, write to us from your registered premium email address, and provide us a license key (where applicable) so we can locate your account easily.
-
-For the best place to start with your support ticket submission, please [follow this link here](https://getshieldsecurity.com/support/).
+Submit your request from the [Shield support page](https://getshieldsecurity.com/support/). For step-by-step instructions, or to contact us from inside Shield, see [Contact ShieldPRO support](/start-here/getting-help/contact-shieldpro-support/).

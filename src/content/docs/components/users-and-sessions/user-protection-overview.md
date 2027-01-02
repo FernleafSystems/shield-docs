@@ -2,171 +2,147 @@
 title: "User protection overview"
 ---
 
-The Users Protection feature offers real user sessions, finer control over user session time-out, and ensures users have logged-in in a correct manner. 
+Shield's user protection settings control how people verify their logins, which passwords they can use, how long they stay logged in and when their accounts are suspended. You can also [see who is logged in](#How-can-you-see-who-is-actively-logged-in-to-your-WordPress-site-E4RzH).
 
-It's accessible from within the main Shield sidebar menu > Configure > **Users**.
+Find them under **Shield → Configure → Users**.
 
 [![The Users tab opens two-factor authentication settings with email verification by role.](/downloads/b5d56f0dfe6d906ae8ec.jpg)](/downloads/b5d56f0dfe6d906ae8ec.jpg)
 
-Access to User Protection zone
+The roles selected here are an example, not the defaults, and your tabs may differ slightly.
 
-Users Protection is composed of the following components:
+Options you can turn on or off are off by default unless noted below. Those marked **Pro** need [ShieldPRO](https://getshieldsecurity.com/).
 
 <a id="Two-Factor-Authentication-W-iZN"></a>
 
 ### Two-Factor Authentication
 
-The options available are as follows:
+With two-factor authentication (2FA), users confirm who they are after entering their password.
 
--   **Enable Email Authentication**
+-   [**Enable Email Authentication**](/components/2fa/email-verification/)
 
-When enabled, this option will require all users to verify their login by email-based two-factor authentication. Learn more about [Two-Factor Authentication by Email here](/components/2fa/email-verification/).
+Turns on 2FA by email. It applies only to the users covered by the next two options.
 
 -   [**Enforce - Email Authentication**](/components/2fa/enforce-email-2fa/)
 
-Select user roles you want to be subject to Email Authentication. 
+Select the user roles that must verify their login. They can use a code sent by email, or another 2FA method they've set up. Administrator, Editor, Author and Contributor are selected by default.
 
--   [**Allow Any User**](/components/2fa/let-users-manage-email-2fa/)
+-   [**Allow Any User**](/components/2fa/let-users-manage-email-2fa/) (Pro)
 
-Any user can turn on two-factor authentication by email from their profile. This feature is enabled by default on [Pro sites](https://getshieldsecurity.com/).
+Lets any user turn on 2FA by email from their profile.
 
--   [**Enable Auto-Login Links**](/components/2fa/email-auto-login-links/)
+-   [**Enable Auto-Login Links**](/components/2fa/email-auto-login-links/) (Pro)
 
-When active, 2FA emails will contain a link that will automatically login the user without the need to enter 2FA Codes.
+Adds a link to 2FA emails that logs the user in without entering the code.
 
--   [**SureSend Emails**](/components/integrations/suresend/)
+-   [**SureSend Emails**](/components/integrations/suresend/) (Pro)
 
-SureSend is a dedicated email delivery service from Shield Security PRO. The purpose is to improve WordPress email reliability for critical emails.
+Sends 2FA emails to administrators through Shield's own delivery service, to make them more reliable.
 
 -   [**TOTP Authenticator Apps**](/components/2fa/enable-totp-apps/)
 
-Any app that generates time-based one-time passwords (TOTP) is supported, including [Google Authenticator](/components/2fa/enable-google-authenticator/), LastPass Authenticator, Microsoft Authenticator and Authy.
+Lets users verify with a code from any app that generates time-based one-time passwords (TOTP), including [Google Authenticator](/components/2fa/enable-google-authenticator/), LastPass Authenticator, Microsoft Authenticator and Authy.
 
--   [**2FA with Passkeys (WebAuthn)**](/components/2fa/passkeys-and-webauthn/)
+-   [**Allow Passkeys**](/components/2fa/passkeys-and-webauthn/) (Pro)
 
-You can add unlimited Passkeys to your WordPress accounts to use as 2nd factors during WordPress login.
+Lets users register passkeys and FIDO2-compatible devices to use after their password. Passkeys don't replace the password.
 
-Passkey authentication provides a secure and passwordless way to access your WordPress site. It replaces traditional username and password logins with digital credentials, making login more secure and more convenient.
+-   [**Allow Yubikey OTP**](/components/2fa/yubikey-overview/)
 
-Users can register Passkeys & FIDO2-compatible devices to complete their WordPress login.
-
--   [**Yubikey Two-factor Authentication**](/components/2fa/)
-
-Verifies the identity of the users who log in to your site - i.e. they are who they say they are. Learn more about Yubikey 
-
-**Important**: Review the info link on how to get your own [Yubikey App ID and API Key](/components/2fa/register-a-yubikey/).
-
-Read more about [Yubikey Authentication here](/components/2fa/yubikey-overview/).
+Lets users verify with a one-time password from a YubiKey. You first need to [get a Yubikey App ID and API Key and turn this on](/components/2fa/use-a-yubikey/). Each user must then [register their own YubiKey](/components/2fa/register-a-yubikey/).
 
 <a id="Passwords-yq4DG"></a>
 
 ### Passwords
 
--   [**Password Policies**](/components/users-and-sessions/password-policies/)
+-   [**Enforce Password Policies**](/components/users-and-sessions/password-policies/)
 
-Password strength, breached passwords and expiry options.
+Turns on your password rules. [**Prevent Pwned Passwords**](/components/users-and-sessions/compromised-passwords/), which rejects new passwords known from data breaches, is selected by default and included in the free version. Setting a minimum strength, expiring passwords and applying your rules to existing passwords are Pro.
 
 <a id="Sessions-cCT2l"></a>
 
 ### Sessions
 
--   [**Session Hijacking Protection**](/components/users-and-sessions/session-options/)
+-   [**Session Lifetime Override** and **Idle Timeout**](/components/users-and-sessions/session-options/)
 
-Allows you to better control user sessions on your WordPress site and expire idle sessions and prevent account hijacking and sharing.
+Set the longest time a login can last, and how long a user can be inactive before they're logged out. Both are 2 days by default.
 
--   [**User Session Lock options**](/components/users-and-sessions/session-locking/) 
+-   [**User Session Lock**](/components/users-and-sessions/session-locking/) (Pro)
 
-improve the protection of user sessions against theft and unauthorized access. By configuring the session locks options, you can significantly reduce the risk of user session hijacking.
+Logs a user out if the IP address, browser or site hostname changes during their session, which helps protect against stolen sessions. You choose which to check. None are selected by default.
 
 -   [**User Login Notification Email**](/components/users-and-sessions/login-notifications/)
 
-Send email notification to each user upon successful login.
+Emails users when their account is used to log in.
 
 <a id="Suspended-Accounts-GzeGZ"></a>
 
 ### Suspended Accounts
 
--   [**Auto-Suspend Idle Users**](/components/users-and-sessions/suspend-users-automatically/)
+-   [**Auto-Suspend Idle Users**](/components/users-and-sessions/suspend-users-automatically/) (Pro)
 
-Automatically suspend login for idle accounts and requires password reset to unsuspend.
+Blocks login for accounts that haven't been used for the number of days you set, until the user resets their password. You choose which roles it applies to.
 
--   [**Allow Manual User Suspension**](/components/users-and-sessions/suspend-a-user-manually/)
+-   [**Allow Manual User Suspension**](/components/users-and-sessions/suspend-a-user-manually/) (Pro)
 
-Manually suspend user accounts to prevent login.
+Lets you suspend individual accounts to prevent login.
 
 <a id="Advanced-options-ImJ9i"></a>
 
 ### Advanced options
 
--   [**Two-Factor By-Pass (Remember Me)**](/components/2fa/remember-me/)
+These are extra 2FA settings. [Advanced verification settings](/components/2fa/advanced-verification-settings/) covers them together.
 
-A user can by-pass Two-Factor Authentication (2FA) for the set number of days.
+-   [**2FA Remember Me**](/components/2fa/remember-me/) (Pro)
 
-**Important**: Two-Factor By-Pass option is available with [ShieldPRO](https://getshieldsecurity.com/) only.
+Lets users skip 2FA for a set number of days after they've verified, on the same browser and IP address.
 
 -   [**Allow Backup Codes**](/guides/regain-access/sign-in-with-a-2fa-backup-code/)
 
-Allow users to generate a backup code that can be used to login if 2FA factors are unavailable.
+Lets users generate a backup code to use if their other 2FA methods are unavailable.
 
--   **2FA User Config Page** - Choose the type of page provided to users for MFA verification.
--   [**2FA Config For Users**](/components/2fa/user-configuration-pages/) - Specify pages available to users to configure 2FA on their account.
--   [**User Sessions Management tool**](/components/users-and-sessions/manage-active-sessions/)
-
-  
+-   **2FA Verification Page** - Choose whether users verify their login on the WordPress login page (default) or on Shield's own page.
+-   [**2FA User Config Page**](/components/2fa/user-configuration-pages/) - Choose whether users set up 2FA on their WordPress profile (default), a separate admin page, or both.
 
 <a id="How-does-WordPress-user-sessions-work-vyhwG"></a>
+<a id="how-does-wordpress-user-sessions-work"></a>
 
-## How does WordPress user sessions work?
+## How do WordPress user sessions work?
 
-WordPress does not use PHP sessions and does not maintain information (states) from 1 page load to the next – it is completely stateless.
-
-This means that WordPress only cares that each time you load a page, you can verify that you are authenticated with it.
+WordPress doesn't use PHP sessions. Instead, it keeps its own record of each login, called a session, in the database.
 
 <a id="How-does-it-do-that-2wedB"></a>
 
 ### How does it do that?
 
-With Cookies.  When you log into WordPress, it will set a number of cookies on your browser that are checked on each page load.
+With cookies. When you log into WordPress, it sets cookies in your browser that identify you and your session. On each page load, WordPress checks that they match a session that hasn't expired. If the session has ended, you have to log in again.
 
-If you want to know who is logged-in, and from where, deeper user sessions management is the only way.
-
-If you want to forcefully log-out certain users for whatever reason, with user session management you can do so without affecting other logged-in users.  For example:
-
--   You want to log-out idle users (after a certain length of time that you decide)
--   You want to restrict a user session to an IP address (in this way you can’t just sniff cookies and apply them to your browser – unless you’re in the same location)
+Each login has its own session, so one can be ended without affecting other logged-in users.
 
 <a id="How-do-the-WordPress-Shield-Security-user-sessions-work-GKUxr"></a>
 
 ## How do the WordPress Shield Security user sessions work?
 
-When you start using User Session Management for the first time, you’ll be logged out of WordPress.
+Shield uses the same WordPress sessions and adds its own details to them, such as the time of last activity. Turning Shield on doesn't log you out, as long as your WordPress session is still valid and within Shield's session limits.
 
-This is because you’ve activated the Shield Security’s user sessions management and it’ll immediately check whether you have an active session in the database.
-
-If it can’t find it, it logs you out – you immediately experience the effects of the user sessions managements.
-
-Once you’re logged-in, however, each time you access the site, it’ll lookup your sessions against the database – to track your session, it places a unique cookie with your session ID. This is matches against your WordPress username and determines the validity of your session.
-
-You can also optionally lock sessions to IP addresses for extra session hardening.
+Shield uses these details for the idle timeout and session lock described under [Sessions](#Sessions-cCT2l).
 
 <a id="How-can-you-see-who-is-actively-logged-in-to-your-WordPress-site-E4RzH"></a>
 
 ## How can you see who is actively logged in to your WordPress site?
 
-Under the "Investigate" of the plugin Security Dashboard > **User Sessions** section, you can view tables of logins, and currently active sessions.
+Go to **Shield → Investigate → User Sessions**. The table lists sessions that haven't expired, and shows:
 
-It outlines:
+-   username
+-   IP address (which links to the IP Analysis dialog) and user agent
+-   when the session expires
+-   whether the user is a [Security Admin](/components/security-admin/security-admin-overview/)
+-   last activity time
+-   login time
 
--   user name
--   the IP address from which they’re accessing the site (which links to the IP Analysis dialog) and user agent
--   if they are security admins or not
--   their last activity time
--   the time they logged into this session
+Listed users may not be active now, so check the last activity time.
 
-You can filter, select to delete/discard user(s) session(s) directly from within the table.
+To recognise your own session in the table, [find your IP address](https://getshieldsecurity.com/my-ip/).
 
-**Note**: If you need to find out what your IP address is, please use this page here:
+You can filter by user. To log someone out, select their session, then **Delete Selected**. See [Manage active sessions](/components/users-and-sessions/manage-active-sessions/).
 
-[https://getshieldsecurity.com/my-ip/](https://getshieldsecurity.com/my-ip/)
-
-For more information about user sessions - who's logged into your site, please [read this blog article here](https://getshieldsecurity.com/blog/user-sessions-whos-logged-wordpress/).
+Further reading: [User Sessions – Who’s Logged Into My WordPress?](https://getshieldsecurity.com/blog/user-sessions-whos-logged-wordpress/)

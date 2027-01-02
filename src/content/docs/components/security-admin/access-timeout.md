@@ -2,58 +2,46 @@
 title: "Access timeout"
 ---
 
-After you have [enabled the Security Admin system](/components/security-admin/turn-security-admin-on-or-off/), going forward you will be prompted to enter your Security Admin PIN (that you specified when you enabled the option).
-
-From the moment you supply the PIN to 'unlock' admin access to the plugin, a countdown timer will begin after which you will be locked-out again.
-
-Any further access to the plugin admin will prompt you to [enter your security PIN](/components/security-admin/turn-security-admin-on-or-off/).
-
-So, the Security Admin Timeout is how long that countdown timer will last. 
-
-**Note**: This does not apply until you enter your PIN again.
+Once you've [turned on Security Admin](/components/security-admin/turn-security-admin-on-or-off/), your PIN unlocks Shield and [anything else it protects](/components/security-admin/restriction-options/). The Security Admin Timeout sets how long that access lasts before you need to enter the PIN again.
 
 <a id="How-does-the-Security-Admin-Timeout-work-pjClC"></a>
 
 ## How does the Security Admin Timeout work?
 
-The Security Admin Timeout allows you to set an automatic timeout interval for Security Admin access.
+The countdown starts when Shield accepts your PIN. Activity doesn't extend it.
 
-To specify this interval, go to the main sidebar menu > Configure > Security Admins > **Security Admin Timeout**. Then, choose how long you want countdown time will last. Default: 30 minutes.
+To change the timeout, go to **Configure → Security Admins → Security Admin**. Under **Security Admin Timeout**, choose 5, 15, 30, 60 or 120 minutes, then select **Save changes**. The default is 30 minutes.
 
 [![Security Admin settings with the session timeout set to 30 minutes.](/downloads/5bc674f677879418e380.jpg)](/downloads/5bc674f677879418e380.jpg)
 
-Access to Security Admin Timeout option & interval example
+The new timeout also applies to your current session, counted from when you entered your PIN. If that much time has already passed, the session expires straight away.
 
-When the Security Admin timeout (session) is about to expire, you'll be notified as shown in the screenshot below.
+If you have a Shield page open, a notice appears in about the last 20 seconds of the session. That may be too late to finish and save your changes, so save as you work.
 
 [![Security Admin warning that the current session has nearly timed out](/downloads/79f65a8d46556666a3f2.jpg)](/downloads/79f65a8d46556666a3f2.jpg)
 
-This is just a reminder that you'll need to re-enter your security PIN soon.
-
-Once the session expires, Shield will prompt you.
-
-The image below illustrates what you should see on your screen.
+When the session expires, an open Shield page shows the **Session Expired** message.
 
 [![Security Admin session expiry notice with a Reload button to authenticate again.](/downloads/47f2b3e74e073a1a0ee7.jpg)](/downloads/47f2b3e74e073a1a0ee7.jpg)
 
-You can simply click "Reload" button and Shield will display a new window where you can re-authorise (re-enter) with your security PIN.
+Select **Reload**, then enter your PIN to continue. Unsaved changes on the page are lost when it reloads.
+
+On other WordPress admin pages, the restrictions return without an expiry message. Open any Shield page to enter your PIN again.
+
+There's no countdown for administrators who don't need the PIN: [persistent Security Admins](/components/security-admin/persistent-security-admins/) (ShieldPRO only) and anyone using a [whitelisted IP address](/components/ip-blocking/scope-of-ip-exceptions/).
 
 <a id="How-to-end-Security-Admin-session-z7Ih6"></a>
 
 ## How to end Security Admin session
 
-If you don't want to wait for the session timeout to expire and want to end the Security Admin session immediately, you can do so anywhere within the Shield admin area, under additional actions menu.
+To lock Shield again before the timeout, open the menu at the top right of any Shield page and select **End Security Admin Session**. It appears only while you have an active session started with your PIN.
 
 [![Security Admin settings highlighting End Security Admin Session in the top-right menu.](/downloads/247bed9234e8b14f9d82.jpg)](/downloads/247bed9234e8b14f9d82.jpg)
-
-Example: End Security Admin session on the Security Admins page
 
 <a id="What-If-I-Forget-My-Security-Admin-PIN-J7ueF"></a>
 
 ## What If I Forget My Security Admin PIN?
 
-If you happen to have lost or forgotten your PIN, please [follow the guide outlined in this article here](/guides/regain-access/recover-a-forgotten-security-admin-pin/).
+Follow the guide to [recover a forgotten Security Admin PIN](/guides/regain-access/recover-a-forgotten-security-admin-pin/).
 
-**Note**: You can also use the [Persistent Security Admins](/components/security-admin/persistent-security-admins/) option to specify/whitelist security admins that do not need to authenticate with the security PIN.
-
-For more background on the Security Admin system, [read our blog article here](https://getshieldsecurity.com/blog/shield-wordpress-security-plugin-part-2-security-admin/).
+[Read our blog article about Security Admin in general](https://getshieldsecurity.com/blog/shield-wordpress-security-plugin-part-2-security-admin/).

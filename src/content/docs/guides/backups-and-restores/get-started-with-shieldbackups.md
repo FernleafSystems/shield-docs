@@ -2,67 +2,72 @@
 title: "Get started with ShieldBACKUPS"
 ---
 
-[ShieldBACKUPS](https://getshieldsecurity.com/blog/introducing-shieldbackups-secure-wordpress-backups/) is a built-in feature of Shield Security PRO ([Plus plan](https://getshieldsecurity.com/pricing/)) that provides fully automated backups for your WordPress site. This quick guide will help you understand how to get started with ShieldBACKUPS.
+[ShieldBACKUPS](https://getshieldsecurity.com/blog/introducing-shieldbackups-secure-wordpress-backups/) makes automatic, off-site backups of your WordPress site.
 
-**Important**: Please note that this is a **beta** release. While we're confident in its reliability, the wide variety of WordPress sites, hosting environments, and custom configurations means that unexpected issues may still occur. If you see anything that's not quite right, please [let us know](/start-here/getting-help/contact-shieldpro-support/).
+<a id="ShieldBACKUPS-Coverage-HjG_g"></a>
+<a id="shieldbackups-coverage"></a>
+
+**Important**: Keep any existing backup method running until you’ve [tested a ShieldBACKUPS backup](/guides/backups-and-restores/test-a-backup/) and checked [what’s included and excluded](/components/shieldbackups/backup-coverage/). Keep separate copies of anything essential that isn’t covered.
 
 <a id="ShieldBACKUPS-Requirements-fL5SK"></a>
 
 ## ShieldBACKUPS Requirements
 
-ShieldBACKUPS is automatically available under the following conditions:
+Before you activate backups, check that:
 
--   Your site is running Shield Security PRO v21+
--   Your PRO license is valid and on the [Plus plan](https://getshieldsecurity.com/pricing/)
--   Your site has a valid SSL/TLS certificate.
-    
-    Sites with missing, expired, or self-signed certificates will not be able to back up.
-    
+-   Your site is running Shield 21.0 or later.
+-   Your ShieldPRO account is on the [Plus plan](https://getshieldsecurity.com/pricing/).
+-   Your license is active on the site. In WordPress, open the Shield Dashboard and check that Shield’s own sidebar shows **Shield Pro License**. If you see **Upgrade to Shield Pro** instead, [activate your license](/start-here/shieldpro/activate-a-license/) first.
+-   Your site is online and can be reached from the internet.
+-   Your site has a valid SSL/TLS certificate. Sites with missing, expired or self-signed certificates can’t be backed up.
 
 <a id="ShieldBACKUPS-Activation-5Ks-H"></a>
 
 ## ShieldBACKUPS Activation
 
-ShieldBACKUPS requires a one-time activation—once enabled, backups run automatically. Here are the steps to activate it.
+You activate backups once for each site, in your ShieldPRO account rather than in WordPress.
 
-1.  Ensure that you have PRO plus license activated on your site. If not activated yet, please perform a [manual license check](/start-here/shieldpro/activate-a-license/) within the plugin admin.
-2.  Log into your account with us and go to your [Sites Manager page](https://getshieldsecurity.com/account/sites/) and use the same control panel for activating site licenses for activating backups. Simply click the button to activate backups for any site for which you want to activate ShieldBACKUPS.
-3.  Once activated through your control panel, there is no further plugin installation, configuration, or scheduling needed. Backups run automatically to ensure your site’s data is protected.
+1.  Log in to your ShieldPRO account and open [Sites Manager](https://getshieldsecurity.com/account/sites/).
+2.  Find your site in the table and use the button to activate backups for it. When ShieldBACKUPS is enabled, the site’s **Backups** column shows a **Manage** button.
+
+You don’t need to install another plugin or set a schedule. Backups then [run automatically once a day](/components/shieldbackups/scheduled-and-manual-backups/).
+
+## Check your first backup
+
+Activation doesn’t confirm that a backup has worked. Check the next day:
+
+1.  Open the Shield Dashboard, select **Shield Pro License** in Shield’s own sidebar and find the **ShieldBACKUPS** card. The card only appears once a backup has started. If there’s no card, or your Shield version is older than 22.3, go to step 3.
+2.  Check **Result**:
+    -   **Success**: the backup service reported that the backup finished.
+    -   **In Progress**: the backup is still running. Check again later.
+    -   **Failed**: follow [Troubleshoot backup errors](/guides/backups-and-restores/troubleshoot-backup-errors/).
+3.  In [Sites Manager](https://getshieldsecurity.com/account/sites/), check that the site has a successful backup dated since you activated it. If it shows a failed backup, follow [Troubleshoot backup errors](/guides/backups-and-restores/troubleshoot-backup-errors/).
+4.  [Test the backup](/guides/backups-and-restores/test-a-backup/). **Success** doesn’t prove that you can restore your site from it.
+
+If no backup appears in Sites Manager after a day, check the [requirements](#shieldbackups-requirements) again, then [find out why no backup has started](/guides/backups-and-restores/troubleshoot-backup-errors/#no-new-backup-has-started).
 
 <a id="How-Backups-Are-Handled-UyFXR"></a>
 
 ## How Backups Are Handled
 
-ShieldBACKUPS performs backups off-site and independently of your WordPress cron system or hosting environment. This ensures that backups remain reliable and consistent, even if your site encounters technical issues that might interrupt other WordPress backup plugins.
+Our backup service starts each backup, so it doesn’t rely on your site’s WordPress scheduled tasks (WP-Cron). It connects to your site to copy the files and database, then stores the backup off-site. If your site is offline or your host blocks the connection, the backup can’t run.
 
-<a id="ShieldBACKUPS-Coverage-HjG_g"></a>
-
-## ShieldBACKUPS Coverage
-
-When backing up your WordPress site, it's good to know which files and data are included — and which aren’t any why.
-
-For a complete breakdown, please see [this article here](/components/shieldbackups/backup-coverage/).
+For more about the service, see [What is ShieldBACKUPS?](/components/shieldbackups/shieldbackups-overview/).
 
 <a id="Backup-Limits-and-Retention-MVQRn"></a>
 
 ## Backup Limits and Retention
 
-We use intelligent retention rules to keep your backups optimised. If a backup exceeds allowed size under our Fair Use Policy, you’ll receive a notification and backups may pause.
-
-For more information on limits and storage handling, [see this article here](/components/shieldbackups/storage-and-retention/).
+Older backups are removed over time, and backups may pause if the average size of the sites on your account exceeds our fair use limit. See [storage limits and how long backups are kept](/components/shieldbackups/storage-and-retention/).
 
 <a id="Backup-Data-Security-b6vS1"></a>
 
 ## Backup Data Security
 
-ShieldBACKUPS implements strong security practices throughout the entire backup process.
-
-For complete details on these protections, [check this article here](/components/shieldbackups/backup-data-protection/).
-
-To learn more about how the system works, refer to [What is ShieldBACKUPS?](/components/shieldbackups/shieldbackups-overview/).
+A backup can contain personal data and database credentials. See [how backups are protected and how to keep downloads safe](/components/shieldbackups/backup-data-protection/).
 
 <a id="Need-Help-7zv_C"></a>
 
 ### Need Help?
 
-If you need any further clarification or support with backups, don’t hesitate to [reach out to us](/start-here/getting-help/contact-shieldpro-support/).
+For help with backups, [contact support](/start-here/getting-help/contact-shieldpro-support/).

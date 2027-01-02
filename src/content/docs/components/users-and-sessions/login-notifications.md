@@ -2,59 +2,71 @@
 title: "Login notifications"
 ---
 
-The Admin Login Notification feature helps you to be aware of when a WordPress administrator has logged into your site when you are not expecting it.
+Shield can send two separate emails when someone logs in. Both are off by default, and neither needs ShieldPRO.
 
-This feature can also be set to send email notification to each user upon successful login. 
-
-**Important**: Admin or user login notification email will not be sent if their [IP is whitelisted with Shield](/components/ip-blocking/investigate-ip-rules/). 
+-   The **Admin Login** alert tells you when an administrator's username and password have been accepted, so you can spot logins you weren't expecting. It goes to your [**Report Email**](/components/reports/reports-overview/#How-to-use-Report-Email-option-s9v6n), or to the site administration address if you leave that blank.
+-   The **User Login Notification Email** tells each user when their own account has been used to log in.
 
 <a id="How-to-access-UserAdmin-Login-Notification-feature-51stp"></a>
 
 ## User Login Notification Email option
 
-This option is located under the main Shield sidebar menu > Configure > Login > Session Hijacking Protection > **User Login Notification Email**.
+Go to **Shield → Configure → Users → Sessions**, turn on **User Login Notification Email** and select **Save changes**.
 
 [![Login settings with User Login Notification Email enabled under Session Hijacking Protection.](/downloads/281b088765351169ad04.jpg)](/downloads/281b088765351169ad04.jpg)
 
-Access to User Login Notification Email option
+The screenshot shows an older menu layout, so follow the route above.
 
-"User Login Notification Email" has a couple of points that you should note:
+The user email is **not sent** if:
 
--   Notification email is **not sent** if 2-factor authentication is enabled (this prevents 2FA emails + login notification emails)
--   If the email address of the “admin notification email” is the same as the email address for the user logging on, a 2nd notification email will not be sent.
+-   The user has any active 2-factor authentication (2FA) method, such as an authenticator app, a passkey or email codes.
+-   An Admin Login alert for the same login goes to the user's own address. They get the alert, but not a second email.
+-   The login comes from an [IP address whitelisted with Shield](/components/ip-blocking/investigate-ip-rules/).
 
-User login notification email subject will be:
+None of these stops the Admin Login alert.
 
-_\[Site Name\] Notice - A login to your WordPress account just occurred_
+Email subject: _\[Site Name\] Notice - A login to your WordPress account just occurred_
 
 ## Admin Login Notification (Alert) option
 
-This option is located under the main Shield sidebar menu > Reports > Reporting & Alerts Configuration > Instant Alerts > **Admin Login.**
+Go to **Shield → Reports → Reporting & Alerts Configuration → Email notifications**. Select **Customise alerts**, turn on **Admin Login** and select **Save changes**.
 
 [![Reporting and Alerts Configuration with the Admin Login instant alert set to email.](/downloads/1fab21ba3ada4d780d25.jpg)](/downloads/1fab21ba3ada4d780d25.jpg)
 
-Access to Admin Login notification (alert) email option
+The screenshot shows an older layout, so follow the route above.
 
-When activated, you'll be alerted every time an administrator user logs into your WordPress site.
+If the administrator has to pass a 2FA check, an alert is sent at each stage of the login:
 
-Admin login notification email subject will be:
+-   **One alert**: the username and password were accepted, but the 2FA check hasn't been completed.
+-   **Two alerts**: the 2FA check may have been passed too.
 
-_\[Site Name\] Alert: Admin Login Detected_
+Each time the password is accepted, another alert is sent, so two alerts can also mean two attempts. To check, look for **2FA Verify Success** for that user in the [activity log](/components/logs/review-site-activity/), around the time of the alert.
+
+If Shield doesn't ask for 2FA, one alert means the administrator is logged in.
+
+If you don't recognise the login, someone may have the password, even if there was only one alert. Change that user's password, then [delete any sessions you don't recognise](/components/users-and-sessions/manage-active-sessions/) and check the 2FA methods on their WordPress profile.
+
+Email subject: _\[Site Name\] — Login detected for \[username\]_
 
 <a id="How-to-change-the-roles-for-login-notification-emails-ARUJl"></a>
 
 ### How to change the roles for login notification emails
 
-The WordPress filter you can use to change the minimum role for this notification is:
+By default, the Admin Login alert covers administrators and above. To change the minimum role, use the WordPress filter **icwp-wpsf-login-notification-email-role**. It doesn't affect the User Login Notification Email.
 
-**icwp-wpsf-login-notification-email-role**
-
-We only currently support the following 5 roles:
+Alerts cover the role you choose and every role above it. The supported roles, from highest to lowest, are:
 
 -   network\_admin
--   administrator
+-   administrator (default)
 -   editor
 -   author
+-   contributor
 -   subscriber
 
-Also, selecting any role will result in notifications for any users at that role or above.  E.g. 'editor' will result in email notifications for editor, administrator, and network\_admin.
+To use the filter, add it to a small custom plugin or your child theme's _functions.php_ file. This example sends alerts for editors, administrators and network administrators:
+
+```php
+add_filter( 'icwp-wpsf-login-notification-email-role', function ( $role ) {
+	return 'editor';
+} );
+```

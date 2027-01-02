@@ -2,24 +2,23 @@
 title: "IP addresses and brute force protection"
 ---
 
-When you think about the WordPress security, there's 1 important thing you should know:
+IP blocking helps against brute force login attacks, but it isn't enough on its own.
 
-> **IP addresses don’t matter and should not be used as the foundation of a WordPress security policy.**
+Shield's [automatic IP blocking](/components/ip-blocking/automatic-ip-blocking/) blocks an address after repeated offenses, such as failed logins. This works against an attacker who keeps using the same address. A distributed attack uses many addresses, sometimes thousands, so each one may make too few attempts to be blocked.
 
-Read that again, because you’re probably so conditioned to think of IP blocking etc. that you believe this without even thinking about it.
+Keep IP blocking on, and use these protections with it:
 
-Furthermore, if your website is being attacked by a distributed (meaning thousands of IP addresses) system of bots, blocking login attempts based on IP address is utterly futile, and only adds load to your server because of all the database writing and look-ups.
+-   **[Login cooldown](/components/login-protection/login-cooldown/)** allows at most one login attempt every few seconds across all the login forms it covers, however many addresses are used. This slows password guessing. Everyone shares the cooldown, so during an attack it can also refuse genuine logins.
+-   **[Bot checks on login](/components/login-protection/bot-checks-on-login/)** refuse login attempts from visitors that Shield identifies as bots.
+-   **[Two-factor authentication (2FA)](/components/2fa/)** asks for a second proof of identity when a user logs in, so a guessed password alone isn't enough. It protects only accounts that use it, and it [doesn't apply to XML-RPC logins](/components/wordpress-apis/xml-rpc-account-rules/), which some apps use to connect to WordPress. The login cooldown and bot checks do apply to XML-RPC logins, if they're on for the WordPress login form.
 
-With Shield development, we took a step back, thought about the nature of the most recent attacks on WordPress. We discovered that IP addresses are not a sound foundation upon which protection should be designed.
+## Check your login protection
 
-That said however, we do use the connecting address as the basis for identifying verified users. But this is completely different since their IP address isn’t used to block, but rather accept and match a user session to a verified identity.
+The login cooldown and bot checks are on by default for the standard WordPress login form. To check them, go to **Configure > Login > Bot protection on forms**:
 
-So, how can we then block all brute force WordPress login attempts and ensure that the identities of all logged-in users have been verified?
+1.  Make sure **Login Cooldown Period** is above 0. The default is 5 seconds.
+2.  Under **Protected Forms**, make sure **Login** is selected.
+3.  Under **User Forms Bot Detection**, keep **WordPress** selected. This applies both protections to WordPress's own forms. If another plugin provides your login form and is listed, select it too (ShieldPRO only).
+4.  If you changed anything, click **Save changes**.
 
-There is a [Login Protection feature](/components/login-protection/login-security-overview/) available dedicated to preventing brute force hacking the login on your WordPress sites, and we recommend you enable all its features.
-
-For example, [Login Cooldown option](/components/login-protection/login-cooldown/) alone should be enough to block all brute force login attempts. It doesn’t use the database to store attempts and counts etc., or care about IP addresses, or anything like that. It’s very efficient.
-
-Shield Security offers extremely effective protection against WordPress login attacks, and provides tried and tested methods for verifying the identity of users active on the system.
-
-We’ve chosen to take a fresh approach to solving WordPress brute force hacking attempts, rather than follow the herd and create a copy-cat security system that adds weight and load to your already burdened WordPress system.
+If your login form comes from a theme or a plugin that isn't listed, [check whether Shield covers it](/components/login-protection/custom-login-forms/).

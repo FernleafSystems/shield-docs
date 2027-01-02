@@ -2,30 +2,44 @@
 title: "Use WP-CLI commands"
 ---
 
-This document provides a complete reference for all WP-CLI commands available in the Shield Security plugin for WordPress.
+Apart from `pro-license`, Shield's WP-CLI commands need a ShieldPRO plan that includes WP-CLI. See [Access Control](#access-control).
 
 <a id="Overview-XF_rP"></a>
 
 ## Overview
 
-All Shield commands use the base command `shield`  and follow the pattern:
+All Shield commands follow this pattern:
 
 ~~~
 wp shield <command> [<subcommand>] [--options]
 ~~~
 
-Commands are organized into the following groups:
+<a id="Command-Summary-Table-amSrU"></a>
 
-| Group | Description |
+## Command Summary Table
+
+| Command | Description |
 | --- | --- |
-| [Configuration](#configuration-commands) | Manage plugin settings and options |
-| [IP Rules](#ip-rules-commands) | Manage IP blocklists and allowlists |
-| [Security Admin](#security-admin-commands) | Manage Security Admin users and PIN |
-| [Scans](#scans-commands) | Run security scans |
-| [CrowdSec](#crowdsec-commands) | Manage CrowdSec integration |
-| [License](#license-commands) | Manage ShieldPRO license |
-| [Translations](#translation-commands) | Manage translation downloads |
-| [Utilities](#utility-commands) | Debug mode, force-off, reset |
+| [`wp shield opt-list`](#opt-list) | List all configuration options |
+| [`wp shield opt-get`](#opt-get) | Get a configuration option value |
+| [`wp shield opt-set`](#opt-set) | Set a configuration option value |
+| [`wp shield export`](#export) | Export configuration to file |
+| [`wp shield import`](#import) | Import configuration from file/URL |
+| [`wp shield ip-rules add`](#ip-rules-add) | Add IP to bypass/block list |
+| [`wp shield ip-rules remove`](#ip-rules-remove) | Remove IP from a list |
+| [`wp shield ip-rules print`](#ip-rules-print) | Display IPs on a list |
+| [`wp shield secadmin admin-add`](#secadmin-admin-add) | Add a Security Admin user |
+| [`wp shield secadmin admin-remove`](#secadmin-admin-remove) | Remove a Security Admin user |
+| [`wp shield secadmin pin`](#secadmin-pin) | Set or remove Security Admin PIN |
+| [`wp shield scans run`](#scans-run) | Run security scans |
+| [`wp shield crowdsec signals`](#crowdsec-signals) | Manage CrowdSec signals |
+| [`wp shield pro-license`](#pro-license) | Manage ShieldPRO license |
+| [`wp shield translations`](#translations) | Manage translation downloads |
+| [`wp shield activity-log print`](#activity-log-print) | Print activity log |
+| [`wp shield backups`](#backups) | Switch backups on or off, or show their status |
+| [`wp shield debug-mode`](#debug-mode) | Manage debug mode |
+| [`wp shield forceoff`](#forceoff) | Turn Shield's protection off or back on |
+| [`wp shield reset`](#reset) | Reset plugin to defaults and delete its data |
 
 ## Configuration Commands
 
@@ -33,7 +47,7 @@ Commands are organized into the following groups:
 
 ### opt-list
 
-List all the option keys and their names and current assignments.
+List every option's key, name and current value.
 
 **Synopsis:**
 
@@ -45,8 +59,12 @@ wp shield opt-list [--format=<format>] [--full]
 
 | Option | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--format` | string | No | table | Output format: `table`  , `json`  , `yaml`  , `csv` |
+| `--format` | string | No | table | Output format: `table`, `json`, `yaml`, `csv` |
 | `--full` | flag | No | \- | Display all option details including type and default value |
+
+**Notes:**
+
+-   The list includes sensitive values, such as your hidden login address and API keys. If you save it to a file, keep the file private and outside your site's web root
 
 **Examples:**
 
@@ -58,7 +76,7 @@ wp shield opt-list
 wp shield opt-list --format=json --full
 
 # Export options to CSV
-wp shield opt-list --format=csv > shield-options.csv
+wp shield opt-list --format=csv > /path/outside/web-root/shield-options.csv
 ~~~
 
 <a id="opt-get-8XP3z"></a>
@@ -83,6 +101,7 @@ wp shield opt-get --key=<option_key>
 
 -   For checkbox options, values are displayed as "Y" (enabled) or "N" (disabled)
 -   Array values are displayed in bracket notation
+-   To find an option key, use [`opt-list`](#opt-list)
 
 **Examples:**
 
@@ -116,6 +135,10 @@ wp shield opt-set --key=<option_key> --value=<new_value>
 **Notes:**
 
 -   For checkbox options, use "Y" to enable or "N" to disable
+-   To find an option key, use [`opt-list`](#opt-list)
+-   Options that hold a list of values can't be set with this command
+-   The command reports "Option updated." even if Shield rejects the value or adjusts a number to fit the allowed range. Check the result with `opt-get`
+-   To change the Security Admin PIN, use [`secadmin pin`](#secadmin-pin) instead. `opt-set` replaces any current PIN with one that won't work
 
 **Examples:**
 
@@ -126,7 +149,7 @@ wp shield opt-set --key=block_dir_traversal --value=Y
 # Keep Shield's settings when the plugin is deactivated
 wp shield opt-set --key=delete_on_deactivate --value=N
 
-# Set a numeric value
+# Set a numeric value: the login cooldown, in seconds
 wp shield opt-set --key=login_limit_interval --value=10
 ~~~
 
@@ -146,27 +169,31 @@ wp shield export --file=<path> [--force]
 
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
-| `--file` | string | Yes | The absolute or relative (to ABSPATH) path to the file for export |
-| `--force` | flag | No | Bypass confirmation to overwrite files and create necessary directories |
+| `--file` | string | Yes | The absolute or relative path to the export file |
+| `--force` | flag | No | Overwrite an existing file without asking for confirmation |
+
+**Notes:**
+
+-   Your plan must include file import and export. See [Access Control](#access-control)
+-   The file contains sensitive settings. Use an absolute path to a private folder outside your site's web root. Relative paths start from the WordPress folder, where visitors may be able to download the file
+-   The folder must already exist. If it doesn't, the command fails, even with `--force`, and leaves a folder with the file's name. Delete that folder before you try again
+-   See [what the file includes](/guides/import-export/back-up-settings/)
 
 **Examples:**
 
 ~~~
 # Export configuration to a file
-wp shield export --file=/tmp/shield-config.txt
+wp shield export --file=/path/outside/web-root/shield-config.txt
 
-# Export with force (no confirmation prompts)
-wp shield export --file=wp-content/shield-backup.txt --force
-
-# Export to relative path
-wp shield export --file=shield-config-backup.txt
+# Export and overwrite an existing file without confirmation
+wp shield export --file=/path/outside/web-root/shield-config.txt --force
 ~~~
 
 <a id="import-iOnvy"></a>
 
 ### import
 
-Import configuration from another WP site running Shield.
+Import configuration from an export file or from another WP site running Shield.
 
 **Synopsis:**
 
@@ -179,25 +206,34 @@ wp shield import --source=<url_or_path> [--site-secret=<secret>] [--slave=<actio
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
 | `--source` | string | Yes | The URL of the source site or absolute path to import file |
-| `--site-secret` | string | No | The secret key on the source site. Not required if this site is already registered on the source site |
-| `--slave` | string | No | `add`   or `remove`   - Add or remove this site as a registered slave (in the whitelist) on the source site. Secret is required to `add` |
+| `--site-secret` | string | No | The 40-character secret key on the source site. Not required if this site is already in the source site's **Manage other sites** list |
+| `--slave` | string | No | `add` or `remove` - Add or remove this site in the source site's **Manage other sites** list. Sites on that list can import its settings without the secret key. The secret key is required to `add` |
 | `--force` | flag | No | Bypass confirmation prompt |
-| `--delete-file` | flag | No | Delete file after configurations have been imported |
+| `--delete-file` | flag | No | Delete the import file before applying the settings |
+
+**Notes:**
+
+-   Your plan must include file import and export, or Network Sync for a URL. See [Access Control](#access-control)
+-   Importing overwrites this site's Shield settings and can't be undone. [Export the current settings](#export) first
+-   Your Security Admin PIN and hidden login address can change too. See [what an import restores](/guides/import-export/back-up-settings/#restore-a-saved-configuration)
+-   With `--delete-file`, the file is gone even if the import then fails. Keep another copy
+-   `--site-secret` and `--slave` apply only when the source is a URL. The examples use `--prompt=site-secret` so that the key isn't saved in your shell history
+-   Importing from a URL also turns on **Automatic Network Import/Export** on this site, and it stays on. It doesn't repeat a one-off import, but lets this site receive sync invitations and share its own settings with sites you approve or give its secret key. With `--slave=add`, this site also keeps importing settings from the source automatically. `--slave=remove` imports the settings once more, then stops the automatic imports. See [Set up automatic network sync](/guides/import-export/network-sync/)
 
 **Examples:**
 
 ~~~
 # Import from a file
-wp shield import --source=/path/to/shield-config.txt
+wp shield import --source=/path/outside/web-root/shield-config.txt
 
-# Import from a file and delete it afterwards
-wp shield import --source=/tmp/config.txt --delete-file --force
+# Import from a file without confirmation, and delete the file
+wp shield import --source=/path/outside/web-root/shield-config.txt --delete-file --force
 
-# Import from another site with secret
-wp shield import --source=https://example.com --site-secret=abc123
+# Import from another site. WP-CLI asks for the secret key
+wp shield import --source=https://example.com --prompt=site-secret
 
-# Import and register as a slave site
-wp shield import --source=https://example.com --site-secret=abc123 --slave=add
+# Import and register as a slave site. WP-CLI asks for the secret key
+wp shield import --source=https://example.com --slave=add --prompt=site-secret
 
 # Import and remove slave registration
 wp shield import --source=https://example.com --slave=remove
@@ -214,7 +250,7 @@ Add an IP address to one of your lists, white or black.
 **Synopsis:**
 
 ~~~
-wp shield ip-rules add --ip=<ip_address> --list=<list_name> [--label=<label>]
+wp shield ip-rules add --ip=<ip_address> --list=<list_name>
 ~~~
 
 **Options:**
@@ -222,28 +258,25 @@ wp shield ip-rules add --ip=<ip_address> --list=<list_name> [--label=<label>]
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
 | `--ip` | string | Yes | The IP address (supports single IPs and CIDR notation) |
-| `--list` | string | Yes | The IP list to update: `bypass`  , `white`  , `block`  , or `black` |
-| `--label` | string | No | The label to assign to this IP entry |
+| `--list` | string | Yes | The IP list to update: `bypass`, `white`, `block`, or `black` |
 
 **Notes:**
 
--   `bypass`   and `white`   are synonyms (whitelist/allowlist)
--   `block`   and `black`   are synonyms (blacklist/blocklist)
+-   `bypass` and `white` are synonyms (whitelist/allowlist). Shield [skips most of its restrictions](/components/ip-blocking/scope-of-ip-exceptions/) for these IPs, so add only addresses you trust
+-   `block` and `black` are synonyms (blacklist/blocklist)
+-   Shield 22.6.0 rejects the `--label` option. To add a rule with a label, [use the IP Rules page](/components/ip-blocking/investigate-ip-rules/#How-to-add-IP-to-the-bypasswhitelist-WS8Xt)
 
 **Examples:**
 
 ~~~
-# Add an IP to the bypass list with a label
-wp shield ip-rules add --ip=192.168.1.100 --list=bypass --label="Office IP"
+# Add an IP to the bypass list
+wp shield ip-rules add --ip=192.168.1.100 --list=bypass
 
 # Block an IP address
-wp shield ip-rules add --ip=10.0.0.50 --list=block --label="Known attacker"
+wp shield ip-rules add --ip=10.0.0.50 --list=block
 
 # Add a CIDR range to bypass
-wp shield ip-rules add --ip=192.168.1.0/24 --list=white --label="Internal network"
-
-# Add without a label
-wp shield ip-rules add --ip=203.0.113.50 --list=bypass
+wp shield ip-rules add --ip=192.168.1.0/24 --list=white
 ~~~
 
 <a id="ip-rules-remove-PJS_O"></a>
@@ -262,8 +295,13 @@ wp shield ip-rules remove --ip=<ip_address> --list=<list_name>
 
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
-| `--ip` | string | Yes | The IP address to remove |
-| `--list` | string | Yes | The IP list to update: `bypass`  , `white`  , `block`  , or `black` |
+| `--ip` | string | Yes | The IP address or CIDR range to remove |
+| `--list` | string | Yes | The IP list to update: `bypass`, `white`, `block`, or `black` |
+
+**Notes:**
+
+-   This also deletes any range on that list that contains the IP address or range you enter, which affects every address in the deleted range
+-   Removing an IP from the `block` list also deletes CrowdSec rules for it
 
 **Examples:**
 
@@ -279,7 +317,7 @@ wp shield ip-rules remove --ip=10.0.0.50 --list=block
 
 ### ip-rules print
 
-Enumerate all IPs currently present on your lists.
+Show the IPs on one of your lists.
 
 **Synopsis:**
 
@@ -291,12 +329,13 @@ wp shield ip-rules print --list=<list_name>
 
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
-| `--list` | string | Yes | The IP list to enumerate: `bypass`  , `white`  , `block`  , `black`  , or `crowdsec` |
+| `--list` | string | Yes | The IP list to show: `bypass`, `white`, `block`, `black`, or `crowdsec` |
 
 **Notes:**
 
--   The `block`   list includes both automatically blocked IPs and manually blocked IPs
--   The `crowdsec`   list shows IPs blocked via CrowdSec integration
+-   The `block` list includes manually blocked IPs, automatically blocked IPs and IPs with offenses that haven't reached the block limit
+-   The `crowdsec` list shows IPs blocked via CrowdSec integration
+-   Ranges appear without their size, so `192.168.1.0/24` is listed as `192.168.1.0`
 
 **Examples:**
 
@@ -304,7 +343,7 @@ wp shield ip-rules print --list=<list_name>
 # Show all bypassed IPs
 wp shield ip-rules print --list=bypass
 
-# Show all blocked IPs (auto and manual)
+# Show the block list (auto and manual)
 wp shield ip-rules print --list=block
 
 # Show CrowdSec blocked IPs
@@ -317,7 +356,7 @@ wp shield ip-rules print --list=crowdsec
 
 ### secadmin admin-add
 
-Add a Security Admin user to the list of automatic sec-admins.
+Add a Security Admin user to the list of automatic sec-admins. These users [don't need the Security Admin PIN](/components/security-admin/persistent-security-admins/).
 
 **Synopsis:**
 
@@ -387,7 +426,7 @@ wp shield secadmin admin-remove --email=oldadmin@example.com
 
 ### secadmin pin
 
-Set or remove the Security Admin PIN.
+Set or remove the [Security Admin](/components/security-admin/security-admin-overview/) PIN.
 
 **Synopsis:**
 
@@ -400,15 +439,20 @@ wp shield secadmin pin [--set=<new_pin>] [--remove]
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
 | `--set` | string | No\* | Set a new Security Admin PIN |
-| `--remove` | flag | No\* | Use this to remove any existing PIN |
+| `--remove` | flag | No\* | Remove the existing PIN |
 
-\*Exactly one of `--set`   or `--remove`   must be provided. You cannot use both simultaneously.
+\*Provide exactly one of `--set` or `--remove`.
+
+**Notes:**
+
+-   The command's output shows the new PIN. Typing it after `--set=` also saves it in your shell history, so use `--prompt=set` instead
+-   Removing the PIN turns off Security Admin protection, clears the list of Security Admin users and sends a notice to your [Report Email](/components/reports/reports-overview/) address
 
 **Examples:**
 
 ~~~
-# Set a new PIN
-wp shield secadmin pin --set=MySecurePin123
+# Set a new PIN. WP-CLI asks for it
+wp shield secadmin pin --prompt=set
 
 # Remove the existing PIN
 wp shield secadmin pin --remove
@@ -420,7 +464,7 @@ wp shield secadmin pin --remove
 
 ### scans run
 
-Run All Shield Scans.
+Run all or selected Shield scans.
 
 **Synopsis:**
 
@@ -437,9 +481,10 @@ wp shield scans run [--all] [--<scan_slug>]
 
 **Notes:**
 
--   Available scan slugs are determined dynamically based on your Shield configuration
--   You must specify either `--all`   or at least one scan slug
--   If no scans are specified, the command will display available scan slugs
+-   Specify `--all` or at least one scan slug
+-   The scan slugs are `afs` (WordPress files, including malware scanning if it's turned on), `apc` (abandoned plugins) and `wpv` (vulnerabilities)
+-   Scans that are turned off in Shield don't run
+-   The command shows its progress and finishes when the scans do. To see what they found, [review the results in Shield](/guides/scan-results/)
 
 **Examples:**
 
@@ -447,11 +492,11 @@ wp shield scans run [--all] [--<scan_slug>]
 # Run all available scans
 wp shield scans run --all
 
-# Run specific scans (scan slugs vary by configuration)
+# Run specific scans
 wp shield scans run --apc --wpv
 
 # Run a single scan
-wp shield scans run --mal
+wp shield scans run --afs
 ~~~
 
 ## CrowdSec Commands
@@ -460,7 +505,7 @@ wp shield scans run --mal
 
 ### crowdsec signals
 
-Perform actions with pending CrowdSec signals.
+Perform actions with pending CrowdSec signals, the [reports of suspicious activity](/components/bot-detection/crowdsec-integration/#what-your-site-shares) that Shield sends to CrowdSec automatically.
 
 **Synopsis:**
 
@@ -472,14 +517,16 @@ wp shield crowdsec signals --action=<action>
 
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
-| `--action` | string | Yes | Action to take with the signals: `list`   or `push` |
+| `--action` | string | Yes | Action to take with the signals: `list` or `push` |
 
-**Examples:**
+**Notes:**
+
+-   In Shield 22.6.0, `list` is accepted but doesn't show any signals
+-   `push` doesn't print a result. If sending fails, the signals are lost
+
+**Example:**
 
 ~~~
-# List pending signals
-wp shield crowdsec signals --action=list
-
 # Push signals to CrowdSec
 wp shield crowdsec signals --action=push
 ~~~
@@ -495,15 +542,16 @@ Manage the ShieldPRO license.
 **Synopsis:**
 
 ~~~
-wp shield pro-license --action=<action> [--force]
+wp shield pro-license [--action=<action>] [--api-key=<key>] [--force]
 ~~~
 
 **Options:**
 
 | Option | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--action` | string | Yes | status | Action to perform on the ShieldPRO license: `status`  , `verify`  , or `remove` |
-| `--force` | flag | No | \- | Bypass confirmation prompt (for remove action) |
+| `--action` | string | No | status | Action to perform on the ShieldPRO license: `status`, `verify`, `activate`, or `remove` |
+| `--api-key` | string | No | \- | The API key to activate the license with. Required for `activate` |
+| `--force` | flag | No | \- | Remove the license without confirmation, or activate again when a license is already active |
 
 **Examples:**
 
@@ -513,6 +561,9 @@ wp shield pro-license --action=status
 
 # Verify/refresh the license from the license server
 wp shield pro-license --action=verify
+
+# Activate the license on this site. WP-CLI asks for the API key
+wp shield pro-license --action=activate --prompt=api-key
 
 # Remove the license (with confirmation)
 wp shield pro-license --action=remove
@@ -532,23 +583,24 @@ Manage Shield plugin translation downloads.
 **Synopsis:**
 
 ~~~
-wp shield translations --action=<action> [--locale=<locale_code>] [--force]
+wp shield translations [--action=<action>] [--locale=<locale_code>] [--force]
 ~~~
 
 **Options:**
 
 | Option | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--action` | string | Yes | status | Action to perform on translations: `list`  , `queue`  , `download`  , or `status` |
-| `--locale` | string | No | \- | Locale code for download action (e.g., `de_DE`  , `fr_FR`  ) |
+| `--action` | string | No | status | Action to perform on translations: `list`, `queue`, `download`, `verify`, or `status` |
+| `--locale` | string | No | \- | Locale code for download action (e.g., `de_DE`, `fr_FR`) |
 | `--force` | flag | No | \- | Force download even if already cached |
 
 **Actions:**
 
--   `list`   - Display available translations from the ShieldNet API
--   `queue`   - Show locales currently queued for download
--   `download`   - Download a specific locale translation (requires `--locale`  )
--   `status`   - Show translation cache status and download attempts
+-   `list` - Display available translations from the ShieldNet API
+-   `queue` - Show locales currently queued for download
+-   `download` - Download a specific locale translation (requires `--locale`)
+-   `verify` - Download every available translation to check it against its published hash, without installing it
+-   `status` - Show translation cache status and the last download attempt
 
 **Examples:**
 
@@ -567,6 +619,9 @@ wp shield translations --action=download --locale=fr_FR --force
 
 # Check download queue
 wp shield translations --action=queue
+
+# Check that the available translations download correctly
+wp shield translations --action=verify
 ~~~
 
 ## Utility Commands
@@ -583,12 +638,36 @@ Print the activity log.
 wp shield activity-log print
 ~~~
 
-**Options:** None
+**Notes:**
 
-**Example:**
+-   In Shield 22.6.0, this command prints an empty table. To see the log, open **Investigate → WP Activity Log** in Shield
+
+### backups
+
+Switch [ShieldBACKUPS](/guides/backups-and-restores/get-started-with-shieldbackups/) on or off for this site, or check the last backup.
+
+**Synopsis:**
 
 ~~~
-wp shield activity-log print
+wp shield backups <on|off|status>
+~~~
+
+**Notes:**
+
+-   The switch is on by default, but that doesn't activate ShieldBACKUPS for your site. While it's off, Shield refuses requests to start or continue a backup, so no new backups are made
+-   `status` shows whether backups are on, whether the backup service has paused them, and the times and result of the last backup
+
+**Examples:**
+
+~~~
+# Check the switch and the last backup
+wp shield backups status
+
+# Switch backups off
+wp shield backups off
+
+# Switch backups on
+wp shield backups on
 ~~~
 
 <a id="debug-mode-5waIY"></a>
@@ -607,13 +686,12 @@ wp shield debug-mode --action=<action>
 
 | Option | Type | Required | Description |
 | --- | --- | --- | --- |
-| `--action` | string | Yes | Action to take with the debug mode: `enable`  , `disable`  , or `status` |
+| `--action` | string | Yes | Action to take with the debug mode: `enable`, `disable`, or `status` |
 
 **Notes:**
 
--   Debug mode can be enabled via a mode file or a PHP constant
--   If enabled via PHP constant, it cannot be disabled via WP-CLI
--   The `status`   action will indicate how debug mode is enabled
+-   Debug mode tells Shield that this isn't a live site. Turn it off when you've finished testing. While it's on, Shield sends all its CrowdSec requests to CrowdSec's development server, including manual pushes. Blocklist updates don't come from the live service, so Shield may not block IPs newly added there. It also doesn't save new [CrowdSec signals](#crowdsec-signals) or send them automatically, and doesn't submit plugin and theme file hashes to WPHashes
+-   `enable` turns on debug mode with a file. If the `ICWP_WPSF_MODE_DEBUG` PHP constant turned it on instead, WP-CLI can't turn it off. `status` shows which one is in use
 
 **Examples:**
 
@@ -632,24 +710,25 @@ wp shield debug-mode --action=disable
 
 ### forceoff
 
-Manage the `forceoff`   file.
+Turn Shield's protection off or back on with the `forceoff` file.
 
 **Synopsis:**
 
 ~~~
-wp shield forceoff --action=<action>
+wp shield forceoff [--action=<action>]
 ~~~
 
 **Options:**
 
 | Option | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `--action` | string | Yes | status | Action to take with the `forceoff`   file: `create`  , `delete`  , or `status` |
+| `--action` | string | No | status | Action to take with the `forceoff` file: `create`, `delete`, or `status` |
 
 **Notes:**
 
--   The `forceoff`   file, when present in the plugin directory, completely prevents Shield from loading
--   This is useful for emergency troubleshooting or when Shield is causing issues
+-   While the `forceoff` file is in the plugin directory, Shield's protection is off for everyone, and normal activity and request logging pauses
+-   Use it only in an emergency, such as when Shield is causing a problem on your site, and delete the file as soon as you've finished. See [how to suspend Shield safely](/guides/regain-access/check-who-can-restore-access/#before-you-suspend-shield)
+-   Shield's WP-CLI commands still work while the file is there, so you can delete it with this command
 
 **Examples:**
 
@@ -657,10 +736,10 @@ wp shield forceoff --action=<action>
 # Check if forceoff file exists
 wp shield forceoff --action=status
 
-# Create forceoff file (disable Shield)
+# Create forceoff file (suspend Shield's protection)
 wp shield forceoff --action=create
 
-# Delete forceoff file (re-enable Shield)
+# Delete forceoff file (restore Shield's protection)
 wp shield forceoff --action=delete
 ~~~
 
@@ -668,7 +747,7 @@ wp shield forceoff --action=delete
 
 ### reset
 
-Reset the Shield plugin to default settings.
+Reset the Shield plugin to default settings and delete its data.
 
 **Synopsis:**
 
@@ -682,7 +761,9 @@ wp shield reset [--force]
 | --- | --- | --- | --- |
 | `--force` | flag | No | Bypass confirmation prompt |
 
-**Warning:** This command resets all Shield settings to their defaults. Use with caution.
+**Warning:** This command permanently deletes your Shield settings and data, including logs, IP rules, scan results, reports, custom rules, users' 2FA registrations and the stored license details. You can't undo it.
+
+[Export your settings](#export) first if you might need them. The export doesn't include the other data, except for up to 100 IP bypass rules. If Pro is off after the reset, run `wp shield pro-license --action=verify`.
 
 **Examples:**
 
@@ -694,32 +775,6 @@ wp shield reset
 wp shield reset --force
 ~~~
 
-<a id="Command-Summary-Table-amSrU"></a>
-
-## Command Summary Table
-
-| Command | Description |
-| --- | --- |
-| `wp shield opt-list` | List all configuration options |
-| `wp shield opt-get` | Get a configuration option value |
-| `wp shield opt-set` | Set a configuration option value |
-| `wp shield export` | Export configuration to file |
-| `wp shield import` | Import configuration from file/URL |
-| `wp shield ip-rules add` | Add IP to bypass/block list |
-| `wp shield ip-rules remove` | Remove IP from a list |
-| `wp shield ip-rules print` | Display IPs on a list |
-| `wp shield secadmin admin-add` | Add a Security Admin user |
-| `wp shield secadmin admin-remove` | Remove a Security Admin user |
-| `wp shield secadmin pin` | Set or remove Security Admin PIN |
-| `wp shield scans run` | Run security scans |
-| `wp shield crowdsec signals` | Manage CrowdSec signals |
-| `wp shield pro-license` | Manage ShieldPRO license |
-| `wp shield translations` | Manage translation downloads |
-| `wp shield activity-log print` | Print activity log |
-| `wp shield debug-mode` | Manage debug mode |
-| `wp shield forceoff` | Manage forceoff file |
-| `wp shield reset` | Reset plugin to defaults |
-
 <a id="Notes-0PHF-"></a>
 
 ## Notes
@@ -728,19 +783,19 @@ wp shield reset --force
 
 ### Access Control
 
-Most commands require WP-CLI Level 2 capability. The `pro-license`   command only requires Level 1 capability. These levels can be configured in Shield's settings to restrict WP-CLI access for premium users.
+The `pro-license` command works on every site, so you can use it to activate ShieldPRO. All other commands need an active ShieldPRO plan that includes WP-CLI. There's no Shield setting to turn access on or off.
+
+To use `export`, or to import from a file, your plan must also include file import and export. To import from a URL, it must include Network Sync.
 
 <a id="Execution-Timing-MJtfh"></a>
 
 ### Execution Timing
 
-All Shield WP-CLI commands execute during the `before_wp_load`   phase, ensuring they run early in the WordPress bootstrap process.
+Shield adds its commands after WordPress loads the plugin. They're available only while Shield is active, and not when you run WP-CLI with `--skip-plugins`.
 
 <a id="Getting-Help-GIOpE"></a>
 
 ### Getting Help
-
-For command-specific help, use:
 
 ~~~
 wp help shield <command>

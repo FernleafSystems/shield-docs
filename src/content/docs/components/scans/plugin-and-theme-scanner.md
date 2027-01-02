@@ -2,56 +2,50 @@
 title: "Plugin and theme scanner"
 ---
 
-The Plugin and Theme scanner is a part of the [Automatic WordPress File Scanner](/components/scans/automatic-file-scanner/).
+The scanner checks your installed plugins and themes for changed files, and for files that aren't part of the original plugin or theme. It lists what it finds in **Shield → Actions Queue** and emails you about new findings by default. To change the emails, see [Alert options](/components/reports/alert-options/).
 
-The purpose of the Plugin and Theme is to detect any changes to active plugins and themes.
-
-These changes are ones that would occur _outside normal WordPress_ actions. For example, if you upgrade a plugin to a new version using WordPress, then this **would not** trigger alerts from the scanner. The scanner will detect normal changes and update its records so that it doesn't alert you unnecessarily.
-
-However, if you upload a new version of a plugin over FTP, the scanner will detect this. The scanner does not know about FTP, it only knows about WordPress. So if you make changes to your plugin or theme files outside of WordPress, the scanner will be alerted and so will you.
+The scanner requires ShieldPRO and is off by default. To turn it on, go to **Shield → Configure → Scans → File scanning**, make sure [**WordPress File Scanner**](/components/scans/automatic-file-scanner/) is on, select **Plugins** and **Themes** under **File Scan Areas**, and save your changes.
 
 <a id="Why-is-this-important-for-security-CJRpb"></a>
 
 ## Why is this important for security?
 
-Completely preventing intrusions is impossible. Neither Shield, nor any other WordPress plugin can block all intrusions - there are just too many variables.
-
-So, the next defense against intrusion is detecting any changes made to your files after someone has gained access to them. This is the purpose of the Plugin/Theme scanner.
+No security plugin can block every intrusion. If someone does gain access to your site, this scanner helps you find the plugin and theme files they changed or added.
 
 <a id="Important-Characteristics-of-the-PluginTheme-Guard-Qu6VE"></a>
 
 ## Important Characteristics of the Plugin/Theme scanner
 
-When enabling the scanner, please consider the following characteristics carefully.
-
 <a id="The-Guard-only-tracks-changes-to-active-plugins-and-themes-iagzv"></a>
+<a id="the-scanner-only-tracks-changes-to-active-plugins-and-themes"></a>
 
-#### The scanner only tracks changes to active plugins and themes
+#### The scanner checks all installed plugins and themes
 
-The scanner does not track changes to any files for any plugins/themes that are not _**activated**_ on your WordPress site.
+This includes plugins and themes that aren't active, and both parent and child themes.
 
-In the case of themes, it'll track both the Parent and Child themes, if your theme is setup this way.
+It checks code files such as PHP, JavaScript and CSS. It doesn't report files that are missing from a plugin or theme.
 
 <a id="The-Guard-starts-tracking-when-pluginsthemes-are-activated-not-when--uUxzm"></a>
+<a id="the-scanner-starts-tracking-when-pluginsthemes-are-activated-not-when-theyre-installed"></a>
 
-#### The scanner starts tracking when plugins/themes are activated, not when they're installed.
+#### What the scanner compares your files with
 
-The scanner takes a snapshot of your plugin/theme at the time they are activated, not when they're installed.
+-   **Published originals**: For WordPress.org plugins and themes, and some premium ones, Shield compares your files with hashes (fingerprints) of the original files for your installed version. If a file was already altered when you installed Shield, the scanner can still report it.
+-   **A local baseline**: If Shield can't get published hashes, it records the files as they are on your site and reports later changes. This always applies to child themes. **If a file was already infected when Shield recorded it, the scanner treats it as normal.** The [PHP malware check](#The-Guard-does-NOT-SCAN-FOR-MALWARE-ZtUFB) can help you find it.
 
-Therefore, you are advised to always re-install a plugin/theme before activation, especially if it's be sitting deactivated on your site for a while.
+Shield records this baseline automatically, soon after it finds a new plugin, theme or version. Install plugins and themes only from a source you trust, so that the baseline starts with clean files.
+
+#### Updates and changes made over FTP
+
+The scanner compares files. It doesn't know who changed them or how.
+
+-   **The version number changes**: Shield compares the files with the published originals for the new version, or records a new baseline. A normal update shouldn't cause a warning. If you upload one over FTP, files left over from the old version may be reported.
+-   **The version number stays the same**: The next scan reports files that no longer match, whether they were changed over FTP, in a WordPress file editor or by an attacker.
 
 <a id="The-Guard-does-NOT-SCAN-FOR-MALWARE-ZtUFB"></a>
 
 #### The scanner does NOT SCAN FOR MALWARE
 
-The scanner **trusts your judgement** when you activate a plugin/theme.  **This is entirely your responsibility**.
+The scanner looks for **changes only**, including added files. A reported change isn't always malicious, and a scan with no findings doesn't prove that a plugin or theme is clean. If you can't explain a change, [assess the file](/guides/scan-results/assess-suspected-malware/).
 
-The scanner's purpose is to detect **changes only** (not malware).
-
-**Note**: The Malware scanner is completely separate. You can find more information about the [Malware scanner here](/components/scans/malware-scanner/).
-
-Plugin/Theme scanner is NOT designed to scan for malware. If you activate a plugin/theme that _already contains malware_ , the scanner **does not know this**. It assumes that if you activated it, you have previously checked it for malware or installed it fresh from source (i.e. it's clean).
-
-To learn more about the Plugin and Theme Scanner, [read this article here](https://getshieldsecurity.com/blog/plugin-theme-guard-scanner/).
-
-We also highly recommend you to read [A Complete Guide To The Shield Security Scans here](/components/scans/guide-to-all-scans/).
+To check for suspicious code, also select **PHP malware** under **File Scan Areas**. It's a separate check, and Shield can send flagged files to its online service for analysis. Read about the [Malware scanner](/components/scans/malware-scanner/) before you turn it on.
