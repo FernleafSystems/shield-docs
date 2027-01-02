@@ -10,6 +10,8 @@ This feature requires [ShieldPRO](/start-here/shieldpro/compare-shieldpro-featur
 
 ## SPAM User Registrations options explanations
 
+When email validation is on with any checks selected, your site sends correctly structured email addresses to our [WPHashes](/components/general-settings/outbound-connections/) service for testing. This happens when an account is created or updated, even if its email address hasn't changed.
+
 Go to **Shield → Configure → Login → Sign-up checks**. Set both of these options, then click **Save changes**:
 
 -   **Validate Email Addresses** - what Shield does when an address fails
@@ -76,7 +78,7 @@ When you change this list, Shield always includes **Email Address Syntax**. You 
     Does the address belong to a known temporary email service? These addresses are often used for fake accounts.
     
 
-Whichever checks you select, your site sends each correctly structured email address to the [ShieldNET API](/components/general-settings/shieldnet/). This may cause a small delay during registration. If the API doesn't respond, Shield skips every check except syntax and the registration continues.
+Testing may cause a small delay during registration. If WPHashes doesn't respond, Shield skips every check except syntax and the registration continues.
 
 There is no way to definitively test all email addresses. Some spam addresses will pass, and passing doesn't prove that the mailbox exists or the user is genuine.
 

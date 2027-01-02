@@ -35,5 +35,5 @@ Use these steps if your site's domain has changed or you want to use the license
 
 **If you want Pro on a staging site**, read [Use a staging or test site](/start-here/shieldpro/use-a-staging-or-test-site/) first. If you have an unused license, [add the staging URL](#how-to-add-site-license), leave the live URL in place and skip the steps below. If you move the live site's license instead, **the live site loses Pro protection until you move it back**.
 
-1.  [Remove the license](#how-to-remove-site-license) from the old URL. **If that site uses ShieldBACKUPS, this means permanently deleting its ShieldBACKUPS backups**, so download any you need first.
+1.  [Remove the license](#how-to-remove-site-license) from the old URL. If its **Backups** column shows a **Manage** button, download any backups you need first, as you'll have to disable ShieldBACKUPS, which **permanently deletes all of that site's ShieldBACKUPS backups**.
 2.  [Add the new URL](#how-to-add-site-license), then [check the license](/start-here/shieldpro/activate-a-license/#check-the-license-on-your-site) on that site.

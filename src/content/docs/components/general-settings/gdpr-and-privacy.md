@@ -26,6 +26,7 @@ Logs are cleared automatically. See [how long Shield keeps each type of log entr
 -   **CrowdSec**, an outside service that shares lists of malicious IP addresses: on by default, in both the free version and ShieldPRO. Shield reports suspicious activity, including the visitor's IP address, browser user agent and the path they requested. See [what your site shares with CrowdSec and how to turn it off](/components/bot-detection/crowdsec-integration/#what-your-site-shares).
 -   **ShieldNET**, our own online service: when you open an IP address in the Investigate IP panel, Shield sends that address to [ShieldNET](/components/general-settings/shieldnet/) to look up its hostname. If you turn on [SureSend](/components/integrations/suresend/), which emails login codes to administrators, ShieldNET also receives the email address, IP address and code of each administrator who logs in that way.
 -   **Usage statistics**: sent to ShieldNET if you turn on **Anonymous Usage Statistics**. With ShieldPRO they're always sent, even if that setting is off. They cover your site's setup, Shield's settings and event totals, not log entries or visitors' IP addresses.
+-   **WPHashes**, our online checking service: if you turn on [registration email validation](/components/users-and-sessions/registration-spam/), Shield sends it the user's email address to check for invalid or disposable addresses. This happens when an account is created or updated, not only when someone registers.
 -   **ShieldBACKUPS**, if you use it: [backups are stored off-site](/components/shieldbackups/backup-data-protection/) and can contain personal data.
 
 Other features contact other services. See [the services Shield connects to](/components/general-settings/outbound-connections/).
@@ -34,7 +35,7 @@ Other features contact other services. See [the services Shield connects to](/co
 
 Shield suggests wording for your policy, covering cookies, user sessions and the activity log. In WordPress, go to **Settings → Privacy → Policy Guide** and find Shield's section.
 
-Check it against your own setup before you use it. It doesn't mention CrowdSec, ShieldNET or the Web Request Log, so add any that your site uses.
+Check it against your own setup before you use it. It doesn't mention the Web Request Log or the services under [What leaves your site](#what-leaves-your-site), so add any that your site uses.
 
 ## Handle a request to see or erase data
 
@@ -69,7 +70,7 @@ Confirm who the person is before you share or erase anything, then check Shield 
     -   **If you're deleting it**, do it now. Shield removes the last login time and most recent IP address in its next daily clean-up. The deletion adds a WP Activity Log entry with the username and email address, kept for 180 days by default.
     -   **If you're keeping it**, Shield has no option to erase the last login time and most recent IP address.
 
-These steps don't reach data already sent to CrowdSec or ShieldNET, or held in ShieldBACKUPS. You can [stop new reports to CrowdSec](/components/bot-detection/crowdsec-integration/#what-your-site-shares), check [when backups are removed](/components/shieldbackups/storage-and-retention/) and read [our company policies](#our-company-policies) for ShieldNET.
+These steps don't reach data already sent to the services under [What leaves your site](#what-leaves-your-site). You can [stop new reports to CrowdSec](/components/bot-detection/crowdsec-integration/#what-your-site-shares), check [when backups are removed](/components/shieldbackups/storage-and-retention/) and read [our company policies](#our-company-policies) for ShieldNET and WPHashes.
 
 A [full reset](/guides/installation/reset-shield-settings/) removes Shield's records for everyone, along with your settings.
 

@@ -8,7 +8,7 @@ If your host restricts outbound HTTPS connections, allow the hostnames for the S
 | --- | --- |
 | `api.getshieldsecurity.com` | Verify a [ShieldPRO](https://getshieldsecurity.com/) license using keyless activation. |
 | `net.getshieldsecurity.com` | Contact ShieldNET for File Locker keys and decryption, IP reputation checks, access tokens for WPHashes (`api.orlesecurity.com`), license activation with an API key, translations and SureSend two-factor emails. Shield also sends plugin telemetry here when ShieldPRO is active or when you turn on **Anonymous Usage Statistics** in Shield Free. |
-| `api.orlesecurity.com` | Use WPHashes to get reference file hashes, download malware patterns and check plugins and themes for known vulnerabilities. Of these, only malware pattern downloads also need `net.getshieldsecurity.com` for an access token. |
+| `api.orlesecurity.com` | Use WPHashes to get reference file hashes, check plugins and themes for known vulnerabilities, download malware patterns and [validate WordPress user email addresses](/components/users-and-sessions/registration-spam/). Malware pattern downloads and email validation also need `net.getshieldsecurity.com` for an access token. |
 | `raw.githubusercontent.com` | Download the comment spam list and fetch malware signatures if WPHashes doesn't supply a complete set. |
 | `api.aptoweb.com` | Identify premium plugins and check the server clock in Debug Info. |
 | `api.yubico.com` | Verify one-time passwords when YubiKey authentication is enabled. |

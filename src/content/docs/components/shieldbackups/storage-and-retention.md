@@ -4,11 +4,11 @@ title: "Storage and retention"
 
 ShieldBACKUPS backs up your WordPress files and database, apart from [some exclusions](/components/shieldbackups/backup-coverage/). It’s part of the ShieldPRO [Plus plan](https://getshieldsecurity.com/pricing/).
 
-The retention periods and size limit on this page come from the [2025 launch article](https://getshieldsecurity.com/blog/introducing-shieldbackups-secure-wordpress-backups/). If you need to rely on them, [confirm the current figures with support](/start-here/getting-help/contact-shieldpro-support/).
-
 <a id="Backup-Retention-Policy-F1KPj"></a>
 
 ## Backup Retention Policy
+
+Our [pricing page](https://getshieldsecurity.com/pricing/) lists standard retention as 7 days plus 12 weeks. The [2025 launch article](https://getshieldsecurity.com/blog/introducing-shieldbackups-secure-wordpress-backups/) describes the schedule:
 
 -   Every backup is kept for 7 days.
 -   After that, one backup a week is kept, going back 12 weeks (approximately 3 months).
@@ -23,7 +23,7 @@ To keep a backup for longer, [request its ZIP file in your ShieldPRO account](/c
 
 Do this for any manual backup you need for more than 7 days, as it may not be kept as one of the weekly backups.
 
-> **Warning**: Clicking **Deactivate and Delete ShieldBACKUPS** in your ShieldPRO account’s [Sites Manager](https://getshieldsecurity.com/account/sites/) permanently deletes all of that site’s stored backups, whatever their age. You have to delete them this way before you [remove the site’s license](/start-here/shieldpro/manage-site-licenses/#how-to-remove-site-license), so download any backups you need first.
+> **Warning**: Clicking **Deactivate and Delete ShieldBACKUPS** in your ShieldPRO account’s [Sites Manager](https://getshieldsecurity.com/account/sites/) permanently deletes all of that site’s backups from Shield’s storage, whatever their age. Download any you need first. If the site’s **Backups** column shows a **Manage** button, you must delete its stored backups before you can [remove its license](/start-here/shieldpro/manage-site-licenses/#how-to-remove-site-license).
 
 <a id="Storage-Location--Security-aE-fU"></a>
 
@@ -41,7 +41,7 @@ See [Backup data protection](/components/shieldbackups/backup-data-protection/) 
 
 ## Backup Size & Limits
 
-Under the fair use policy, the sites on your account should average no more than 10GB each. If they exceed that average, backups may be paused. If you have very large sites, [contact us](/start-here/getting-help/contact-shieldpro-support/) before you rely on ShieldBACKUPS for them.
+Our [2025 launch article](https://getshieldsecurity.com/blog/introducing-shieldbackups-secure-wordpress-backups/) said the sites on your account should average no more than 10GB each, and that backups would be paused for sites that don’t follow the fair use policy. This may have changed, so if you have very large sites, [confirm the current limit with support](/start-here/getting-help/contact-shieldpro-support/) before you rely on ShieldBACKUPS for them.
 
 A paused site gets no new backups, so check the date of its last one. In Shield 22.3 or later, open Shield in WordPress and select **Shield Pro License** in Shield’s own sidebar. The **ShieldBACKUPS** card shows when the last backup started and finished, and its result.
 
